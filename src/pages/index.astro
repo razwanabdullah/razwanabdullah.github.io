@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Orbit from '../components/Orbit.astro';
+import { getCollection } from 'astro:content';
+import { SITE, SKILLS, LAUNCHES, EXPERIENCE } from '../site.config';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const first = SITE.name.split(' ')[0];
+const marquee = [...SKILLS[1].items, ...SKILLS[2].items, ...SKILLS[0].items];
+const domains = [
+  { title: 'Digital Enabler', color: 'var(--red)', text: 'Connecting people to digital finance and payment opportunities. I launch lending and payment products and wire banks into the wallets and networks people already use.', skills: ['Nano-loans', 'e-KYC', 'bKash', 'NPSB', 'QR cash-out'],
+    icon: '<circle cx="32" cy="32" r="8"/><circle cx="10" cy="14" r="5"/><circle cx="54" cy="14" r="5"/><circle cx="10" cy="50" r="5"/><circle cx="54" cy="50" r="5"/><path d="M14 17l12 9M50 17l-12 9M14 47l12-9M50 47l-12-9"/>' },
+  { title: 'Software Craftsman', color: 'var(--sun)', text: 'I design and build working software of my own, from a voice AI assistant to a job application helper and an Android game.', skills: ['Python', 'React', 'Claude API', 'Godot'],
+    icon: '<rect x="8" y="12" width="48" height="36" rx="6"/><path d="M20 26l-6 6 6 6M44 26l6 6-6 6M36 22l-8 20"/>' },
+  { title: 'YouTube Creator', color: 'var(--cyan)', text: 'On Dishari Productions I explain AI, technology and personal finance in plain language, in English and Bangla.', skills: ['AI', 'Technology', 'Personal finance', 'Bangla & English'],
+    icon: '<rect x="6" y="14" width="52" height="36" rx="10"/><path d="M27 23v18l15-9z" fill="currentColor"/>' },
+];
+---
+<Base>
+  <div class="wrap">
+    <div class="hero-pin">
+    <section class="hero">
+      <div>
+        <div class="hi" data-reveal><h1 class="anaglyph">Hi,</h1><svg class="wave" viewBox="0 0 80 80" style="width:clamp(48px,7vw,84px)" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M22 18c14 4 24 14 28 28" stroke="var(--red)"/><path d="M16 34c9 3 16 10 19 19" stroke="var(--cyan)"/><path d="M40 8c16 6 28 18 33 33" stroke="var(--sun)"/></svg></div>
+        <h1 data-reveal style="--d:.08s;font-size:clamp(34px,5.4vw,64px)">I'm {first}. I'm a</h1>
+        <svg class="scribble" viewBox="0 0 420 22" aria-hidden="true"><path d="M4 14 C 80 4, 160 20, 240 10 S 380 6, 416 12" /></svg>
+        <div class="roles" data-reveal style="--d:.16s">
+          <span class="role">Digital Enabler</span><span class="role">Software Craftsman</span><span class="role">YouTube Creator</span>
+        </div>
+        <p class="lede" data-reveal style="--d:.24s">{SITE.tagline}</p>
+        <div class="btns" data-reveal style="--d:.32s">
+          <a class="btn primary" href="#launches">See what I've launched</a>
+          <a class="btn" href={`${base}${SITE.cv}`}>Download CV</a>
+        </div>
+        <p class="label" data-reveal style="margin-top:20px;--d:.4s">{SITE.location} · Project Manager at Prime Bank PLC</p>
+      </div>
+      <Orbit />
+    </section>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Skills"><div class="track">
+    {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+  </div></div>
+
+  <section class="wrap" id="launches">
+    <div class="label" data-reveal>products I've launched</div>
+    <h2 data-reveal style="margin:8px 0 28px">Banking products used by millions</h2>
+    <div class="launches">
+      {LAUNCHES.map((l, i) => (
+        <div class="launch" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+          <div class="v">{l.value}</div>
+          <div class="l">{l.label}</div>
+          <p>{l.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="band-title"><h2 class="anaglyph" data-reveal>What I do</h2></div>
+      <div class="domains">
+        {domains.map((d, i) => (
+          <div class="domain" data-reveal style={`--d:${i * 0.1}s`}>
+            <svg viewBox="0 0 64 64" fill="none" stroke={d.color} style={`color:${d.color}`} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" set:html={d.icon} />
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+            <ul class="chips">{d.skills.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="label" data-reveal>things I've built</div>
+    <h2 data-reveal style="margin:8px 0 28px">Code on GitHub</h2>
+    <div>{projects.map((p) => <ProjectRow project={p} />)}</div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <a class="yt" href={SITE.youtube} data-reveal>
+      <img src={`${base}/dishari-logo.jpg`} width="600" height="600" alt="Dishari Productions logo" loading="lazy" />
+      <div>
+        <div class="yt-kicker"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube channel</div>
+        <h2>Dishari Productions</h2>
+        <p class="yt-tag">Guiding Curiosity. Illuminating Knowledge.</p>
+        <p>I explain AI, technology and personal finance in plain language, with subtitles in English and Bangla.</p>
+        <span class="yt-btn">Visit the channel <i>→</i></span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="label" data-reveal>experience</div>
+    <h2 data-reveal style="margin:8px 0 20px">Where I've worked and studied</h2>
+    <ol class="timeline">
+      {EXPERIENCE.map((e) => (
+        <li data-reveal>
+          <span class="label">{e.when} · {e.where}</span>
+          <div><b>{e.role}</b><span class="org">{e.org}</span>{e.text && <p>{e.text}</p>}</div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {notes.length > 0 && (
+    <section class="wrap" style="padding-top:0">
+      <div class="label" data-reveal>today I learned</div>
+      <h2 data-reveal style="margin:8px 0 16px">Notes</h2>
+      <ul class="notes">
+        {notes.map((n) => (
+          <li data-reveal>
+            <a href={`${base}/notes/${n.id}`}>
+              <span class="label">{n.data.date.toISOString().slice(0, 10)}</span>
+              <span><b>{n.data.title}</b><span class="sum">{n.data.summary}</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

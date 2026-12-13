@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site.config';
+import { getCollection } from 'astro:content';
+const hasNotes = (await getCollection('notes')).length > 0;
+interface Props { title?: string; description?: string }
+const { title, description = SITE.tagline } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  ...(hasNotes ? [{ href: '/notes', label: 'Notes' }] : []),
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const [first, ...rest] = SITE.name.split(' ');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={`${base}/`}>{first.toLowerCase()}<b>.</b></a>
+        <nav>
+          {nav.map((n) => (
+            <a href={`${base}${n.href}`} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="gh" href={SITE.github}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <section class="band contact" id="contact">
+      <div class="wrap">
+        <div class="label" data-reveal>let's talk</div>
+        <h2 class="anaglyph" data-reveal style="--d:.1s">Got a role in mind?</h2>
+        <p class="muted" data-reveal style="--d:.2s">I'm open to project, product and technical roles in fintech and beyond.</p>
+        <div class="btns" data-reveal style="--d:.3s">
+          <a class="btn primary" href={`mailto:${SITE.email}`}>Email me</a>
+          <a class="btn" style="border-color:#f3ece0" href={SITE.linkedin}>LinkedIn</a>
+          <a class="btn" style="border-color:#f3ece0" href={`${base}${SITE.cv}`}>Download CV</a>
+        </div>
+        <div class="addr">{SITE.email}</div>
+      </div>
+    </section>
+    <footer class="site">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {first} {rest.join(' ')} · Built with Astro</span>
+        <span><a href={SITE.github}>GitHub</a> · <a href={SITE.linkedin}>LinkedIn</a> · <a href={SITE.youtube}>YouTube</a></span>
+      </div>
+    </footer>
+    <script is:inline>
+      {
+        const els = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach((e) => e.classList.add('in'));
+        } else {
+          const io = new IntersectionObserver((entries) => {
+            for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          els.forEach((e) => io.observe(e));
+        }
+        // Projects: type the code, count up the numbers, tilt the code window.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+          const typeOut = (pre) => {
+            const node = pre.firstChild; if (!node || node.nodeType !== 3) return;
+            pre.style.minHeight = pre.offsetHeight + 'px'; const full = node.textContent; node.textContent = ''; let i = 0;
+            const step = () => { i = Math.min(full.length, i + 3); node.textContent = full.slice(0, i); if (i < full.length) requestAnimationFrame(step); };
+            requestAnimationFrame(step);
+          };
+          const countUp = (b) => {
+            const m = b.textContent.match(/^([+-]?)(\d[\d,]*)(.*)$/); if (!m) return;
+            const end = +m[2].replace(/,/g, ''); if (!end) return;
+            const t0 = performance.now(), dur = 1100;
+            const tick = (t) => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+              b.textContent = m[1] + v.toLocaleString('en-US') + m[3]; if (k < 1) requestAnimationFrame(tick); };
+            requestAnimationFrame(tick);
+          };
+          const po = new IntersectionObserver((entries) => {
+            for (const en of entries) if (en.isIntersecting) {
+              po.unobserve(en.target);
+              en.target.querySelectorAll('.term pre').forEach(typeOut);
+              en.target.querySelectorAll('.stats b').forEach(countUp);
+            }
+          }, { threshold: 0.35 });
+          document.querySelectorAll('.proj').forEach((p) => {
+            po.observe(p);
+            const term = p.querySelector('.term'); if (!term || !matchMedia('(hover: hover)').matches) return;
+            p.addEventListener('mousemove', (e) => {
+              const r = term.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+              term.classList.add('tilting');
+              term.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+              term.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+            });
+            p.addEventListener('mouseleave', () => { term.classList.remove('tilting'); term.style.removeProperty('--rx'); term.style.removeProperty('--ry'); });
+          });
+        }
+        // Project page screenshot: drift with scroll, tilt with the mouse.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.shot .frame').forEach((f) => {
+          const img = f.querySelector('img'); let busy = false;
+          const drift = () => { busy = false; const r = f.getBoundingClientRect(); const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+            img.style.setProperty('--sy', Math.max(-1, Math.min(1, k)) * -18 + 'px'); };
+          addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(drift); } }, { passive: true }); drift();
+          if (!matchMedia('(hover: hover)').matches) return;
+          f.addEventListener('mousemove', (e) => { const r = f.getBoundingClientRect();
+            f.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + 'deg');
+            f.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 5).toFixed(2) + 'deg'); });
+          f.addEventListener('mouseleave', () => { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); });
+        });
+        // Scroll-driven 3D "engine" in the hero: 0 at the top, 1 once the pinned stretch is scrolled.
+        const pin = document.querySelector('.hero-pin'), orbit = pin && pin.querySelector('.orbit');
+        if (orbit && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let ticking = false;
+          const update = () => {
+            ticking = false;
+            const r = pin.getBoundingClientRect();
+            const range = Math.max(pin.offsetHeight - innerHeight + 72, innerHeight * 0.6);
+            const p = Math.min(1, Math.max(0, -r.top / range));
+            orbit.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(3));
+          };
+          addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+          addEventListener('resize', update);
+          addEventListener('hashchange', () => requestAnimationFrame(update));
+          update();
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class="proj" href={`${base}/projects/${project.id}`} data-reveal>
+  <div>
+    <span class="label">{d.domain} · {d.stack.slice(0, 3).join(' / ')}</span>
+    <h3><span class="ul">{d.title}</span></h3>
+    <p>{d.summary}</p>
+    {d.metrics.length > 0 && (
+      <div class="stats">{d.metrics.slice(0, 2).map((m) => <div><b>{m.value}</b><span>{m.label}</span></div>)}</div>
+    )}
+    <span class="more">See how it works <i>→</i></span>
+  </div>
+  {(d.snippet || d.image) && (
+    <div class="vis">
+      {d.snippet && (
+        <div class="term" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>{d.snippet.file}</span></div>
+          <pre>{d.snippet.code}<span class="caret"></span></pre>
+        </div>
+      )}
+      {d.image && <img class="peek" src={`${base}${d.image.src}`} alt={d.image.alt} loading="lazy" />}
+    </div>
+  )}
+</a>

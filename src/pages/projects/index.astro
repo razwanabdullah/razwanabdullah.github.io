@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work" description="Engineering case studies: problem, architecture, trade-offs and results.">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="label" data-reveal>case studies</div>
+      <h1 class="anaglyph" data-reveal style="--d:.08s">Things I've built</h1>
+      <p class="lede" data-reveal style="--d:.16s">Software I've written outside work, from a voice AI assistant to an Android game. Each one links to its source on GitHub.</p>
+    </div>
+    <div style="padding-bottom:72px">{projects.map((p) => <ProjectRow project={p} />)}</div>
+  </div>
+</Base>

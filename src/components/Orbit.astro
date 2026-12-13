@@ -1,0 +1,91 @@
+---
+// Hero illustration: an original reactor-style core of stacked layers (a nod to the Iron Man films, not a copy). At rest it reads as one flat dial;
+// as the visitor scrolls, the layers tilt into 3D and separate (driven by --p, 0 to 1).
+const C = 300;
+const pt = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)].map((n) => +n.toFixed(1));
+};
+const arc = (r: number, a0: number, a1: number) => {
+  const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+  return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+};
+const ticks = Array.from({ length: 90 }, (_, i) => {
+  const [x0, y0] = pt(262, i * 4), [x1, y1] = pt(i % 5 ? 272 : 280, i * 4);
+  return { x0, y0, x1, y1 };
+});
+const arcs = [
+  { d: arc(212, 10, 100), c: 'var(--red)' },
+  { d: arc(212, 130, 220), c: 'var(--sun)' },
+  { d: arc(212, 250, 340), c: 'var(--cyan)' },
+];
+const nodes = [
+  { label: 'Digital Enabler', sub: 'finance for 3.2m+', deg: 0 },
+  { label: 'YouTube Creator', sub: 'Dishari Productions', deg: 120 },
+  { label: 'Software Craftsman', sub: 'Python · React · AI', deg: 240 },
+].map((n) => ({ ...n, p: pt(165, n.deg) }));
+const flow = `M${nodes[0].p} Q300 300 ${nodes[1].p} Q300 300 ${nodes[2].p} Q300 300 ${nodes[0].p}`.replace(/,/g, ' ');
+const coils = Array.from({ length: 12 }, (_, i) => ({ a: i * 30 + 15 }));
+const dots = Array.from({ length: 22 }, (_, i) => pt(208, i * 6 + 20));
+const gear = Array.from({ length: 24 }, (_, i) => pt(i % 2 ? 76 : 88, i * 15));
+// Legend, top layer first, matching the exploded stack.
+const legend = [
+  { name: 'Code core', note: 'Python, React, Claude API', c: 'var(--ink)' },
+  { name: 'Who I am', note: 'Digital enabler, software craftsman, YouTube creator', c: 'var(--red)' },
+  { name: 'Integrations', note: 'bKash, NPSB, DGePay, AamarPay', c: 'var(--red)' },
+  { name: 'Products shipped', note: 'Nano-loans, DAOS, QR cash-out', c: 'var(--sun)' },
+  { name: 'Delivery', note: 'Plans, budgets, risks, launch', c: 'var(--cyan)' },
+];
+---
+<div class="orbit" data-reveal style="--d:.2s">
+  <div class="engine" role="img" aria-label="A reactor-style core of stacked rings: delivery, products shipped, integrations, who I am (digital enabler, software craftsman, YouTube creator), and a glowing code core. Scrolling separates the layers.">
+    <svg class="layer" style="--z:-200" viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="plate" cx="300" cy="300" r="292" />
+      <circle class="ring" cx="300" cy="300" r="290" />
+      {ticks.map((t) => <line class="tick" x1={t.x0} y1={t.y0} x2={t.x1} y2={t.y1} />)}
+    </svg>
+    <svg class="layer" style="--z:-90" viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="plate" cx="300" cy="300" r="252" />
+      <g class="spin slow">
+        <circle class="coil-ring" cx="300" cy="300" r="240" />
+        {coils.map((c) => <rect class="coil" x="286" y="44" width="28" height="44" rx="6" transform={`rotate(${c.a} 300 300)`} />)}
+        {arcs.map((a) => <path class="arc" d={a.d} stroke={a.c} />)}
+      </g>
+    </svg>
+    <svg class="layer" style="--z:20" viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="plate" cx="300" cy="300" r="214" />
+      <g class="spin rev">
+        <circle class="ring" cx="300" cy="300" r="208" stroke-dasharray="4 10" />
+        {dots.map(([x, y], i) => <circle class="dot" cx={x} cy={y} r={2 + i * 0.18} opacity={0.3 + i * 0.03} />)}
+      </g>
+    </svg>
+    <svg class="layer" style="--z:130" viewBox="0 0 600 600" aria-hidden="true">
+      <path class="flow" d={flow} />
+      {nodes.map((n) => (
+        <g class="node">
+          <rect x={n.p[0] - 92} y={n.p[1] - 30} width="184" height="60" rx="30" />
+          <text x={n.p[0]} y={n.p[1] - 2} text-anchor="middle">{n.label}</text>
+          <text x={n.p[0]} y={n.p[1] + 17} text-anchor="middle" class="sub">{n.sub}</text>
+        </g>
+      ))}
+    </svg>
+    <svg class="layer" style="--z:240" viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <radialGradient id="rc-glow">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset=".35" stop-color="#bff6ff" />
+          <stop offset=".7" stop-color="#2fc4d2" stop-opacity=".55" />
+          <stop offset="1" stop-color="#2fc4d2" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle class="housing" cx="300" cy="300" r="70" />
+      <g class="spin gear"><polygon class="cog" points={gear.map((g) => g.join(',')).join(' ')} /></g>
+      <circle class="core-glow" cx="300" cy="300" r="64" fill="url(#rc-glow)" />
+      <circle class="core-ring" cx="300" cy="300" r="34" />
+      <text x="300" y="308" text-anchor="middle" class="brace">{'{ }'}</text>
+    </svg>
+  </div>
+  <ol class="legend" aria-hidden="true">
+    {legend.map((l) => <li><i style={`background:${l.c}`}></i><b>{l.name}</b><span>{l.note}</span></li>)}
+  </ol>
+</div>
