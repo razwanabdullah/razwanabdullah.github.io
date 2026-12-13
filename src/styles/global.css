@@ -309,3 +309,11 @@ footer.site a { color: #f3ece0; }
   .js .shot[data-reveal] .frame { clip-path: none; }
   .js .shot[data-reveal] .frame img { scale: 1; }
 }
+
+/* Phones: no sideways scrolling, gentler slide-ins, screenshots stay inside the screen */
+@media (max-width: 860px) {
+  html, body { overflow-x: hidden; }
+  .js .proj[data-reveal], .js .proj[data-reveal]:nth-child(even) { transform: translateY(28px); }
+  .vis .peek, .proj:nth-child(even) .vis .peek { right: 0; left: auto; width: 54%; }
+  .prose pre, .prose code { max-width: 100%; }
+}

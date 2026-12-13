@@ -64,6 +64,13 @@ const [first, ...rest] = SITE.name.split(' ');
       </div>
     </footer>
     <script is:inline>
+      // Safety net: if anything below fails or is slow, never leave the page blank.
+      setTimeout(() => document.querySelectorAll('[data-reveal]:not(.in)').forEach((e) => {
+        if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in');
+      }), 1500);
+      addEventListener('error', () => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('in')));
+    </script>
+    <script is:inline>
       {
         const els = document.querySelectorAll('[data-reveal]');
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -124,7 +131,7 @@ const [first, ...rest] = SITE.name.split(' ');
         });
         // Scroll-driven 3D "engine" in the hero: 0 at the top, 1 once the pinned stretch is scrolled.
         const pin = document.querySelector('.hero-pin'), orbit = pin && pin.querySelector('.orbit');
-        if (orbit && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (orbit && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 861px)').matches) {
           let ticking = false;
           const update = () => {
             ticking = false;
