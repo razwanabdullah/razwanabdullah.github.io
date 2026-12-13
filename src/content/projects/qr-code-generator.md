@@ -6,13 +6,20 @@ stack: [JavaScript, HTML, CSS]
 order: 4
 links:
   repo: https://github.com/razwanabdullah/qr-code-generator
+image:
+  src: /projects/qr-code-generator.jpg
+  alt: The QR Code Generator in light and dark mode, showing a QR code for razwanabdullah.github.io with download and Base64 copy buttons
+  caption: Light and dark mode side by side. The QR code here links to this website.
 snippet:
-  file: qr-code-generator
+  file: script.js
   code: |
-    text or URL  ▸ QR code
-    colour, size ▸ your choice
-    dark mode    ▸ on
-    copy         ▸ Base64 image
+    const qrCode = new QRCode(qrContainer, {
+      text: qrText,
+      width: qrSize,
+      height: qrSize,
+      colorDark: qrColor,
+      correctLevel: QRCode.CorrectLevel.H
+    });
 ---
 
 ## What it does

@@ -49,7 +49,7 @@ header.site nav { display: flex; gap: 4px; align-items: center; }
 header.site nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
 header.site nav a:hover { background: var(--card); }
 header.site nav a[aria-current='page'] { background: var(--ink); color: #f3ece0; }
-@media (max-width: 560px) { header.site nav a { padding: 8px 9px; font-size: 14px; } header.site nav .gh { display: none; } }
+@media (max-width: 560px) { header.site nav a { padding: 8px 9px; font-size: 14px; } }
 
 /* Type */
 h1, h2, h3 { font-family: var(--head); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
@@ -300,10 +300,13 @@ footer.site a { color: #f3ece0; }
 .shot .frame { overflow: hidden; border-radius: var(--r); border: 2px solid var(--text); box-shadow: 10px 10px 0 var(--cyan); transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s, box-shadow .3s; }
 .shot .frame:hover { box-shadow: 14px 14px 0 var(--red); }
 .shot .frame img { border: 0; box-shadow: none; border-radius: 0; transform: translateY(var(--sy, 0px)) scale(1.06); }
-.js .shot[data-reveal] .frame { clip-path: inset(0 100% 0 0 round var(--r)); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1), transform .3s, box-shadow .3s; }
-.js .shot[data-reveal].in .frame { clip-path: inset(0 0 0 0 round var(--r)); }
-.js .shot[data-reveal] .frame img { scale: 1.25; transition: scale 1.6s cubic-bezier(.2,.7,.2,1); }
-.js .shot[data-reveal].in .frame img { scale: 1; }
+@media (hover: hover) and (min-width: 861px) {
+  .js .shot[data-reveal] .frame { clip-path: inset(0 100% 0 0 round var(--r)); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1), transform .3s, box-shadow .3s; }
+  .js .shot[data-reveal].in .frame { clip-path: inset(0 0 0 0 round var(--r)); }
+  .js .shot[data-reveal] .frame img { scale: 1.25; transition: scale 1.6s cubic-bezier(.2,.7,.2,1); }
+  .js .shot[data-reveal].in .frame img { scale: 1; }
+}
+@media (max-width: 860px) { .js .shot[data-reveal] { opacity: 1; } .shot .frame img { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .js .proj[data-reveal] .peek, .js .proj[data-reveal]:nth-child(even) .peek { opacity: 1; transform: rotate(4deg); }
   .js .shot[data-reveal] .frame { clip-path: none; }
