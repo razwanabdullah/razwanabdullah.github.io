@@ -17,6 +17,24 @@ const nav = [
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const [first, ...rest] = SITE.name.split(' ');
+// Structured data so Google can show a proper result for a search on the name.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: 'https://razwanabdullah.github.io/',
+  image: 'https://razwanabdullah.github.io/og-image.jpg',
+  jobTitle: 'Project Manager, Digital Banking',
+  worksFor: { '@type': 'Organization', name: 'Prime Bank PLC' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'North South University' },
+    { '@type': 'CollegeOrUniversity', name: 'Humber Polytechnic' },
+  ],
+  knowsAbout: ['Project management', 'Product management', 'Digital lending', 'Payments', 'Fintech', 'Python', 'React', 'Claude API'],
+  sameAs: [SITE.linkedin, SITE.github, SITE.youtube],
+};
+const isHome = path === '/';
 ---
 <!doctype html>
 <html lang="en">
@@ -34,6 +52,10 @@ const [first, ...rest] = SITE.name.split(' ');
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={pageUrl} />
+    <meta name="author" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.name} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
