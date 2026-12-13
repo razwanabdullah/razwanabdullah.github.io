@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <pre>{d.snippet.code}<span class="caret"></span></pre>
         </div>
       )}
-      {d.image && <img class="peek" src={`${base}${d.image.src}`} alt={d.image.alt} loading="lazy" />}
+      {d.image && <img class="peek" src={`${base}${d.image.src}`} alt={d.image.alt} decoding="async" />}
     </div>
   )}
 </a>
