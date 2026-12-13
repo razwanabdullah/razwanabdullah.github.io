@@ -333,3 +333,6 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
   .role:nth-child(2) { border: 2px solid var(--text); }
   header.site nav a[aria-current='page'] { background: var(--text); color: var(--ink); }
 }
+
+.launch .cs-link { display:inline-block; margin-top:10px; font-weight:700; color:var(--red); text-decoration:none; border-bottom:2px solid currentColor }
+.launch .cs-link:hover { color:var(--text) }

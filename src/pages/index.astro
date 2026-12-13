@@ -54,6 +54,7 @@ const domains = [
           <div class="v">{l.value}</div>
           <div class="l">{l.label}</div>
           <p>{l.detail}</p>
+          {l.href && <a class="cs-link" href={`${base}${l.href}`}>Read the case study →</a>}
         </div>
       ))}
     </div>
