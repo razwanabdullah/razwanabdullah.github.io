@@ -320,3 +320,16 @@ footer.site a { color: #f3ece0; }
   .vis .peek, .proj:nth-child(even) .vis .peek { right: 0; left: auto; width: 54%; }
   .prose pre, .prose code { max-width: 100%; }
 }
+
+/* Sections keep their breathing room (.wrap's side padding was zeroing the top and bottom) */
+section.wrap { padding-top: 72px; padding-bottom: 72px; }
+@media (max-width: 860px) { section.wrap { padding-top: 52px; padding-bottom: 52px; } }
+
+/* Phones: architecture steps size to their text instead of a 160px-tall box */
+@media (max-width: 640px) { .arch .node { flex: 0 0 auto; } }
+
+/* Dark mode: dark pills and the active menu item need a light outline to stay visible */
+@media (prefers-color-scheme: dark) {
+  .role:nth-child(2) { border: 2px solid var(--text); }
+  header.site nav a[aria-current='page'] { background: var(--text); color: var(--ink); }
+}
