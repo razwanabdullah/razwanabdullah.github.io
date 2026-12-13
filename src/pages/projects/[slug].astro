@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     {d.image && (
       <figure class="shot" data-reveal>
-        <div class="frame"><img src={`${base}${d.image.src}`} alt={d.image.alt} decoding="async" /></div>
+        <div class="frame"><img src={`${base}${d.image.src}?v=2`} alt={d.image.alt} decoding="async" /></div>
         {d.image.caption && <figcaption>{d.image.caption}</figcaption>}
       </figure>
     )}

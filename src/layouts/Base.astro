@@ -70,7 +70,12 @@ const [first, ...rest] = SITE.name.split(' ');
       setTimeout(() => document.querySelectorAll('[data-reveal]:not(.in)').forEach((e) => {
         if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in');
       }), 1500);
-      addEventListener('error', () => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('in')));
+      addEventListener('error', (e) => {
+        const t = e.target;
+        // An image that failed (flaky mobile data, a stale cache): try once more with a fresh URL.
+        if (t && t.tagName === 'IMG' && !t.dataset.retried) { t.dataset.retried = '1'; setTimeout(() => { t.src = t.src.split('?')[0] + '?r=' + Date.now(); }, 800); return; }
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in'));
+      }, true);
     </script>
     <script is:inline>
       {
