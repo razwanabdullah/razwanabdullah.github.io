@@ -7,7 +7,7 @@ order: 1
 links:
   repo: https://github.com/razwanabdullah/jarvis
 image:
-  src: /projects/jarvis-hud.jpg
+  src: /projects/jarvis-screen.jpg
   alt: The Jarvis HUD showing system stats, weather, an activity log and an approval card for a PowerShell command
   caption: The HUD. Jarvis has proposed a command to clean the Downloads folder and is waiting for an Allow or Deny.
 metrics:
