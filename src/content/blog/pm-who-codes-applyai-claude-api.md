@@ -2,7 +2,7 @@
 title: "I'm a fintech product manager who codes: building ApplyAI with React and the Claude API"
 description: "How a digital banking PM in Bangladesh built an AI job-application assistant with React and the Claude API, and what it taught me about shipping AI features that don't break."
 tags: [product manager, AI, Claude API, React, LLM, fintech, Bangladesh, side project]
-date: 2026-12-14
+date: 2026-11-30
 image: /blog/og/pm-who-codes-applyai-claude-api.jpg
 ---
 > **In short:** by day I run digital lending and payment products at a bank in Bangladesh. On the side I built ApplyAI, an open-source tool that reads a CV, scores it against a job post and drafts a cover letter, using React and the Claude API. Getting the AI to answer was easy. Making it reliable is where I learned the most.

@@ -2,7 +2,7 @@
 title: "How my team and I cut loan repayment reconciliation from days to minutes at a Bangladeshi bank"
 description: "A fintech PM's story of automating bulk loan repayment reconciliation for a nano-loan product with 320k borrowers in Bangladesh: from 2–3 days to minutes."
 tags: [fintech, digital lending, Bangladesh, process automation, banking operations, product management]
-date: 2026-12-14
+date: 2026-12-07
 image: /blog/og/loan-repayment-reconciliation-automation.jpg
 ---
 > **In short:** our nano-loan product served hundreds of thousands of borrowers, but every repayment still waited 2 to 3 days for someone to match it manually. My team and I automated that step. It now takes minutes. The trick wasn't clever matching. It was making sure payments arrived already correct.
