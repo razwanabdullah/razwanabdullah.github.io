@@ -3,6 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date || a.data.title.localeCompare(b.data.title));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const media = [
+  { when: 'Feb 2026', kind: 'LinkedIn', title: 'Serving as a Polling Officer in the 13th National Election', note: 'What I learned on duty during Bangladesh’s national election, 11–12 February 2026.', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7428232890875977728/' },
+  { when: 'Dec 2026', kind: 'The Daily Star', title: '24th Bangladesh Business Awards: Prime Bank wins top banking honour', note: 'Featured in The Daily Star’s video on Prime Bank’s Best Financial Institution award.', href: 'https://www.youtube.com/watch?v=-6zA3QQYX_o' },
+  { when: 'Dec 2026', kind: 'YouTube', title: 'Dishari Productions', note: 'My channel explaining AI, tech and money in plain language.', href: 'https://www.youtube.com/@DishariProductions' },
+];
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title="Writing" description="Writing by Razwan Abdullah on digital lending, payments and fintech in Bangladesh, and on building AI tools as a product manager.">
@@ -19,6 +24,18 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
             <span class="label">{fmt(p.data.date)}</span>
             <span><b>{p.data.title}</b><span class="sum">{p.data.description}</span></span>
             <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h2 data-reveal style="margin-top:72px">Talks &amp; media</h2>
+    <ul class="notes">
+      {media.map((m) => (
+        <li data-reveal>
+          <a href={m.href} target="_blank" rel="noopener">
+            <span class="label">{m.when}</span>
+            <span><b>{m.title}</b><span class="sum">{m.kind} · {m.note}</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
       ))}
