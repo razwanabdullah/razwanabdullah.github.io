@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
+---
+<Base title="DAOS: opening a bank account in 14 minutes" description="Case study: Prime Bank's Digital Account Onboarding Solution (DAOS), which opens a bank account with e-KYC in about 14 minutes.">
+  <div class="wrap" id="cs">
+  <style is:inline>
+    .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
+    .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
+    .glance dt{font-weight:700}.glance dd{margin:0}
+    @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
+  </style>
+    <div class="page-head">
+      <a class="label" href={`${base}/`} style="text-decoration:none">← home</a>
+      <div class="label" style="margin-top:28px" data-reveal>Case study · Digital onboarding · Prime Bank</div>
+      <h1 data-reveal style="--d:.08s;font-size:clamp(38px,6vw,76px)">A bank account in 14 minutes</h1>
+      <p class="lede" data-reveal style="--d:.16s">DAOS, the Digital Account Onboarding Solution, lets customers open a Prime Bank account with e-KYC instead of filling in forms at a branch.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric" data-reveal><div class="v">14 min</div><div class="l">to open an account, down from 30 min to 2 days</div></div>
+      <div class="metric" data-reveal style="--d:.1s"><div class="v">18</div><div class="l">guided steps, from OTP to SMS confirmation</div></div>
+    </div>
+
+    <article class="prose" style="padding-bottom:80px">
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <dt>Product</dt><dd>Digital account opening with e-KYC, including an assisted module for staff</dd>
+        <dt>Who uses it</dt><dd>Branch and payroll teams onboarding customers. Each account is booked under the staff member who opened it</dd>
+        <dt>Timeline</dt><dd>Launched in January 2026</dd>
+      </dl>
+
+      <h2>The problem</h2>
+      <p>Opening an account meant a branch visit, paper forms and manual checks, and it took anywhere from 30 minutes to 2 days.</p>
+
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Verify the customer.</strong> OTP to the customer's phone, then the national ID card is captured and its details are filled in automatically by OCR.</li>
+        <li><strong>Check it's really them.</strong> The details are verified with the Election Commission, and a live photo with a liveness test confirms the person matches the ID.</li>
+        <li><strong>Set up the account.</strong> Banking type, account type, branch, transaction profile, nominee, signature, and debit card and cheque book preferences.</li>
+        <li><strong>Compliance built in.</strong> FATCA and PEP/IP declarations are part of the flow, not a separate form.</li>
+        <li><strong>Instant confirmation.</strong> The customer sees an on-screen confirmation and gets an SMS.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <ul>
+        <li><strong>Account opening cut to about 14 minutes</strong>, from 30 minutes to 2 days before</li>
+      </ul>
+
+      <h2>What I learned</h2>
+      <p>Opening an account online can be both faster and better for customers while still meeting every Bangladesh Bank compliance requirement. Building the checks into the flow is what makes that possible.</p>
+    </article>
+  </div>
+</Base>

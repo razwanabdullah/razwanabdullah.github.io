@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
+---
+<Base title="QR cash withdrawal at the branch" description="Case study: QR-based cash withdrawal at Prime Bank branches, cutting average transaction time by 30% and peak-hour queues by 50%.">
+  <div class="wrap" id="cs">
+  <style is:inline>
+    .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
+    .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
+    .glance dt{font-weight:700}.glance dd{margin:0}
+    @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
+  </style>
+    <div class="page-head">
+      <a class="label" href={`${base}/`} style="text-decoration:none">← home</a>
+      <div class="label" style="margin-top:28px" data-reveal>Case study · Branch banking · Prime Bank</div>
+      <h1 data-reveal style="--d:.08s;font-size:clamp(38px,6vw,76px)">Cash without the cheque</h1>
+      <p class="lede" data-reveal style="--d:.16s">Customers scan a QR code at the branch with the MyPrime app, and the teller hands over cash using a reference number. No cheque, no withdrawal slip.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric" data-reveal><div class="v">−50%</div><div class="l">peak-hour queues</div></div>
+      <div class="metric" data-reveal style="--d:.1s"><div class="v">−30%</div><div class="l">average transaction time</div></div>
+    </div>
+
+    <article class="prose" style="padding-bottom:80px">
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <dt>Product</dt><dd>QR-based cash withdrawal at branch counters, using the MyPrime app</dd>
+        <dt>Timeline</dt><dd>Launched in early 2026</dd>
+      </dl>
+
+      <h2>The problem</h2>
+      <p>Withdrawing cash at a branch meant a cheque or a withdrawal slip, a signature check and a wait in line. At peak hours the queues grew long.</p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Every branch has its own QR code.</strong> Staff generate and print it from the admin module.</li>
+        <li><strong>The customer scans and confirms.</strong> In the MyPrime app they scan the branch QR, enter the amount and confirm with an OTP. A reference number arrives by SMS.</li>
+        <li><strong>The teller pays out.</strong> The teller looks up the reference number, verifies the customer, hands over the cash and prints a voucher.</li>
+        <li><strong>Nothing gets stuck.</strong> If a payout isn't completed, the teller can reverse it, and a dashboard shows every withdrawal's status, payout and reversal so exceptions are easy to catch.</li>
+      </ol>
+
+      <h2>Results</h2>
+      <ul>
+        <li><strong>Peak-hour queues down 50%</strong></li>
+        <li><strong>Average transaction time down 30%</strong></li>
+      </ul>
+
+      <h2>What I learned</h2>
+      <p>Taking one small step out of the counter process, the cheque or withdrawal slip, made every transaction faster, and shorter queues followed.</p>
+    </article>
+  </div>
+</Base>

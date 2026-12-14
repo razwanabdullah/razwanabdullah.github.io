@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
+---
+<Base title="Launching nano-loans for small shops with Hishabee" description="Case study: launching Bangladesh's first MSME nano-loan facility through a fintech platform, reaching 500k small businesses.">
+  <div class="wrap" id="cs">
+  <style is:inline>
+    .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
+    .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
+    .glance dt{font-weight:700}.glance dd{margin:0}
+    @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
+  </style>
+    <div class="page-head">
+      <a class="label" href={`${base}/`} style="text-decoration:none">← home</a>
+      <div class="label" style="margin-top:28px" data-reveal>Case study · Digital lending · Prime Bank × Hishabee</div>
+      <h1 data-reveal style="--d:.08s;font-size:clamp(38px,6vw,76px)">Nano-loans for small shops</h1>
+      <p class="lede" data-reveal style="--d:.16s">A first for Bangladesh: shopkeepers on the Hishabee app open a bank account and get a working-capital loan without visiting a branch.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric" data-reveal><div class="v">500k</div><div class="l">small businesses reached</div></div>
+      <div class="metric" data-reveal style="--d:.1s"><div class="v">$60k</div><div class="l">disbursed (BDT 7.4m)</div></div>
+      <div class="metric" data-reveal style="--d:.2s"><div class="v">1st</div><div class="l">MSME nano-loan of its kind in Bangladesh</div></div>
+    </div>
+
+    <article class="prose" style="padding-bottom:80px">
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <dt>Product</dt><dd>Short-term working-capital loans of up to BDT 50,000 for retailers, applied for inside the Hishabee app</dd>
+        <dt>Who it's for</dt><dd>Small shopkeepers, many of them unbanked, who use Hishabee to buy stock from distributors</dd>
+        <dt>Timeline</dt><dd>Launched in mid-2025</dd>
+      </dl>
+
+      <h2>The problem</h2>
+      <p>Shopkeepers often need a few days of credit to buy stock, but most have no bank account and no credit history. Hishabee was already giving them short credit from its own pocket. A bank loan could do this at scale, but only if it was fully digital and fast enough for a next-day delivery.</p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Open an account in the app.</strong> Hishabee's verified customer data, NID check and face match are passed to the bank, and a new shopkeeper gets a Prime Bank account number instantly.</li>
+        <li><strong>Get assessed.</strong> The bank's loan platform scores the shopkeeper using their profile, a few financial questions and short psychometric questions, then sets a loan limit.</li>
+        <li><strong>Borrow for stock.</strong> The shopkeeper picks an amount, accepts the terms, and the loan is paid out and sent on to pay the distributor.</li>
+        <li><strong>Repay automatically.</strong> On the due date the system collects from the shopkeeper's account, with Hishabee's account as a fallback after the grace period.</li>
+      </ol>
+
+      <h2>Key decisions</h2>
+      <ol>
+        <li><strong>Start with a small pilot.</strong> Loans were capped at BDT 50,000 with short tenors, to prove the model before widening it to other partner platforms.</li>
+        <li><strong>Score without a credit history.</strong> Platform data plus psychometric questions let the bank lend to shopkeepers who had never borrowed formally.</li>
+        <li><strong>Make everything configurable.</strong> Limits, tenor, grace period, interest and scoring rules can be changed by the bank from an admin panel, with no code change.</li>
+        <li><strong>Connect by API end to end.</strong> The partner app, the loan platform and the core banking system talk directly, so account opening, disbursal and repayment need no manual steps.</li>
+      </ol>
+
+      <h2>What I learned</h2>
+      <p>Starting with a small, capped pilot got regulators and the business on board faster than a big launch would have.</p>
+      <p style="font-size:14px;color:var(--muted)">USD amounts converted from BDT at about 124 BDT to 1 USD (December 2026).</p>
+    </article>
+  </div>
+</Base>
