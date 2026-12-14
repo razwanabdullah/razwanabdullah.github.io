@@ -336,3 +336,10 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 
 .launch .cs-link { display:inline-block; margin-top:10px; font-weight:700; color:var(--red); text-decoration:none; border-bottom:2px solid currentColor }
 .launch .cs-link:hover { color:var(--text) }
+
+/* Phones: the engine also comes apart, driven by how far it has scrolled through the screen (no pinning). */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .orbit { perspective: 1000px; margin: 12px auto 40px; max-width: 420px; }
+  .engine { transform: rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -24deg)) scale(calc(1 - var(--p) * .3)); }
+  .engine .layer { transform: translateZ(calc(var(--p) * var(--z) * .8px)); }
+}
