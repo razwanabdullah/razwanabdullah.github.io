@@ -121,7 +121,7 @@ p { margin: 0 0 1em; }
   .hero-pin { height: 200vh; }
   .hero-pin .hero { position: sticky; top: 72px; min-height: calc(100vh - 72px); }
 }
-@media (max-width: 860px) { .legend { display: none; } }
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .legend { display: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes flow { to { stroke-dashoffset: -28; } }
 
@@ -340,6 +340,12 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 /* Phones: the engine also comes apart, driven by how far it has scrolled through the screen (no pinning). */
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
   .orbit { perspective: 1000px; margin: 12px auto 40px; max-width: 420px; }
-  .engine { transform: rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -24deg)) scale(calc(1 - var(--p) * .3)); }
+  .engine { transform: rotateX(calc(var(--p) * 60deg)) rotateZ(calc(var(--p) * -26deg)) scale(calc(1 - var(--p) * .4)) translate(calc(var(--p) * -26%), calc(var(--p) * -2%)); }
   .engine .layer { transform: translateZ(calc(var(--p) * var(--z) * .8px)); }
+  /* Same side legend as on PC, sized for a phone */
+  .legend { right: 0; width: 44%; gap: 8px; }
+  .legend li { column-gap: 7px; padding: 4px 6px; }
+  .legend i { width: 9px; height: 9px; margin-top: 4px; border-width: 1.5px; }
+  .legend b { font-size: 13px; }
+  .legend span { font-size: 11px; }
 }
