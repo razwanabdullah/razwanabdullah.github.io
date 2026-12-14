@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date || a.data.title.localeCompare(b.data.title));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Writing" description="Writing by Razwan Abdullah on digital lending, payments and fintech in Bangladesh, and on building AI tools as a product manager.">
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="page-head">
+      <div class="label" data-reveal>notes from the field</div>
+      <h1 class="anaglyph" data-reveal style="--d:.08s">Writing</h1>
+      <p class="lede" data-reveal style="--d:.16s">What I've learned running digital lending and payment products in Bangladesh, and building AI tools on the side.</p>
+    </div>
+    <ul class="notes">
+      {posts.map((p) => (
+        <li data-reveal>
+          <a href={`${base}/blog/${p.id}/`}>
+            <span class="label">{fmt(p.data.date)}</span>
+            <span><b>{p.data.title}</b><span class="sum">{p.data.description}</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -3,8 +3,8 @@ import '../styles/global.css';
 import { SITE } from '../site.config';
 import { getCollection } from 'astro:content';
 const hasNotes = (await getCollection('notes')).length > 0;
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = SITE.tagline, image = '/og-image.jpg' } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; type?: string; ld?: object }
+const { title, description = SITE.tagline, image = '/og-image.jpg', type = 'website', ld } = Astro.props;
 const ogImage = new URL(image, Astro.site ?? 'https://razwanabdullah.github.io').href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://razwanabdullah.github.io').href;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role}`;
@@ -13,6 +13,7 @@ const path = Astro.url.pathname.replace(base, '') || '/';
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Writing' },
   ...(hasNotes ? [{ href: '/notes', label: 'Notes' }] : []),
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -45,10 +46,10 @@ const isHome = path === '/';
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Razwan Abdullah's portfolio" />
+    <meta property="og:image:alt" content={title ?? "Razwan Abdullah's portfolio"} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={pageUrl} />
@@ -56,6 +57,7 @@ const isHome = path === '/';
     <meta property="og:site_name" content={SITE.name} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />

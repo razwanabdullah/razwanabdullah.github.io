@@ -349,3 +349,10 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
   .legend b { font-size: 13px; }
   .legend span { font-size: 11px; }
 }
+
+/* Blog posts */
+.post blockquote { margin: 28px 0; padding: 18px 22px; border-left: 4px solid var(--red); background: var(--card); border-radius: 0 var(--r) var(--r) 0; }
+.post blockquote p { margin: 0; }
+.post img { display: block; max-width: 100%; height: auto; margin: 32px auto; border-radius: var(--r); border: 2px solid var(--text); background: #fff; }
+.post a { overflow-wrap: anywhere; }
+.post h3 { font-size: clamp(21px, 2.4vw, 25px); margin: 36px 0 10px; }
