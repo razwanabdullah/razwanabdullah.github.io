@@ -24,14 +24,14 @@ export const LAUNCHES: { value: string; label: string; detail: string; href?: st
   { value: '320k', label: 'borrowers onboarded', detail: 'Grew the PrimeAgrim nano-loan product after launch: about USD 812k disbursed, auto-repayment from employers, and the PrimeAgrim 2.0 revamp', href: '/case-studies/primeagrim' },
   { value: '500k', label: 'small businesses reached', detail: 'MSME nano-loans with Hishabee, a first in Bangladesh, about USD 60k disbursed', href: '/case-studies/hishabee' },
   { value: '+25%', label: 'digital transaction volume', detail: 'Core banking integrated with bKash, NPSB, DGePay, SonaliPay and AamarPay, in the first quarter' },
-  { value: '14 min', label: 'to open a bank account', detail: 'Helped launch DAOS, digital account opening with e-KYC, so customers no longer visit a branch', href: '/case-studies/daos' },
+  { value: '14 min', label: 'to open a bank account', detail: 'Launched DAOS, digital account opening with e-KYC, so customers no longer visit a branch', href: '/case-studies/daos' },
   { value: '-40%', label: 'fee processing time', detail: 'PrimeCollect, an education fee collection platform; cash-flow visibility up 30%' },
   { value: '-50%', label: 'peak-hour branch queues', detail: 'QR-based cash withdrawal; average transaction time down 30%', href: '/case-studies/qr-cash-withdrawal' },
 ];
 
 export const EXPERIENCE = [
   { role: 'Project Manager', org: 'Prime Bank PLC', when: 'Jun 2024 to now', where: 'Dhaka',
-    text: 'I take digital banking products from first idea to launch day, leading developers, QA engineers and business analysts through requirements, testing and go-live. Along the way I own the plan, budget and risks, and keep senior leadership informed at every step.' },
+    text: 'I take digital banking products from first idea to launch day and grow them after go-live, leading developers, QA engineers and business analysts through requirements, testing and go-live. Along the way I own the plan, budget and risks, and keep senior leadership informed at every step.' },
   { role: 'Graduate Certificate, IT Solutions', org: 'Humber Polytechnic', when: '2020 to 2022', where: 'Toronto',
     text: 'Ontario Graduate Certificate in Information Technology Solutions.' },
   { role: 'Cards, Budgeting & Operations', org: 'First Security Islami Bank PLC', when: '2016 to 2019', where: 'Dhaka',
