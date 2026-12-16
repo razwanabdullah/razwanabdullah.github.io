@@ -38,13 +38,23 @@ I work on digital lending and payment integrations, so I built this report the w
 
 ## The report
 
-| Page | Question it answers |
-| --- | --- |
-| Overview | How included is Bangladesh today, and is it moving forward? |
-| Mobile money and payments | How much inclusion runs on mobile money, and is it becoming everyday payments? |
-| Who is left out | Which groups (women, the poorest, rural adults, the young) are furthest from an account? |
-| Savings, credit and barriers | How do people save and borrow, and why do the unbanked say they have no account? |
-| Product takeaways | What this means for a team building for people without an account |
+Five pages, each answering one question. Every analysis page has four KPI cards for Bangladesh in 2024, a trend line against South Asia, lower middle income countries and the world, and a 2024 ranking of the five South Asian countries with Bangladesh highlighted. The Overview page is at the top of this page.
+
+### Mobile money: is it still Bangladesh's strength?
+
+<figure class="shot"><div class="frame"><img src="/projects/findex-mobile-money.jpg?v=1" alt="The Mobile money page. Cards show mobile money down 8.2 points to 20.8%, digital payments at 33.9% and merchant payments at 2.8%, beside a trend line and a 2024 bar chart where India leads Bangladesh." loading="lazy" decoding="async" /></div><figcaption>Mobile money fell to 20.8% of adults in 2024 as South Asia caught up, and India (23.1%) now leads Bangladesh.</figcaption></figure>
+
+### Who is left out?
+
+<figure class="shot"><div class="frame"><img src="/projects/findex-who-is-left-out.jpg?v=1" alt="The Who is left out page. Cards show 33.3% of women and 53.5% of men with an account, a 20.2-point gender gap and a 12.6-point income gap, beside the gender gap trend and a 2024 bar chart." loading="lazy" decoding="async" /></div><figcaption>Women trail men by 20 points on accounts. In South Asia only Pakistan has a wider gap.</figcaption></figure>
+
+### How do people save and borrow?
+
+<figure class="shot"><div class="frame"><img src="/projects/findex-savings-credit.jpg?v=1" alt="The Savings and credit page. Cards show 20.4% saved, 70.3% borrowed, 1.7% got a mobile loan and a 39.1-point gap between phone and account ownership, beside the saving trend and a 2024 bar chart." loading="lazy" decoding="async" /></div><figcaption>70% borrowed in the past year, but only 20% saved and under 2% got a loan through their phone. Bangladesh saves least of the five countries.</figcaption></figure>
+
+### What does it mean for a product team?
+
+<figure class="shot"><div class="frame"><img src="/projects/findex-findings.jpg?v=1" alt="The Findings page, listing five takeaways for a product team and a sources and method note." loading="lazy" decoding="async" /></div><figcaption>Five takeaways, from the 39-point gap between phones and accounts to informal credit, with sources and method.</figcaption></figure>
 
 ## What the data shows
 
