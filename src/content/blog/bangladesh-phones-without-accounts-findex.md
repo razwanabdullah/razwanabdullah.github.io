@@ -5,7 +5,7 @@ tags: [financial inclusion, Bangladesh, mobile money, Power BI, data analytics, 
 date: 2026-12-16
 image: /blog/og/bangladesh-phones-without-accounts-findex.jpg
 ---
-> **In short:** I built a Power BI dashboard on the World Bank's latest Global Findex survey to see where Bangladesh stands on financial inclusion. The headline surprised me: most adults already carry a phone, but fewer than half have an account, and that share went down between 2021 and 2024.
+> **In short:** I was curious where Bangladesh really stands on financial inclusion, so I did some digging in the World Bank's latest Global Findex survey and built a Power BI dashboard from it. Here's what I found: most adults already carry a phone, but fewer than half have an account, and that share went down between 2021 and 2024.
 
 Bangladesh is often held up as a mobile money success story. So I expected the newest survey to show steady progress.
 
