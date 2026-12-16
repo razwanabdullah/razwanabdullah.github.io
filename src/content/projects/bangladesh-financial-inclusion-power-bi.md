@@ -7,9 +7,9 @@ order: 5
 links:
   repo: https://github.com/razwanabdullah/bangladesh-financial-inclusion-powerbi
 image:
-  src: /projects/findex-preview.jpg
-  alt: Line chart of account ownership from 2011 to 2024. Bangladesh falls to 43.3% in 2024 while South Asia rises to 77.6%.
-  caption: Preview chart made with Python from the project data. Not a Power BI screenshot.
+  src: /projects/findex-overview.jpg
+  alt: The Overview page of the Power BI report. Cards show 43.3% account ownership, 20.8% mobile money, 33.9% digital payments and 82.4% phone ownership for Bangladesh in 2024, beside a line chart against South Asia and a bar chart of five countries.
+  caption: The Overview page in Power BI Desktop. Bangladesh is the darker bar on the right.
 metrics:
   - { value: '43.3%', label: 'adults with an account, 2024' }
   - { value: '39 pts', label: 'gap between phone and account ownership' }
