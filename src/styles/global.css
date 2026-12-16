@@ -295,18 +295,17 @@ footer.site a { color: #f3ece0; }
 .js .proj[data-reveal].in:hover .peek { transform: translate(-14px, -26px) rotate(-1deg) scale(1.06); transition-delay: 0s; }
 .js .proj[data-reveal].in:nth-child(even):hover .peek { transform: translate(14px, -26px) rotate(1deg) scale(1.06); }
 
-/* Project page screenshot: wipes open, zooms out into place, drifts with scroll and tilts with the mouse */
+/* Project page screenshot: wipes open and tilts with the mouse */
 .js .shot[data-reveal] { transform: none; }
 .shot .frame { overflow: hidden; border-radius: var(--r); border: 2px solid var(--text); box-shadow: 10px 10px 0 var(--cyan); transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s, box-shadow .3s; }
 .shot .frame:hover { box-shadow: 14px 14px 0 var(--red); }
-.shot .frame img { border: 0; box-shadow: none; border-radius: 0; transform: translateY(var(--sy, 0px)) scale(1.06); }
+/* The whole screenshot always shows: no zoom or drift inside the frame, which would crop its edges */
+.shot .frame img { border: 0; box-shadow: none; border-radius: 0; transform: none; scale: 1; }
 @media (hover: hover) and (min-width: 861px) {
   .js .shot[data-reveal] .frame { clip-path: inset(0 100% 0 0 round var(--r)); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1), transform .3s, box-shadow .3s; }
   .js .shot[data-reveal].in .frame { clip-path: inset(0 0 0 0 round var(--r)); }
-  .js .shot[data-reveal] .frame img { scale: 1.25; transition: scale 1.6s cubic-bezier(.2,.7,.2,1); }
-  .js .shot[data-reveal].in .frame img { scale: 1; }
 }
-@media (max-width: 860px) { .js .shot[data-reveal] { opacity: 1; } .shot .frame img { transform: none; } }
+@media (max-width: 860px) { .js .shot[data-reveal] { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .js .proj[data-reveal] .peek, .js .proj[data-reveal]:nth-child(even) .peek { opacity: 1; transform: rotate(4deg); }
   .js .shot[data-reveal] .frame { clip-path: none; }
