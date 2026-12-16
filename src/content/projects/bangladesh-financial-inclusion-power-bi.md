@@ -46,7 +46,7 @@ Five pages, each answering one question. Every analysis page has four KPI cards 
 
 ### Who is left out?
 
-<figure class="shot"><div class="frame"><img src="/projects/findex-who-is-left-out.jpg?v=1" alt="The Who is left out page. Cards show 33.3% of women and 53.5% of men with an account, a 20.2-point gender gap and a 12.6-point income gap, beside the gender gap trend and a 2024 bar chart." loading="lazy" decoding="async" /></div><figcaption>Women trail men by 20 points on accounts. In South Asia only Pakistan has a wider gap.</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="/projects/findex-who-is-left-out.jpg?v=1" alt="The Who is left out page. Cards show 33.3% of women and 53.5% of men with an account, a 20.2-point gender gap and a 12.6-point income gap, beside the gender gap trend and a 2024 bar chart." loading="lazy" decoding="async" /></div><figcaption>Women trail men by 20 points on accounts. Of the five countries in the report, only Pakistan has a wider gap.</figcaption></figure>
 
 ### How do people save and borrow?
 
