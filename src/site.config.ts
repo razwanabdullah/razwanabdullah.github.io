@@ -8,7 +8,7 @@ export const SITE = {
   email: 'razwanabdullah8@gmail.com',
   github: 'https://github.com/razwanabdullah',
   linkedin: 'https://www.linkedin.com/in/razwan-abdullah',
-  cv: '/cv.pdf?v=9',
+  cv: '/cv.pdf?v=10',
   youtube: 'https://www.youtube.com/@DishariProductions',
 };
 
