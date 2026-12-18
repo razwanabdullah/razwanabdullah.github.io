@@ -1,6 +1,11 @@
 # Razwan Abdullah · Portfolio
 
-Astro static site: home, project case studies, and notes. Deploys to GitHub Pages.
+**Live site:** [razwanabdullah.github.io](https://razwanabdullah.github.io)
+
+My personal portfolio: project case studies from digital banking (PrimeAgrim nano-loans, Hishabee MSME lending, digital account opening), my AI and data projects, blog posts and my CV. Built with [Astro](https://astro.build) as a static site and deployed to GitHub Pages by GitHub Actions on every push.
+
+## Tech stack
+Astro · TypeScript · Markdown content collections · GitHub Actions · GitHub Pages · Cloudflare Web Analytics (cookie-free)
 
 ## Edit content
 - Name, links, skills: `src/site.config.ts`
@@ -18,3 +23,6 @@ Astro static site: home, project case studies, and notes. Deploys to GitHub Page
 1. Push to a repo named `razwanabdullah.github.io` (or any repo; then set `BASE=/<repo>` in the workflow env).
 2. Repo Settings > Pages > Source: GitHub Actions.
 3. Every push to `main` runs `.github/workflows/deploy.yml`.
+
+## Licence
+The source code is MIT (see [LICENSE](LICENSE)). The written content, case studies, CV and images are © Razwan Abdullah.
