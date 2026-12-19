@@ -68,3 +68,11 @@ The data comes from the World Bank Indicators API, reshaped in Python into a sta
 You can see every page on the [project page](/projects/bangladesh-financial-inclusion-power-bi/), and the data, measures and the Power BI file are on [GitHub](https://github.com/razwanabdullah/bangladesh-financial-inclusion-powerbi).
 
 *Disclaimer: All data is public (World Bank, The Global Findex Database 2025, CC BY 4.0). Figures are survey estimates for adults age 15 and over.*
+
+## References
+
+1. Klapper, L., Singer, D., Starita, L. and Norris, A. (2025). *The Global Findex Database 2025: Connectivity and Financial Inclusion in the Digital Economy*. World Bank. [hdl.handle.net/10986/43438](https://hdl.handle.net/10986/43438)
+2. World Bank (2025). *Global Financial Inclusion (Global Findex) Database*. World Bank Data Catalog. Licensed under CC BY 4.0. [datacatalog.worldbank.org](https://datacatalog.worldbank.org/search/dataset/0039935/global-financial-inclusion-global-findex-database)
+3. World Bank. *Indicators API* (source 28, Global Findex). World Bank Data Help Desk. [datahelpdesk.worldbank.org](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation)
+4. Abdullah, R. (2026). *Bangladesh Financial Inclusion Dashboard*: Power BI file, data and DAX measures. GitHub. [github.com/razwanabdullah/bangladesh-financial-inclusion-powerbi](https://github.com/razwanabdullah/bangladesh-financial-inclusion-powerbi)
+5. Creative Commons. *Attribution 4.0 International (CC BY 4.0)*. [creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/)
