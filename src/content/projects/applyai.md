@@ -57,7 +57,7 @@ async function callClaudeJSON(systemPrompt, userMessage) {
 }
 ```
 
-- **No backend, on purpose.** It's a local, single-user tool, so it calls the Claude API straight from the browser. The API key stays on your machine, either in a `.env` file that is never committed or in the browser itself. The README warns against deploying a build with a key baked in.
+- **The API key never reaches the browser.** The page sends only the prompt to `/api/claude`, a small server function that checks the request and adds the key. It runs inside the Vite dev server locally and as a Vercel function when deployed, so the app can be shared without exposing the key.
 - **Honest scoring.** The prompt asks for gaps and a candid verdict as well as strengths, so the score is useful rather than flattering.
 
 ## What's next
