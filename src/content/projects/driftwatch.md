@@ -5,6 +5,7 @@ domain: Data and analytics
 stack: [Python, River, pandas, matplotlib, Open-Meteo / GloFAS]
 order: 6
 links:
+  demo: /projects/driftwatch-dashboard/
   repo: https://github.com/razwanabdullah/driftwatch
 image:
   src: /projects/driftwatch-jamuna.png
@@ -35,6 +36,8 @@ architecture:
 ---
 
 ## The question
+
+Open the [live dashboard](/projects/driftwatch-dashboard/) to see each river's status and 30-day forecast.
 
 Every monsoon, Bangladesh's big rivers rise. Most years that is normal. Some years it becomes a flood that reaches millions of people. I wanted to know whether a small program could tell the difference **as the data arrives**, one day at a time, the way a real warning system has to work, without seeing the future.
 
