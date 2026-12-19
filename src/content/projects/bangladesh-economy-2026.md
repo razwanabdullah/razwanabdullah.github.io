@@ -44,19 +44,19 @@ Seven tabs, each answering one question. Every analysis tab has four headline ca
 
 ### Prices and rates: is inflation beaten?
 
-<figure class="shot"><div class="frame"><img src="/projects/bdecon-prices.jpg?v=1" alt="The Prices and rates tab. Cards show 7.97% inflation, an 8.63% 12-month average, 7.71% wage growth and a 9.5% policy rate, above an inflation line against the 7.5% target and a step chart of the policy rate." loading="lazy" decoding="async" /></div><figcaption>Inflation fell below 8% for the first time in 52 months, but wages are still rising more slowly than prices.</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="/projects/bdecon-prices.jpg?v=2" alt="The Prices and rates tab. Cards show 7.97% inflation, an 8.63% 12-month average, 7.71% wage growth and a 9.5% policy rate, above an inflation line against the 7.5% target and a step chart of the policy rate." loading="lazy" decoding="async" /></div><figcaption>Inflation fell below 8% for the first time in 52 months, but wages are still rising more slowly than prices.</figcaption></figure>
 
 ### External sector: where did the dollars come from?
 
-<figure class="shot"><div class="frame"><img src="/projects/bdecon-external.jpg?v=1" alt="The External sector tab. Cards show $35.56 bn of remittances, $48.00 bn of exports, $13.09 bn of exports in Q1 FY27 and $34.15 bn of gross reserves, above a reserves line chart and a remittances and exports bar chart." loading="lazy" decoding="async" /></div><figcaption>Record remittances held reserves near $34 bn while exports stood still.</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="/projects/bdecon-external.jpg?v=2" alt="The External sector tab. Cards show $35.56 bn of remittances, $48.00 bn of exports, $13.09 bn of exports in Q1 FY27 and $34.15 bn of gross reserves, above a reserves line chart and a remittances and exports bar chart." loading="lazy" decoding="async" /></div><figcaption>Record remittances held reserves near $34 bn while exports stood still.</figcaption></figure>
 
 ### Banks and markets: why isn't anyone borrowing?
 
-<figure class="shot"><div class="frame"><img src="/projects/bdecon-banks.jpg?v=1" alt="The Banks and markets tab. Cards show a 33.8% NPL ratio, Tk 6.27 trn of bad loans, 4.17% private credit growth and the DSEX at 5,571, above line charts of credit growth, NPLs and the DSEX." loading="lazy" decoding="async" /></div><figcaption>One in three bank loans is non-performing, and private credit growth hit a record low of 4.17%. Stocks rallied anyway.</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="/projects/bdecon-banks.jpg?v=2" alt="The Banks and markets tab. Cards show a 33.8% NPL ratio, Tk 6.27 trn of bad loans, 4.17% private credit growth and the DSEX at 5,571, above line charts of credit growth, NPLs and the DSEX." loading="lazy" decoding="async" /></div><figcaption>One in three bank loans is non-performing, and private credit growth hit a record low of 4.17%. Stocks rallied anyway.</figcaption></figure>
 
 ### FY27 outlook: what do forecasters expect?
 
-<figure class="shot"><div class="frame"><img src="/projects/bdecon-outlook.jpg?v=1" alt="The FY27 outlook tab. Cards show international growth forecasts of 3.2–4.3% against a 6.5% government target and inflation forecasts of 8.6–10.9%, above a forecasts bar chart with a growth and inflation toggle, a credit ratings table, and lists of risks and upside factors." loading="lazy" decoding="async" /></div><figcaption>The IMF, World Bank, ADB, Fitch and Moody's expect 3.2–4.3% growth in FY27, well below the 6.5% target.</figcaption></figure>
+<figure class="shot"><div class="frame"><img src="/projects/bdecon-outlook.jpg?v=2" alt="The FY27 outlook tab. Cards show international growth forecasts of 3.2–4.3% against a 6.5% government target and inflation forecasts of 8.6–10.9%, above a forecasts bar chart with a growth and inflation toggle, a credit ratings table, and lists of risks and upside factors." loading="lazy" decoding="async" /></div><figcaption>The IMF, World Bank, ADB, Fitch and Moody's expect 3.2–4.3% growth in FY27, well below the 6.5% target.</figcaption></figure>
 
 ## What the data shows
 
