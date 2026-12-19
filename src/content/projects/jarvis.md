@@ -5,6 +5,7 @@ domain: AI tools
 stack: [Python, Claude API, Tool use, Vision, pywebview, openWakeWord, edge-tts, PyAutoGUI, Gmail API]
 order: 1
 links:
+  demo: https://razwanabdullah.github.io/jarvis/
   repo: https://github.com/razwanabdullah/jarvis
 image:
   src: /projects/jarvis-screen.jpg
