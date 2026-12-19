@@ -47,9 +47,20 @@ The IMF, World Bank, ADB, Fitch and Moody's expect 3.2–4.3% growth in FY27. Th
 
 ![The FY27 outlook tab: forecast ranges, a bar chart of forecasts by institution, credit ratings, and risks](/projects/bdecon-outlook.jpg)
 
-## What I take from it
+## How Bangladesh could strengthen its economy
 
-The external crisis of 2022–24 is over. A real recovery now depends on two things at home: cleaning up the banks, and getting businesses borrowing and investing again.
+The IMF, World Bank and ADB point to the same reform priorities:
+
+1. **Clean up the banks.** Resolve weak banks under the new Bank Resolution Act and stop repeated loan rescheduling, so banks can lend again.
+2. **Collect more revenue.** Widen the tax net and cut exemptions, so the government borrows less from banks.
+3. **Fix energy supply.** Secure gas and clear power arrears. Factories can't expand while supply is unreliable.
+4. **Keep inflation coming down.** Cut rates only as prices ease, and keep the exchange rate flexible.
+5. **Make investing easier.** Simplify permits, customs and contract enforcement to bring back private and foreign investment.
+6. **Diversify exports.** Grow leather, light engineering, pharmaceuticals and IT services, and use the time before LDC graduation in 2029 to prepare.
+
+## The positive outlook
+
+The foundations for a recovery are in place. The dollar crisis is over, reserves are back to $34 bn and Moody's has raised its outlook to stable. Inflation is at its lowest in four years, and rates have started to come down. Exports grew 6.3% in July–September 2026. The World Bank sees growth rising to 3.9% in FY28, and with bank reform and reliable energy, Bangladesh's young workforce and record remittances can take it well beyond that.
 
 [Explore the full dashboard](/projects/bangladesh-economy-2026-dashboard/) to switch views, compare forecasts and see the source behind every number.
 
