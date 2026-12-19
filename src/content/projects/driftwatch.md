@@ -1,6 +1,6 @@
 ---
 title: DriftWatch
-summary: A live flood-warning detector for Bangladesh's Jamuna, Padma and Meghna rivers. It learns what "normal" looks like one day at a time, caught all 8 major Jamuna floods in 30 years, checks whether normal itself is changing, and finds that Bihar rain gives the Padma about 6 days of warning.
+summary: "Rain falls in Bihar. Six days later, the Padma rises in Bangladesh. DriftWatch is a machine learning detector that reads 30 years of river data one day at a time, never seeing tomorrow, and still caught all 8 major Jamuna floods."
 domain: Machine learning
 stack: [Python, River, pandas, matplotlib, Open-Meteo / GloFAS]
 order: 3
@@ -35,13 +35,19 @@ architecture:
   - { name: 'Daily dashboard', detail: 'Status per river with icon and word, charts and honest limits' }
 ---
 
-## The question
+## A river that rises every year
 
-Open the [live dashboard](/projects/driftwatch-dashboard/) to see each river's status and 30-day forecast.
+In 1998, the Jamuna at Bahadurabad stayed above its danger level for 66 days. In 2019 it climbed 166 cm over the line, a record at the time.
 
-Every monsoon, Bangladesh's big rivers rise. Most years that is normal. Some years it becomes a flood that reaches millions of people. I wanted to know whether a small program could tell the difference **as the data arrives**, one day at a time, the way a real warning system has to work, without seeing the future.
+But the Jamuna rises **every** monsoon. Most years, that's just the river breathing. The hard part of a flood warning isn't spotting high water. It's telling *normal-high* from *dangerous-high*, today, without knowing what tomorrow brings.
 
-## What it found
+So I set myself one rule: **the model never sees the future.** It reads 30 years of river flow one day at a time, judges each day only on what it has learned so far, and only then learns from it. That's the exact position a real warning system is in.
+
+Open the [live dashboard](/projects/driftwatch-dashboard/) to see where each river stands today, with a 30-day forecast.
+
+## The scorecard
+
+I tested three detectors against the 8 years the Jamuna crossed its official danger level (1998, 2007, 2016, 2017, 2019, 2020, 2022 and 2024):
 
 | Detector | Floods caught | False-alarm years | Precision |
 |---|---|---|---|
@@ -49,28 +55,34 @@ Every monsoon, Bangladesh's big rivers rise. Most years that is normal. Some yea
 | B. Batch rule + official danger level | 7 of 8 | 15 | 32% |
 | **C. Live stream detector (River)** | **8 of 8** | **13** | **38%** |
 
-The live detector was the best of the three, even though it never looks ahead.
+The one with the *least* information won. It can't look ahead, yet it missed nothing and raised the fewest false alarms.
 
-- **Is "normal" changing?** A drift detector (ADWIN) found no lasting change in 30 years. The first version raised 27 false alarms, because river data has memory and ADWIN assumes each day is independent. Feeding it one average per month fixed that, which I tested on made-up data with a known shift first.
-- **Three rivers.** All three rivers alerted together in 2003, 2010, 2017 and 2024. When the big rivers rise at the same time, the water has nowhere to go.
-- **Rain gives warning.** The Padma rises about **6 days** after heavy rain near Patna in Bihar. The Jamuna follows Assam rain by about 1 day and the Meghna follows Cherrapunji rain by about 2.
+## Three things I didn't expect
 
-<figure class="shot"><div class="frame"><img src="/projects/driftwatch-padma.png" alt="A line chart of Padma river flow over the last year with a dashed 30-day forecast. In September and October 2026 the line rises above its estimated danger level." loading="lazy" decoding="async" /></div><figcaption>The Padma card. Its danger level is estimated from past yearly peaks, because no official level was available.</figcaption></figure>
+**1. Six days of warning are hiding in the rain.** I shifted upstream rainfall forward day by day until it lined up with each river. The Padma rises about **6 days** after heavy rain near Patna in Bihar, roughly 500 km up the Ganges. For people downstream, that's almost a week.
+
+**2. The textbook drift detector cried wolf 27 times.** I used ADWIN to ask a bigger question: is "normal" itself changing? It raised 27 alarms in 30 years. The cause was that river data has memory (a wet day is followed by another wet day), and ADWIN assumes every day is a fresh, independent clue. Feeding it one average per month brought the alarms to **0**. I tested that fix first on made-up data with a planted shift, and it found the shift. The real answer: yearly peaks rose only 4% in 20 years, so the Jamuna's normal is holding steady.
+
+**3. The Padma flowed at 0 m³/s.** One of the world's great rivers, bone dry, said the model. The point I'd picked sat in a grid square *next to* the channel. A small search through the 81 squares nearby found the real river. The lesson I keep: always ask whether a number makes sense before trusting it.
+
+<figure class="shot"><div class="frame"><img src="/projects/driftwatch-padma.png" alt="A line chart of Padma river flow over the last year with a dashed 30-day forecast. In September and October 2026 the line rises above its estimated danger level." loading="lazy" decoding="async" /></div><figcaption>The Padma card from the daily dashboard. Its danger level is estimated from past yearly peaks, because no official level was available.</figcaption></figure>
+
+And when all three rivers alert together, as they did in 2003, 2010, 2017 and 2024, the water has nowhere to go.
 
 ## How it's built
 
-A Python script downloads 30 years of daily river flow from the Open-Meteo Flood API (the GloFAS model). For each month, the River library keeps a running estimate of the top 5% of flow. A day is flagged when its flow is above both that running level and the danger level. Each day is judged only on what was learned before it, then added to what the model knows. Alerts that sit close together are grouped into events, and each event is checked against eight flood years from published reports. A second script builds a daily dashboard with each river's status and a 30-day forecast.
+Python pulls 30 years of daily river flow (GloFAS v4) and rainfall (ERA5) from Open-Meteo. For each calendar month, the River library keeps a running estimate of the top 5% of flow. A day is flagged when it is above both that level and the danger level. Nearby alerts are grouped into events and scored against the 8 known flood years. A second script builds the daily dashboard: a status for each river (always an icon and a word, never colour alone) and its 30-day forecast.
 
 ## Decisions I made
 
-- **Decide first, then learn.** This keeps the test honest: the detector never sees today before judging today.
-- **Official thresholds beat rough rules.** My estimated danger level caught only 6 of 8 Jamuna floods, while the official level caught all 8.
-- **Check that the numbers make sense.** The Padma first showed 0 m³/s because the model's grid square sat next to the river. A small search found the square on the real channel.
-- **Status never relies on colour alone.** Every status on the dashboard has an icon and a word.
+- **Decide first, then learn.** It's the only honest test of a live system.
+- **Trust expert thresholds when they exist.** My own estimated danger level caught only 6 of 8 Jamuna floods. The official level caught all 8.
+- **Fix the input, not the detector.** ADWIN was fine; it was my data that broke its assumption.
+- **Accept false alarms over missed floods.** Tightening the rule cut false alarms but missed 2016. For floods, a miss costs more.
 
 ## Honest limits
 
-This is a learning project, not a warning service. GloFAS is a model, not a gauge, and it under-estimates some floods (2016 on the Jamuna). One rain point is not a whole river basin. For real flood warnings, follow Bangladesh's Flood Forecasting and Warning Centre (FFWC).
+This is a learning project, not a warning service. GloFAS is a computer model, not a river gauge, and it under-estimates some floods (2016 on the Jamuna). One rain point is not a whole river basin. For real flood warnings, follow Bangladesh's Flood Forecasting and Warning Centre (FFWC).
 
 ## References
 
