@@ -3,7 +3,7 @@ title: DriftWatch
 summary: A live flood-warning detector for Bangladesh's Jamuna, Padma and Meghna rivers. It learns what "normal" looks like one day at a time, caught all 8 major Jamuna floods in 30 years, checks whether normal itself is changing, and finds that Bihar rain gives the Padma about 6 days of warning.
 domain: Machine learning
 stack: [Python, River, pandas, matplotlib, Open-Meteo / GloFAS]
-order: 6
+order: 3
 links:
   demo: /projects/driftwatch-dashboard/
   repo: https://github.com/razwanabdullah/driftwatch

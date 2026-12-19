@@ -3,7 +3,7 @@ title: Bangladesh Financial Inclusion Dashboard
 summary: 82% of adults in Bangladesh own a phone, but only 43% have an account. A Power BI report on who is left out, how people pay, save and borrow, and how Bangladesh compares with its neighbours, built on World Bank survey data.
 domain: Data and analytics
 stack: [Power BI, DAX, Power Query, Python, D3.js]
-order: 5
+order: 6
 links:
   demo: /projects/bangladesh-financial-inclusion-dashboard/
   repo: https://github.com/razwanabdullah/bangladesh-financial-inclusion-powerbi

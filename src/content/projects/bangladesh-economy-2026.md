@@ -3,7 +3,7 @@ title: Bangladesh Economy 2026 Dashboard
 summary: Record remittances of $35.56 bn, but one in three bank loans is bad and private credit is at a record low. An interactive dashboard on Bangladesh's economy in 2026 and what forecasters expect for FY27, with every figure sourced.
 domain: Data and analytics
 stack: [Python, pytest, D3.js, GitHub Actions]
-order: 4
+order: 5
 links:
   demo: /projects/bangladesh-economy-2026-dashboard/
   repo: https://github.com/razwanabdullah/bangladesh-economy-2026

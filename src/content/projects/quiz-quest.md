@@ -3,7 +3,7 @@ title: Quiz Quest, an Android trivia game
 summary: A fast, colourful trivia game built with Godot 4. Ten questions a round, a countdown on each one, and a bonus for answering quickly.
 domain: Games
 stack: [Godot 4, GDScript, Android]
-order: 3
+order: 4
 links:
   demo: https://razwanabdullah.github.io/quiz-quest/
   repo: https://github.com/razwanabdullah/quiz-quest
