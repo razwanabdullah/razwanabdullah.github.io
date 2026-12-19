@@ -64,4 +64,21 @@ The foundations for a recovery are in place. The dollar crisis is over, reserves
 
 [Explore the full dashboard](/projects/bangladesh-economy-2026-dashboard/) to switch views, compare forecasts and see the source behind every number.
 
+## References
+
+The full list of 52 references, numbered against every figure, is on the [project page](/projects/bangladesh-economy-2026#references) and in the [GitHub repository](https://github.com/razwanabdullah/bangladesh-economy-2026#references). The main sources for this post:
+
+- Bangladesh Sangbad Sangstha (BSS). *Remittance inflow hits record $35.56bn in FY26*. [Link](https://www.bssnews.net/business/401609).
+- Dhaka Tribune. *Inflation eases further in November to 7.97%*. [Link](https://www.dhakatribune.com/business/426955/inflation-eases-further-in-november-to-7.97%25).
+- Dhaka Tribune. *One in every three taka of bank loans now in default*. [Link](https://www.dhakatribune.com/business/419008/bangladesh-ranks-1-globally-for-npls).
+- International Monetary Fund. *Bangladesh: 2025 Article IV Consultation (IMF Country Report No. 26/24)*. [Link](https://www.imf.org/-/media/files/publications/cr/2026/english/1bgdea2026001-source-pdf.pdf).
+- Prothom Alo English. *World Bank Bangladesh Development Update, October 2026: 'Make subsidies and social protection work better for the poor'*. [Link](https://en.prothomalo.com/amp/story/business/local/qgylemzmn1).
+- The Business Standard. *June exports rebound, but FY26 earnings edge down to $48b*. [Link](https://www.tbsnews.net/node/1478001).
+- The Daily Star. *BB cuts policy rate to 9.5%, first reduction in six years*. [Link](https://www.thedailystar.net/business/banking/news/bb-cuts-policy-rate-95-after-2-years-4236481).
+- The Financial Express. *IMF further cuts Bangladesh's FY27 growth forecast to 3.2pc*. [Link](https://thefinancialexpress.com.bd/economy/imf-further-cuts-bangladeshs-fy27-growth-forecast-to-32pc).
+- The Financial Express. *JS passes Tk 9.38 trillion budget for FY27*. [Link](https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27).
+- United News of Bangladesh (UNB). *Forex reserves climb to $34.15bn on steady FY27 remittance inflow*. [Link](https://unb.com.bd/category/Business/forex-reserves-climb-to-3415bn-on-steady-fy27-remittance-inflow/202868).
+- United News of Bangladesh (UNB). *Moody's upgrades Bangladesh's outlook to stable from negative, affirms B2 rating*. [Link](https://unb.com.bd/category/Business/moodys-upgrades-bangladeshs-outlook-to-stable-from-negative-affirms-b2-rating/195440).
+- United News of Bangladesh (UNB). *Over one-third of bank loans now classified as bad as NPLs hit Tk 6.27 lakh crore*. [Link](https://unb.com.bd/category/Business/over-one-third-of-bank-loans-now-classified-as-bad-as-npls-hit-tk-627-lakh-crore/201090).
+
 *Disclaimer: All data is public, from Bangladesh Bank, BBS, EPB, the Finance Division, the IMF, the World Bank, ADB and the rating agencies, via news reports between Dec 2025 and Dec 2026. Shading for the change of government shows when things changed, not why.*
