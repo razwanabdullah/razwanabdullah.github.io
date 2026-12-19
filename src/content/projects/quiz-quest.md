@@ -5,6 +5,7 @@ domain: Games
 stack: [Godot 4, GDScript, Android]
 order: 3
 links:
+  demo: https://razwanabdullah.github.io/quiz-quest/
   repo: https://github.com/razwanabdullah/quiz-quest
 image:
   src: /projects/quiz-quest-screens.jpg
