@@ -5,6 +5,7 @@ domain: AI tools
 stack: [React 18, Vite 5, Claude API, JavaScript]
 order: 2
 links:
+  demo: https://razwanabdullah.github.io/applyai/
   repo: https://github.com/razwanabdullah/applyai
 image:
   src: /projects/applyai-tracker.jpg
@@ -57,7 +58,8 @@ async function callClaudeJSON(systemPrompt, userMessage) {
 }
 ```
 
-- **The API key never reaches the browser.** The page sends only the prompt to `/api/claude`, a small server function that checks the request and adds the key. It runs inside the Vite dev server locally and as a Vercel function when deployed, so the app can be shared without exposing the key.
+- **The API key never reaches the browser.** The page sends only the prompt to `/api/claude`, a small server function that checks the request and adds the key. It runs inside the Vite dev server locally, so the key stays on my machine.
+- **A free public demo.** The live demo on GitHub Pages makes no AI calls: it fills in a sample CV and job and shows sample results made for them, so anyone can click through the whole app without a key and without using anyone's credits.
 - **Honest scoring.** The prompt asks for gaps and a candid verdict as well as strengths, so the score is useful rather than flattering.
 
 ## What's next
