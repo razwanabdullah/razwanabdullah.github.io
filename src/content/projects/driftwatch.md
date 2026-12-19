@@ -1,7 +1,7 @@
 ---
 title: DriftWatch
 summary: A live flood-warning detector for Bangladesh's Jamuna, Padma and Meghna rivers. It learns what "normal" looks like one day at a time, caught all 8 major Jamuna floods in 30 years, checks whether normal itself is changing, and finds that Bihar rain gives the Padma about 6 days of warning.
-domain: Data and analytics
+domain: Machine learning
 stack: [Python, River, pandas, matplotlib, Open-Meteo / GloFAS]
 order: 6
 links:
@@ -71,3 +71,13 @@ A Python script downloads 30 years of daily river flow from the Open-Meteo Flood
 ## Honest limits
 
 This is a learning project, not a warning service. GloFAS is a model, not a gauge, and it under-estimates some floods (2016 on the Jamuna). One rain point is not a whole river basin. For real flood warnings, follow Bangladesh's Flood Forecasting and Warning Centre (FFWC).
+
+## References
+
+- Montiel, J., Halford, M., Mastelini, S. M., et al. (2021). [River: machine learning for streaming data in Python](https://jmlr.org/papers/v22/20-1380.html). *Journal of Machine Learning Research*, 22(110), 1-8.
+- Bifet, A., & Gavaldà, R. (2007). Learning from time-changing data with adaptive windowing (ADWIN). *Proceedings of the 2007 SIAM International Conference on Data Mining*, 443-448.
+- Harrigan, S., Zsoter, E., Alfieri, L., et al. (2020). GloFAS-ERA5 operational global river discharge reanalysis 1979-present. *Earth System Science Data*, 12, 2043-2060.
+- Hersbach, H., Bell, B., Berrisford, P., et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999-2049.
+- Flood years and the Bahadurabad danger level: FFWC gauge records as reported in published studies and news, listed in the repo's [flood_truth_sources.md](https://github.com/razwanabdullah/driftwatch/blob/main/flood_truth_sources.md).
+
+Data credits: [flood and weather data by Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Contains modified Copernicus Emergency Management Service and Copernicus Climate Change Service information 2026.
