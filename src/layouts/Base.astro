@@ -36,6 +36,7 @@ const personLd = {
   sameAs: [SITE.linkedin, SITE.github, SITE.youtube],
 };
 const isHome = path === '/';
+import ReactorLogo from '../components/ReactorLogo.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -63,13 +64,17 @@ const isHome = path === '/';
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" /></noscript>
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <meta name="theme-color" content="#0d2b2c" />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href={`${base}/`}>{first.toLowerCase()}<b>.</b></a>
+        <a class="brand" href={`${base}/`}><ReactorLogo /><span>{first.toLowerCase()}<b>.</b></span></a>
         <nav>
           {nav.map((n) => (
             <a href={`${base}${n.href}`} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
