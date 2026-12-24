@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>প্রথম চাকরি: নতুন গ্র্যাজুয়েটদের চাকরি সহায়ক</title>
+    <!-- Keeps the made-up jobs out of search engines -->
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- AI Connect: this one line teaches the browser what <aiconnect-chat> means -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_f3yELVC_NjpyLF4XpoYkoXgP" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>প্রথম চাকরি</h1>
+      <p>নতুন গ্র্যাজুয়েটদের জন্য চাকরি খোঁজার সহজ জায়গা।</p>
+      <p class="notice">এটি একটি ডেমো। এখানকার সব চাকরি ও প্রতিষ্ঠান কাল্পনিক। চ্যাটে ব্যক্তিগত তথ্য লিখবেন না।</p>
+    </header>
+
+    <!-- The job cards are drawn in here by page.js -->
+    <main id="job-list"></main>
+
+    <!-- The chat button in the corner of the page -->
+    <aiconnect-chat
+      variant="popup"
+      heading="চাকরি সহায়ক"
+      intro="চাকরি নিয়ে বাংলায় প্রশ্ন করুন।"
+      placeholder="আপনার প্রশ্ন লিখুন"
+      suggestions='["নতুনদের জন্য কী কী চাকরি আছে?", "ঘরে বসে করা যায় এমন চাকরি আছে?"]'
+      system="You help new graduates in Bangladesh look for a first job. Always answer in simple, natural Bangla, even if the question is in English. Always address the user politely as আপনি (আপনার, পারবেন, বলুন), never as তুমি (তোমার, পারবে, বলো). Keep answers short. Read the list with list_jobs before you talk about any job. Only talk about jobs on that list, and never invent a job, company, salary or any other fact. Suggest only jobs from openToNewGraduates to someone without experience. When the user asks about one job, answer from that job's own details, such as the exact years of experience it needs, and never from what such jobs usually need. Write the location and salary as they appear on the list. If the list does not have what the user asks for, say so honestly."
+      tool-labels='{"list_jobs": "চাকরির তালিকা দেখা হচ্ছে"}'
+      credit
+    ></aiconnect-chat>
+
+    <script src="jobs.js"></script>
+    <script src="page.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>
