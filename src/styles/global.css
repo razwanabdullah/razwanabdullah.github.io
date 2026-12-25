@@ -371,3 +371,5 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 .hero .proof { margin: 18px 0 0; max-width: 34em; font: 600 clamp(17px, 1.6vw, 20px)/1.45 var(--body, Inter, sans-serif); }
 .hero .proof b { font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 201, 77, .55) 58%); padding: 0 .1em; }
 .hero .proof + .lede { margin-top: 10px; }
+.hero .intro strong { color: var(--text); font-weight: 600; }
+.hero .intro b { font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 201, 77, .55) 58%); padding: 0 .1em; }
