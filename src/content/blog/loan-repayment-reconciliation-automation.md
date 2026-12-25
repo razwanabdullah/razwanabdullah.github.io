@@ -1,11 +1,11 @@
 ---
 title: "How my team and I cut loan repayment reconciliation from days to minutes at a Bangladeshi bank"
-description: "A fintech PM's story of automating bulk loan repayment reconciliation for a nano-loan product with 320k workers onboarded in Bangladesh: from 2–3 days to minutes."
+description: "A fintech PM's story of automating bulk loan repayment reconciliation for a nano-loan product with 320k customers onboarded in Bangladesh: from 2–3 days to minutes."
 tags: [fintech, digital lending, Bangladesh, process automation, banking operations, product management]
 date: 2026-12-07
 image: /blog/og/loan-repayment-reconciliation-automation.jpg
 ---
-> **In short:** our nano-loan product reached hundreds of thousands of workers, but every repayment still waited 2 to 3 days for someone to match it manually. My team and I automated that step. It now takes minutes. The trick wasn't clever matching. It was making sure payments arrived already correct.
+> **In short:** our nano-loan product reached hundreds of thousands of customers, but every repayment still waited 2 to 3 days for someone to match it manually. My team and I automated that step. It now takes minutes. The trick wasn't clever matching. It was making sure payments arrived already correct.
 
 Picture a factory worker who repaid her small loan on time, straight from her wages.
 
@@ -17,7 +17,7 @@ Nobody downloads a lending app because its reconciliation is fast. Borrowers nev
 
 ## One payment, thousands of loans
 
-PrimeAgrim is Prime Bank's digital nano-loan product for blue-collar workers, mostly in garment factories. Every loan is under USD 100, and since I took over running the product in June 2024, about 320,000 workers have been onboarded to it.
+PrimeAgrim is Prime Bank's digital nano-loan product for blue-collar workers, mostly in garment factories. Every loan is under USD 100, and since I took over running the product in June 2024, about 320,000 customers have been onboarded to it.
 
 It works through employers. The bank checks each partner company's finances, and that company's workers can then borrow in the app. When repayments fall due, the employer deducts them from wages and sends the bank **one bulk payment** for all of its borrowers.
 
@@ -81,4 +81,4 @@ This was a team result. Partner development teams built it, QA tested it, and a 
 
 The best product work isn't always the part users see. Sometimes it's the wait they never notice anymore.
 
-If you work on lending, payments or banking operations in Bangladesh or other emerging markets, I'd love to hear how you handle reconciliation at scale. There's more on the product in my [PrimeAgrim case study](/case-studies/primeagrim/), and the bigger picture in [what 320,000 workers taught me](/blog/nano-loans-digital-lending-bangladesh/).
+If you work on lending, payments or banking operations in Bangladesh or other emerging markets, I'd love to hear how you handle reconciliation at scale. There's more on the product in my [PrimeAgrim case study](/case-studies/primeagrim/), and the bigger picture in [what 320,000 customers taught me](/blog/nano-loans-digital-lending-bangladesh/).
