@@ -10,6 +10,14 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
     .glance dt{font-weight:700}.glance dd{margin:0}
     @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
+    .demo{display:flex;flex-wrap:wrap;gap:32px 40px;align-items:center;margin:40px 0 8px}
+    .demo .txt{flex:1 1 280px;min-width:0}
+    .demo h3{font:800 24px/1.2 var(--head);margin:0 0 10px}
+    .demo ol{margin:16px 0 0;padding-left:22px}
+    .demo figure{flex:0 1 300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .screen{width:300px;max-width:100%;box-sizing:border-box;padding:9px;border-radius:26px;background:#0d2b2c;box-shadow:0 22px 44px rgba(13,43,44,.22)}
+    .screen video{display:block;width:100%;aspect-ratio:432/660;border-radius:18px;background:#0d2b2c;object-fit:cover}
+    .demo figcaption{font-size:14px;line-height:1.5;color:var(--muted);text-align:center;max-width:300px}
   </style>
     <div class="page-head">
       <a class="label" href={`${base}/`} style="text-decoration:none">← home</a>
@@ -30,6 +38,32 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
         <dt>Who uses it</dt><dd>Customers opening accounts themselves, and branch and payroll teams onboarding customers in person. Accounts opened by staff are booked under that staff member's ID</dd>
         <dt>Timeline</dt><dd>Launched in January 2026</dd>
       </dl>
+
+      <div class="demo">
+        <div class="txt">
+          <h3>Watch an account get opened</h3>
+          <p>A customer scans their national ID, the form fills itself in, a live photo confirms it's them, and the application is in.</p>
+          <ol>
+            <li>Upload the NID, front and back</li>
+            <li>Details fill in from the NID</li>
+            <li>Take a live photo</li>
+            <li>Choose the account, branch and nominee</li>
+            <li>Sign and submit</li>
+          </ol>
+        </div>
+        <figure>
+          <div class="screen">
+            <video id="daos-demo" src={`${base}/projects/daos-demo.mp4?v=1`} poster={`${base}/projects/daos-demo-poster.jpg`} muted loop playsinline controls preload="metadata" aria-label="Demo of opening a Prime Bank account with DAOS, from NID upload to application received"></video>
+          </div>
+          <figcaption>Demo on a test application, customer details are blurred.<br>Shared with prior permission of Prime Bank PLC.</figcaption>
+        </figure>
+      </div>
+      <script is:inline>
+        (function(){var v=document.getElementById('daos-demo');if(!v)return;v.muted=true;
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+        else{var p=v.play();if(p&&p.catch)p.catch(function(){});}})();
+      </script>
 
       <h2>The problem</h2>
       <p>Opening an account meant a branch visit, paper forms and manual checks, and it took anywhere from 30 minutes to 2 days.</p>
