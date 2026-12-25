@@ -1,5 +1,5 @@
 ---
-title: "What 320,000 garment workers taught me about digital lending in Bangladesh"
+title: "What 320,000 workers taught me about digital lending in Bangladesh"
 description: "Lessons from running and growing PrimeAgrim, a digital nano-loan product for garment workers in Bangladesh: 320k workers onboarded, USD 812k disbursed, loans under USD 100."
 tags: [digital lending, fintech, Bangladesh, nano-loans, financial inclusion, product management]
 date: 2026-12-14

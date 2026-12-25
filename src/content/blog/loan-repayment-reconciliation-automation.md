@@ -81,4 +81,4 @@ This was a team result. Partner development teams built it, QA tested it, and a 
 
 The best product work isn't always the part users see. Sometimes it's the wait they never notice anymore.
 
-If you work on lending, payments or banking operations in Bangladesh or other emerging markets, I'd love to hear how you handle reconciliation at scale. There's more on the product in my [PrimeAgrim case study](/case-studies/primeagrim/), and the bigger picture in [what 320,000 garment workers taught me](/blog/nano-loans-digital-lending-bangladesh/).
+If you work on lending, payments or banking operations in Bangladesh or other emerging markets, I'd love to hear how you handle reconciliation at scale. There's more on the product in my [PrimeAgrim case study](/case-studies/primeagrim/), and the bigger picture in [what 320,000 workers taught me](/blog/nano-loans-digital-lending-bangladesh/).
