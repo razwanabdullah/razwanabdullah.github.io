@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
 ---
-<Base title="Growing PrimeAgrim: nano-loans for garment workers" description="Case study: how I grew Prime Bank's PrimeAgrim nano-loan product to 320k borrowers and about USD 812k disbursed.">
+<Base title="Growing PrimeAgrim: nano-loans for garment workers" description="Case study: how I grew Prime Bank's PrimeAgrim nano-loan product to 320k+ borrowers and over USD 812k disbursed.">
   <div class="wrap" id="cs">
   <style is:inline>
     .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
@@ -28,8 +28,8 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     </div>
 
     <div class="metrics">
-      <div class="metric" data-reveal><div class="v">320k</div><div class="l">borrowers onboarded</div></div>
-      <div class="metric" data-reveal style="--d:.1s"><div class="v">$812k</div><div class="l">disbursed (BDT 10.1 crore)</div></div>
+      <div class="metric" data-reveal><div class="v">320k+</div><div class="l">borrowers onboarded</div></div>
+      <div class="metric" data-reveal style="--d:.1s"><div class="v">$812k+</div><div class="l">disbursed (BDT 10.1 crore+)</div></div>
       <div class="metric" data-reveal style="--d:.2s"><div class="v">2–3 days</div><div class="l">saved reconciling each bulk repayment</div></div>
     </div>
 
@@ -89,6 +89,17 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
         <li><strong>Keep loans under USD 100.</strong> Small, quick loans are what appeal to workers, well inside Bangladesh Bank's BDT 50,000 ceiling.</li>
         <li><strong>Ship automation.</strong> Automated repayment reconciliation was shipped, ending the manual hand-off to CAD.</li>
       </ol>
+
+      <h2>How I'd measure success</h2>
+      <p>These are the signals I'd watch on a product like this, and why each one matters.</p>
+      <ul>
+        <li><strong>Repeat borrowing.</strong> A worker who comes back for a second and third loan found the first one useful. It's the clearest sign of real value, and far cheaper than winning new borrowers.</li>
+        <li><strong>On-time repayment.</strong> With no individual credit score, repayment is how you know the employer-based model holds up. A drop at one partner company is an early warning to review that partner.</li>
+        <li><strong>Sign-up drop-off.</strong> Where eligible workers stop before their first loan shows which step to fix, whether that's onboarding, the e-KYC check or understanding the charges.</li>
+        <li><strong>Active partner companies.</strong> Every new employer opens the product to its whole workforce, so partner growth drives borrower growth.</li>
+        <li><strong>Time to cash.</strong> The promise is instant money. Watching the time from request to payout, and failed payouts to bank accounts and bKash, keeps that promise honest.</li>
+        <li><strong>Manual work per repayment.</strong> Automating reconciliation saved days. Tracking how much still needs a person shows where to automate next.</li>
+      </ul>
 
       <h2>What I learned</h2>
       <p>Small manual steps like reconciliation can quietly cost days. Automating them matters as much as shipping new features.</p>
