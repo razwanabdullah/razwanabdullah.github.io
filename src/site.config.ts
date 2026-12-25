@@ -8,7 +8,7 @@ export const SITE = {
   email: 'razwanabdullah8@gmail.com',
   github: 'https://github.com/razwanabdullah',
   linkedin: 'https://www.linkedin.com/in/razwan-abdullah',
-  cv: '/cv.pdf?v=13',
+  cv: '/cv.pdf?v=14',
   youtube: 'https://www.youtube.com/@DishariProductions',
 };
 
@@ -21,7 +21,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
 
 // Headline results from product launches (from the CV).
 export const LAUNCHES: { value: string; label: string; detail: string; href?: string }[] = [
-  { value: '320k+', label: 'customers onboarded', detail: 'Grew the PrimeAgrim nano-loan product after launch: over USD 812k disbursed, auto-repayment from employers, and the PrimeAgrim 2.0 revamp', href: '/case-studies/primeagrim' },
+  { value: '320k+', label: 'customers onboarded', detail: 'Grew the PrimeAgrim nano-loan product after launch: over USD 800k disbursed, auto-repayment from employers, and the PrimeAgrim 2.0 revamp', href: '/case-studies/primeagrim' },
   { value: '500k+', label: 'small businesses reached', detail: 'MSME nano-loans with Hishabee, a first in Bangladesh, over USD 60k disbursed', href: '/case-studies/hishabee' },
   { value: '+25%', label: 'digital transaction volume', detail: 'Core banking integrated with bKash, NPSB, DGePay, SonaliPay and AamarPay, in the first quarter' },
   { value: '14 min', label: 'to open a bank account', detail: 'Helped launch DAOS, digital account opening with e-KYC, so customers no longer visit a branch', href: '/case-studies/daos' },
