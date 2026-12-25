@@ -1,11 +1,11 @@
 ---
-title: "What 320,000 nano-loan borrowers taught me about digital lending in Bangladesh"
-description: "Lessons from running and growing PrimeAgrim, a digital nano-loan product for garment workers in Bangladesh: 320k borrowers, USD 812k disbursed, loans under USD 100."
+title: "What 320,000 garment workers taught me about digital lending in Bangladesh"
+description: "Lessons from running and growing PrimeAgrim, a digital nano-loan product for garment workers in Bangladesh: 320k workers onboarded, USD 812k disbursed, loans under USD 100."
 tags: [digital lending, fintech, Bangladesh, nano-loans, financial inclusion, product management]
 date: 2026-12-14
 image: /blog/og/nano-loans-digital-lending-bangladesh.jpg
 ---
-> **In short:** for two and a half years I've run and grown PrimeAgrim, Prime Bank's nano-loan product for garment workers. 320,000 borrowers and about USD 812,000 later, my biggest lessons weren't about the app. They were about loan size, trust, wallets and the back office.
+> **In short:** for two and a half years I've run and grown PrimeAgrim, Prime Bank's nano-loan product for garment workers. 320,000 workers onboarded and about USD 812,000 later, my biggest lessons weren't about the app. They were about loan size, trust, wallets and the back office.
 
 Picture a sewing machine operator in a garment factory outside Dhaka.
 
@@ -19,7 +19,7 @@ That's digital lending in Bangladesh when it works. And it's the problem I've sp
 
 PrimeAgrim was already live when I joined Prime Bank in June 2024. My job was to run it and grow it. Since then:
 
-- **About 320,000 workers** have borrowed through it.
+- **About 320,000 workers** have been onboarded to it.
 - **About BDT 10.1 crore (USD 812,000)** has been disbursed.
 - **Every single loan** has been under USD 100.
 
@@ -103,7 +103,7 @@ I didn't launch PrimeAgrim. I made it work better while it grew. I've come to th
 4. Do the identity work before the borrower arrives.
 5. Treat back-office automation as product work, because it is.
 
-Behind every one of those 320,000 loans is someone like that sewing machine operator, who needed a little money quickly and got it without leaving work. That's the part of this job I'm proudest of.
+Behind every loan is someone like that sewing machine operator, who needed a little money quickly and got it without leaving work. That's the part of this job I'm proudest of.
 
 If you work on digital lending, financial inclusion or payments in Bangladesh or similar markets, I'd love to compare notes. You'll find more of my work, including a [PrimeAgrim case study](/case-studies/primeagrim/), at [razwanabdullah.github.io](https://razwanabdullah.github.io).
 
