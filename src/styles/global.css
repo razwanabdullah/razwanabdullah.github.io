@@ -368,3 +368,6 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 @keyframes rl-burst { 0%, 100% { --rp: 0; } 40%, 65% { --rp: 1; } }
 @media (prefers-reduced-motion: reduce) { .reactor { animation: none; transition: none; } }
 @media (max-width: 480px) { .reactor { width: 26px; height: 26px; } .brand { gap: .3em; margin-right: .5em; } }
+.hero .proof { margin: 18px 0 0; max-width: 34em; font: 600 clamp(17px, 1.6vw, 20px)/1.45 var(--body, Inter, sans-serif); }
+.hero .proof b { font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 201, 77, .55) 58%); padding: 0 .1em; }
+.hero .proof + .lede { margin-top: 10px; }
