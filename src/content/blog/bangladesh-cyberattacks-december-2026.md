@@ -5,7 +5,7 @@ tags: [cybersecurity, Bangladesh, banking, digital payments, risk management]
 date: 2026-12-23
 image: /blog/og/bangladesh-cyberattacks-december-2026.jpg
 ---
-> Views are my own and based only on public reporting as of 23 December 2026. This article will be updated as investigations conclude.
+> I work at Prime Bank. The views here are my own, not the bank's, and are based only on public reporting as of 23 December 2026. This article will be updated as investigations conclude.
 
 The first transfer was reportedly for Tk 1. The next was for Tk 100. Then came the real ones, [up to 20 from each account](https://en.prothomalo.com/bangladesh/ux3s1e8pl0).
 
