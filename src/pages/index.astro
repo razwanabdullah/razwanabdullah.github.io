@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Orbit from '../components/Orbit.astro';
-import WeatherSky from '../components/WeatherSky.astro';
 import OwlLamp from '../components/OwlLamp.astro';
 import { getCollection } from 'astro:content';
 import { SITE, SKILLS, LAUNCHES, EXPERIENCE } from '../site.config';
@@ -24,7 +23,6 @@ const domains = [
   <div class="wrap">
     <div class="hero-pin">
     <section class="hero">
-      <WeatherSky />
       <OwlLamp />
       <div>
         <div class="hi" data-reveal><h1 class="anaglyph">Hi,</h1><svg class="wave" viewBox="0 0 80 80" style="width:clamp(48px,7vw,84px)" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M22 18c14 4 24 14 28 28" stroke="var(--red)"/><path d="M16 34c9 3 16 10 19 19" stroke="var(--cyan)"/><path d="M40 8c16 6 28 18 33 33" stroke="var(--sun)"/></svg></div>
