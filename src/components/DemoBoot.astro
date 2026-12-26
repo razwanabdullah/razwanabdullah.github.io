@@ -2,12 +2,19 @@
 // "Click to watch" screen for a demo video inside a device frame. On click the
 // device plays a short start-up animation (an original reactor ring that draws
 // itself, then the demo's name), and then the video starts. No brand marks.
-interface Props { label: string; still?: string; splash?: string; }
+interface Props { label: string; still?: string; splash?: string; mark?: string; markTitle?: string; }
 // splash: folder holding primebank.png, primeagrim.png and agam.png. The app's own
 // splash screen is shown under the button; the start-up animation follows the click.
-const { label, still, splash } = Astro.props;
+// mark + markTitle: a plain start screen with one logo and a name under it.
+const { label, still, splash, mark, markTitle } = Astro.props;
 ---
-<div class={splash ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
+<div class={splash || mark ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
+  {mark && (
+    <div class="splash mark-splash" aria-hidden="true">
+      <img class="mk-logo" src={mark} alt="" width="352" height="326" />
+      <span class="mk-title">{markTitle}</span>
+    </div>
+  )}
   {splash && (
     <div class="splash" aria-hidden="true">
       <div class="sp-top"><img src={`${splash}/primebank.png`} alt="" width="203" height="31" /><span>Presents</span></div>
@@ -15,7 +22,7 @@ const { label, still, splash } = Astro.props;
       <div class="sp-bot"><span>Powered By</span><img src={`${splash}/agam.png`} alt="" width="187" height="50" /></div>
     </div>
   )}
-  {!splash && still && <img class="boot-still" src={still} alt="" aria-hidden="true" decoding="async" />}
+  {!splash && !mark && still && <img class="boot-still" src={still} alt="" aria-hidden="true" decoding="async" />}
   <button type="button" class="boot-btn" aria-label={`Watch the ${label} video`}>
     <span class="boot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
     <span class="boot-cta">Click to watch the demo</span>
@@ -60,6 +67,9 @@ const { label, still, splash } = Astro.props;
   .sp-top img { width: 118px; height: auto; }
   .sp-logo { width: 54%; max-width: 160px; height: auto; margin-bottom: 34%; }
   .sp-bot img { width: 56%; max-width: 150px; height: auto; }
+  .mark-splash { justify-content: flex-start; padding-top: 22%; gap: 14px; }
+  .mk-logo { width: 34%; max-width: 150px; height: auto; }
+  .mk-title { font: 800 26px/1 var(--display, var(--body, system-ui)); letter-spacing: .12em; color: #1f2a6b; }
   .has-splash::after { content: ''; position: absolute; inset: 0; background: rgba(7,24,25,.06); transition: opacity .35s; pointer-events: none; }
   .has-splash .boot-btn { position: absolute; left: 50%; top: 67%; transform: translate(-50%, -50%); color: #0d2b2c; text-shadow: none; white-space: nowrap; }
   .has-splash.on { background: #071819; }
