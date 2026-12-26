@@ -51,6 +51,8 @@ const { label, still, splash, mark, markTitle } = Astro.props;
     const go = () => { boot.remove(); if (hint) hint.style.visibility = ''; const p = video.play(); if (p && p.catch) p.catch(() => {}); };
     btn.addEventListener('click', () => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+      // Start loading the video during the start-up, so it opens on its first frame without a wait.
+      video.preload = 'auto';
       boot.classList.add('on');
       setTimeout(go, 2100);
     });
