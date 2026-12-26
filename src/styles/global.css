@@ -373,3 +373,7 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 .hero .proof + .lede { margin-top: 10px; }
 .hero .intro strong { color: var(--text); font-weight: 600; }
 .hero .intro b { font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 201, 77, .55) 58%); padding: 0 .1em; }
+/* live weather behind the hero */
+.hero { position: relative; }
+.hero > :not(.wx-sky) { position: relative; z-index: 1; }
+.wx-sky { position: absolute; top: -72px; height: calc(100% + 72px); left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; z-index: 0; }

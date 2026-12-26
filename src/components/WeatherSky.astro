@@ -1,0 +1,96 @@
+---
+// A soft seasonal effect behind the hero, like the snow in the Claude app when it opens.
+// Bangladesh seasons: winter snow, spring petals, summer sun motes, monsoon rain, autumn kash flowers.
+// If it is actually raining in Dhaka (Open-Meteo, free, no key, no cookies), rain wins.
+// Preview any effect with ?wx=snow|petals|sun|rain|kash
+---
+<canvas class="wx-sky" aria-hidden="true"></canvas>
+
+<script>
+  type Kind = 'snow' | 'petals' | 'sun' | 'rain' | 'kash';
+  const canvas = document.querySelector<HTMLCanvasElement>('.wx-sky');
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const month = +new Intl.DateTimeFormat('en-GB', { month: 'numeric', timeZone: 'Asia/Dhaka' }).format(new Date());
+    const season = (m: number): Kind => (m === 12 || m <= 2 ? 'snow' : m === 3 ? 'petals' : m <= 5 ? 'sun' : m <= 9 ? 'rain' : 'kash');
+    const forced = new URLSearchParams(location.search).get('wx') as Kind | null;
+    let kind: Kind = forced && ['snow', 'petals', 'sun', 'rain', 'kash'].includes(forced) ? forced : season(month);
+
+    let parts: any[] = [], w = 0, h = 0, raf = 0, t0 = 0;
+    const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function size() {
+      const r = canvas!.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; canvas!.width = w * d; canvas!.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    const make = (top = false) => ({
+      x: Math.random() * w, y: top ? -20 - Math.random() * h * .3 : Math.random() * h,
+      s: Math.random() * .7 + .5, p: Math.random() * 6.28, r: Math.random() * 6.28,
+    });
+    function seed() {
+      const per = { snow: 9000, petals: 26000, sun: 16000, rain: 2200, kash: 24000 }[kind];
+      parts = Array.from({ length: Math.round((w * h) / per) }, () => make());
+    }
+    // Busy for the first seconds after the page opens, then a light, calm flurry.
+    const density = (t: number) => (still ? .6 : Math.max(.35, 1 - Math.max(0, t - 5000) / 5000));
+
+    function petal(x: number, y: number, s: number, r: number, col: string) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.fillStyle = col;
+      ctx.beginPath(); ctx.ellipse(0, 0, 6 * s, 3 * s, 0, 0, 6.28); ctx.fill(); ctx.restore();
+    }
+    function draw(t: number) {
+      ctx.clearRect(0, 0, w, h);
+      const keep = Math.round(parts.length * density(t));
+      const dk = dark();
+      if (kind === 'sun') {
+        const g = ctx.createRadialGradient(w * .92, h * .06, 0, w * .92, h * .06, Math.max(w, h) * .5);
+        g.addColorStop(0, 'rgba(255,201,77,.32)'); g.addColorStop(1, 'rgba(255,201,77,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      }
+      for (let i = 0; i < keep; i++) {
+        const p = parts[i];
+        if (kind === 'snow') {
+          p.y += .55 * p.s; p.x += Math.sin(t / 1600 + p.p) * .35;
+          ctx.globalAlpha = dk ? .5 + .35 * p.s : .45 + .3 * p.s; ctx.fillStyle = dk ? '#ffffff' : '#7fa3b8';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.6 * p.s, 0, 6.28); ctx.fill();
+        } else if (kind === 'petals') {
+          p.y += .7 * p.s; p.x += Math.sin(t / 1200 + p.p) * .6 + .2; p.r += .01 * p.s;
+          ctx.globalAlpha = .75; petal(p.x, p.y, p.s, p.r, i % 3 ? '#e5413a' : '#f28c3a');
+        } else if (kind === 'kash') {
+          p.y += .3 * p.s; p.x += .35 + Math.sin(t / 2000 + p.p) * .4;
+          ctx.globalAlpha = .7; ctx.strokeStyle = dk ? '#f3ece0' : '#b9ad98'; ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) { const a = k * 1.047 + p.r; ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(a) * 5 * p.s, p.y + Math.sin(a) * 5 * p.s); }
+          ctx.stroke();
+        } else if (kind === 'sun') {
+          p.y -= .25 * p.s; p.x += Math.sin(t / 1800 + p.p) * .2;
+          ctx.globalAlpha = .3 + .3 * Math.sin(t / 900 + p.p); ctx.fillStyle = '#ffbe3c';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * p.s, 0, 6.28); ctx.fill();
+          if (p.y < -10) Object.assign(p, make(), { y: h + 10 });
+        } else {
+          p.y += 9 * p.s; p.x -= 1.6 * p.s;
+          ctx.globalAlpha = .28; ctx.strokeStyle = dk ? '#9fd3e0' : '#4a8fa3'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2.6 * p.s, p.y - 14 * p.s); ctx.stroke();
+        }
+        if (p.y > h + 20 || p.x > w + 30 || p.x < -40) Object.assign(p, make(true));
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop(t: number) { if (!t0) t0 = t; draw(t - t0); raf = requestAnimationFrame(loop); }
+    function start(k: Kind) {
+      kind = k; size(); seed(); cancelAnimationFrame(raf); t0 = 0;
+      if (still) { draw(0); } else raf = requestAnimationFrame(loop);
+    }
+    addEventListener('resize', () => { size(); seed(); if (still) draw(0); });
+    document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !still) raf = requestAnimationFrame(loop); });
+
+    start(kind);
+    if (!forced) {
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=23.81&longitude=90.41&current=weather_code&timezone=Asia%2FDhaka')
+        .then((r) => r.json())
+        .then((d) => { const c = d?.current?.weather_code; if (c >= 51 && c <= 99 && !(c >= 71 && c <= 77) && kind !== 'rain') start('rain'); })
+        .catch(() => {});
+    }
+  }
+</script>
