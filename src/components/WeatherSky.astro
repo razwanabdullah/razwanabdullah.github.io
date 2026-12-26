@@ -20,6 +20,30 @@
     const forced = new URLSearchParams(location.search).get('wx') as Kind | null;
     let kind: Kind = forced && ['snow', 'petals', 'sun', 'rain', 'storm', 'kash'].includes(forced) ? forced : 'snow';
 
+    // Flake sprites, drawn once per colour scheme: [soft dot, six-armed crystal].
+    const sprites: Record<string, HTMLCanvasElement[]> = {};
+    function flakes(dark: boolean) {
+      const key = dark ? 'd' : 'l';
+      if (sprites[key]) return sprites[key];
+      const core = dark ? '#ffffff' : '#e8f6ff', edge = dark ? 'rgba(200,230,255,' : 'rgba(70,150,215,';
+      const mk = (crystal: boolean) => {
+        const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!;
+        const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, core); g.addColorStop(crystal ? .18 : .35, edge + '.95)'); g.addColorStop(crystal ? .45 : .7, edge + '.25)'); g.addColorStop(1, edge + '0)');
+        x.fillStyle = g; x.beginPath(); x.arc(32, 32, 32, 0, 6.28); x.fill();
+        if (crystal) {
+          x.strokeStyle = dark ? '#ffffff' : 'rgba(60,140,205,.95)'; x.lineWidth = 3.2; x.lineCap = 'round';
+          for (let a = 0; a < 6; a++) {
+            x.save(); x.translate(32, 32); x.rotate(a * Math.PI / 3);
+            x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -26); x.moveTo(0, -14); x.lineTo(-7, -21); x.moveTo(0, -14); x.lineTo(7, -21); x.stroke();
+            x.restore();
+          }
+          x.fillStyle = core; x.beginPath(); x.arc(32, 32, 4, 0, 6.28); x.fill();
+        }
+        return c;
+      };
+      return (sprites[key] = [mk(false), mk(true)]);
+    }
     let parts: any[] = [], w = 0, h = 0, raf = 0, t0 = 0, flash = 0, bolt: number[][] = [], nextBolt = 2500;
     const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -55,8 +79,10 @@
         const p = parts[i];
         if (kind === 'snow') {
           p.y += .55 * p.s; p.x += Math.sin(t / 1600 + p.p) * .35;
-          ctx.globalAlpha = dk ? .5 + .35 * p.s : .45 + .3 * p.s; ctx.fillStyle = dk ? '#ffffff' : '#7fa3b8';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.6 * p.s, 0, 6.28); ctx.fill();
+          // Icy flakes with a soft glow; the bigger ones are six-armed crystals, so they read as snow, not dust.
+          const big = p.s > .8, sp = flakes(dk)[big ? 1 : 0], z = (big ? 15 : 9) * p.s;
+          ctx.globalAlpha = dk ? .65 + .3 * (p.s - .6) : .75 + .2 * (p.s - .6);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t / 4000 + p.p); ctx.drawImage(sp, -z / 2, -z / 2, z, z); ctx.restore();
         } else if (kind === 'petals') {
           p.y += .7 * p.s; p.x += Math.sin(t / 1200 + p.p) * .6 + .2; p.r += .01 * p.s;
           ctx.globalAlpha = .75; petal(p.x, p.y, p.s, p.r, i % 3 ? '#e5413a' : '#f28c3a');
@@ -73,8 +99,11 @@
           if (p.y < -10) Object.assign(p, make(), { y: h + 10 });
         } else {
           p.y += 9 * p.s; p.x -= 1.6 * p.s;
-          ctx.globalAlpha = .28; ctx.strokeStyle = dk ? '#9fd3e0' : '#4a8fa3'; ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2.6 * p.s, p.y - 14 * p.s); ctx.stroke();
+          // Clear blue streaks that fade to the top, like falling drops.
+          const g = ctx.createLinearGradient(p.x, p.y, p.x + 2.6 * p.s, p.y - 16 * p.s);
+          g.addColorStop(0, dk ? 'rgba(170,215,255,.6)' : 'rgba(40,120,210,.55)'); g.addColorStop(1, 'rgba(40,120,210,0)');
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2.6 * p.s, p.y - 16 * p.s); ctx.stroke();
         }
         if (p.y > h + 20 || p.x > w + 30 || p.x < -40) Object.assign(p, make(true));
       }
@@ -86,11 +115,12 @@
           while (y < h * (.35 + Math.random() * .25)) { x += (Math.random() - .5) * 46; y += 18 + Math.random() * 22; bolt.push([x, y]); }
         }
         if (flash > 0) {
-          ctx.globalAlpha = flash * (dk ? .22 : .35); ctx.fillStyle = dk ? '#dfe9ff' : '#ffffff'; ctx.fillRect(0, 0, w, h);
-          ctx.globalAlpha = Math.min(1, flash * 1.6); ctx.strokeStyle = dk ? '#f6f1ff' : '#4a5e8a'; ctx.lineWidth = 2.2;
-          ctx.shadowColor = '#bcd0ff'; ctx.shadowBlur = 14;
+          // Gentle flash: a faint glow, never a bright screen-wide blink.
+          ctx.globalAlpha = flash * (dk ? .07 : .1); ctx.fillStyle = dk ? '#cfe0ff' : '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = Math.min(.8, flash * 1.1); ctx.strokeStyle = dk ? '#e6ecff' : '#5b6f9a'; ctx.lineWidth = 1.6;
+          ctx.shadowColor = '#bcd0ff'; ctx.shadowBlur = 8;
           ctx.beginPath(); bolt.forEach(([bx, by], i) => (i ? ctx.lineTo(bx, by) : ctx.moveTo(bx, by))); ctx.stroke();
-          ctx.shadowBlur = 0; flash -= flash > .6 ? .08 : .03;
+          ctx.shadowBlur = 0; flash -= .025;
         }
       }
       ctx.globalAlpha = 1;
