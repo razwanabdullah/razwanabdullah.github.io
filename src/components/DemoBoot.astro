@@ -10,7 +10,7 @@ const { label, still, splash } = Astro.props;
 <div class={splash ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
   {splash && (
     <div class="splash" aria-hidden="true">
-      <div class="sp-top"><img src={`${splash}/primebank.png`} alt="" width="80" height="19" /><span>Presents</span></div>
+      <div class="sp-top"><img src={`${splash}/primebank.png`} alt="" width="203" height="31" /><span>Presents</span></div>
       <img class="sp-logo" src={`${splash}/primeagrim.png`} alt="" width="140" height="96" />
       <div class="sp-bot"><span>Powered By</span><img src={`${splash}/agam.png`} alt="" width="187" height="50" /></div>
     </div>
@@ -57,7 +57,7 @@ const { label, still, splash } = Astro.props;
   .boot-btn, .boot-anim { z-index: 1; }
   .splash { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 13% 0 9%; color: #333; font: 500 11px/1.2 var(--body, system-ui); }
   .sp-top, .sp-bot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .sp-top img { width: 96px; height: auto; }
+  .sp-top img { width: 118px; height: auto; }
   .sp-logo { width: 54%; max-width: 160px; height: auto; margin-bottom: 34%; }
   .sp-bot img { width: 56%; max-width: 150px; height: auto; }
   .has-splash::after { content: ''; position: absolute; inset: 0; background: rgba(7,24,25,.06); transition: opacity .35s; pointer-events: none; }
