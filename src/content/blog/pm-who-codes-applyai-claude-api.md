@@ -7,6 +7,8 @@ image: /blog/og/pm-who-codes-applyai-claude-api.jpg
 ---
 > **In short:** by day I run digital lending and payment products at a bank in Bangladesh. On the side I built ApplyAI, an open-source tool that reads a CV, scores it against a job post and drafts a cover letter, using React and the Claude API. Getting the AI to answer was easy. Making it reliable is where I learned the most.
 
+> **Update, December 2026:** the API key no longer lives in the browser. A small server function now holds it, and there is a [free demo](https://razwanabdullah.github.io/applyai/) that needs no key. The rest of this post describes the first version.
+
 When I was job hunting in Canada after my studies, I learned how draining applications are. The same CV, rewritten again and again. A fresh cover letter for every role. A spreadsheet just to remember where I'd applied.
 
 Years later, back home in Bangladesh, I watched friends going through the same grind.

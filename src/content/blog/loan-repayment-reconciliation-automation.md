@@ -17,7 +17,7 @@ Nobody downloads a lending app because its reconciliation is fast. Borrowers nev
 
 ## One payment, thousands of loans
 
-PrimeAgrim is Prime Bank's digital nano-loan product for blue-collar workers, mostly in garment factories. Every loan is under USD 100, and since I took over running the product in June 2024, about 320,000 customers have been onboarded to it.
+PrimeAgrim is Prime Bank's digital nano-loan product for blue-collar workers, mostly in garment factories. Every loan is under USD 100, and about 320,000 customers have been onboarded to it. I've run the product since June 2024.
 
 It works through employers. The bank checks each partner company's finances, and that company's workers can then borrow in the app. When repayments fall due, the employer deducts them from wages and sends the bank **one bulk payment** for all of its borrowers.
 

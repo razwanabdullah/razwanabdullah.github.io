@@ -50,11 +50,9 @@ Applying for jobs means reading every posting closely, working out whether you f
 
 ```javascript
 async function callClaudeJSON(systemPrompt, userMessage) {
-  const text = await callClaude(
-    systemPrompt + "\n\nRespond ONLY with valid JSON. No markdown, no backticks, no extra text.",
-    userMessage);
-  try { return JSON.parse(text.replace(/```json|```/g, "").trim()); }
-  catch { return null; }
+  // JSON_ONLY tells the model to reply with JSON and nothing else.
+  // parseModelJSON tolerates code fences and extra text, and returns null if there is no JSON.
+  return parseModelJSON(await callClaude(systemPrompt + JSON_ONLY, userMessage));
 }
 ```
 
@@ -64,4 +62,4 @@ async function callClaudeJSON(systemPrompt, userMessage) {
 
 ## What's next
 
-PDF and Word resume parsing, applications saved between sessions, and interview prep questions for each saved role.
+PDF and Word resume parsing, and interview prep questions for each saved role.
