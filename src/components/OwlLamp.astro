@@ -15,19 +15,22 @@
   </defs>
   <!-- far legs (darker) -->
   <g fill="#2e1a0e">
-    <g class="lg lg-fb" style="transform-origin:28px 60px"><path d="M23 54 C21 63 23 71 27 77 L25.5 98 h4 L31 77 C32 69 32 61 31 54 Z"/></g>
-    <g class="lg lg-ff" style="transform-origin:70px 58px"><path d="M66 54 C66 64 67 70 67 76 L66.5 98 h3.6 L71 76 C71 70 72 62 72 54 Z"/></g>
+    <g class="lg lg-fb" data-hip="27 56" data-knee="27 77"><path d="M23.0 53 C23.0 62 24.2 71 24.8 77 L29.2 77 C29.8 71 31.0 62 31.0 53 Z"/><g class="lg-lo"><circle cx="27" cy="77" r="2.5"/><path d="M25.0 77 L25.5 96.2 L24.7 99 h4.4 L28.6 96.2 L29.0 77 Z"/><path d="M24.7 99 h4.4 l-.4 -1.6 h-3.6 Z" fill="#160c06"/></g></g>
+    <g class="lg lg-ff" data-hip="69 56" data-knee="68.8 76"><path d="M66.0 53 C66.0 62 66.2 70 66.8 76 L70.8 76 C71.4 70 72.0 62 72.0 53 Z"/><g class="lg-lo"><circle cx="68.8" cy="76" r="2.3"/><path d="M67.0 76 L67.3 96.2 L66.5 99 h4.4 L70.4 96.2 L70.6 76 Z"/><path d="M66.5 99 h4.4 l-.4 -1.6 h-3.6 Z" fill="#160c06"/></g></g>
   </g>
+  <g class="st-body">
   <!-- body -->
   <path d="M20 46 C20 38 30 34 44 35 C56 36 66 33 75 35 C82 38 84 48 81 56 C78 63 70 65 62 63 L36 62 C26 62 20 56 20 46 Z" fill="url(#st-coat)"/>
   <path d="M20 44 C18 48 19 56 24 60 C27 54 27 48 24 42 Z" fill="#d8b893" opacity=".85"/>
   <path d="M19 42 C16 44 15 48 17 50 C19 48 20 45 21 43 Z" fill="#5a321c"/>
   <path d="M30 40 C44 38 58 39 70 40" stroke="#b06a40" stroke-width="2" fill="none" opacity=".45"/>
+  </g>
   <!-- near legs -->
   <g fill="#3a2213">
-    <g class="lg lg-nb" style="transform-origin:32px 58px"><path d="M26 52 C24 62 26 70 31 77 L29 98 h4.5 L35.5 77 C37 68 37 60 36 52 Z"/></g>
-    <g class="lg lg-nf" style="transform-origin:74px 58px"><path d="M70 52 C70 62 71 69 71 76 L70.5 98 h4 L75 76 C75 69 76 61 76 52 Z"/></g>
+    <g class="lg lg-nb" data-hip="31.5 55" data-knee="32 77"><path d="M26.5 52 C26.5 61 28.9 71 29.5 77 L34.5 77 C35.1 71 36.5 61 36.5 52 Z"/><g class="lg-lo"><circle cx="32" cy="77" r="2.8"/><path d="M29.7 77 L30.5 96.2 L29.7 99 h4.4 L33.6 96.2 L34.3 77 Z"/><path d="M29.7 99 h4.4 l-.4 -1.6 h-3.6 Z" fill="#160c06"/></g></g>
+    <g class="lg lg-nf" data-hip="73 55" data-knee="73 76"><path d="M69.8 52 C69.8 61 70.2 70 70.8 76 L75.2 76 C75.8 70 76.2 61 76.2 52 Z"/><g class="lg-lo"><circle cx="73" cy="76" r="2.5"/><path d="M71.0 76 L71.5 96.2 L70.7 99 h4.4 L74.6 96.2 L75.0 76 Z"/><path d="M70.7 99 h4.4 l-.4 -1.6 h-3.6 Z" fill="#160c06"/></g></g>
   </g>
+  <g class="st-fore">
   <!-- neck with shaggy mane -->
   <path d="M68 38 C72 30 76 24 82 20 L88 24 C88 32 84 42 80 52 C78 56 74 58 70 56 L72 53 L68 54 L70 50 L66 50 L69 46 Z" fill="url(#st-mane)"/>
   <!-- side head -->
@@ -58,6 +61,7 @@
       <path d="M74 4 C72 2 71 0 71 -2" stroke-width="1.2"/><path d="M96 4 C98 2 99 0 99 -2" stroke-width="1.2"/>
       <path d="M70 0 C67 -1 65 -1 63 0" stroke-width="1.1"/><path d="M100 0 C103 -1 105 -1 107 0" stroke-width="1.1"/>
     </g>
+  </g>
   </g>
 </svg></div>
   <div class="lamp-pole"></div>
@@ -144,7 +148,7 @@
   .owl-scene .owl, .owl-scene .stag { opacity: 0; will-change: transform; }
   .owl-scene .owl.on { opacity: 1; }
   .owl-scene .owl-svg, .owl-scene .stag-svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .owl-scene .owl .ow-wl, .owl-scene .owl .ow-wr, .owl-scene .ow-head, .owl-scene .ow-face, .owl-scene .stag .lg { transform-box: view-box; }
+  .owl-scene .owl .ow-wl, .owl-scene .owl .ow-wr, .owl-scene .ow-head, .owl-scene .ow-face { transform-box: view-box; }
   .owl-scene .ow-lid { transform: scaleY(0); transform-box: view-box; }
   .owl-scene .owl.blink .ow-lid { transform: scaleY(1); transition: transform .08s; }
   .owl-scene .owl:not(.perched) .ow-foldwings, .owl-scene .owl:not(.perched) .ow-feet { display: none; }
@@ -169,7 +173,6 @@
     const owl = scene.querySelector<HTMLElement>('.owl')!, stag = scene.querySelector<HTMLElement>('.stag')!;
     const wl = owl.querySelector<SVGGElement>('.ow-wl')!, wr = owl.querySelector<SVGGElement>('.ow-wr')!;
     const sc = [...owl.querySelectorAll<SVGPathElement>('.ow-scarf path')];
-    const legs = [...stag.querySelectorAll<SVGGElement>('.lg-nf, .lg-fb, .lg-ff, .lg-nb')];
     const cv = document.createElement('canvas').getContext('2d')!;
     // geometry, in px relative to the hero
     const g = { px: 0, top: 0, ow: 40, r: 50, cx: 0, cy: 0, w: 0, ground: 0, sh: 60, sw: 54, s0: 0, s1: 0 };
@@ -278,23 +281,86 @@
     function blinkLoop() { blink(); setTimeout(blinkLoop, 3500 + Math.random() * 3000); }
 
     // ---- stag: drawn facing right, so it is mirrored to walk left ----
-    let sState: 'wait' | 'walk' | 'stand' = 'wait', sT0 = 0;
-    const placeStag = (x: number, bob = 0) => { stag.style.transform = `translate(${x}px, ${g.ground - g.sh * 122 / 124 + bob}px) scaleX(-1)`; };
-    function stride(d: number) {
-      const a = Math.sin(d / (g.sh * .42)) * 17;
-      legs.forEach((l, i) => { l.style.transform = `rotate(${i < 2 ? a : -a}deg)`; });
-      return Math.abs(Math.cos(d / (g.sh * .42))) * g.sh * .025;
+    // A four-beat deer walk: near hind, near fore, far hind, far fore, each leg on the ground ~60% of the
+    // stride. Legs are two-jointed and placed by inverse kinematics, so a planted hoof stays still on the
+    // letters while the body moves over it. The gait is driven by distance, so it eases into the stop.
+    type Leg = { up: SVGGElement; lo: SVGGElement; hx: number; hy: number; kx: number; ky: number; a: number; b: number; fore: boolean; off: number; x: number; y: number };
+    const OFF: Record<string, number> = { 'lg-nb': 0, 'lg-nf': .25, 'lg-fb': .5, 'lg-ff': .75 };
+    const legs: Leg[] = [...stag.querySelectorAll<SVGGElement>('g.lg')].map(up => {
+      const [hx, hy] = up.dataset.hip!.split(' ').map(Number), [kx, ky] = up.dataset.knee!.split(' ').map(Number);
+      const cls = [...up.classList].find(c => c in OFF)!;
+      return { up, lo: up.querySelector<SVGGElement>('.lg-lo')!, hx, hy, kx, ky, a: ky - hy, b: 99 - ky, fore: cls.endsWith('f'), off: OFF[cls], x: 0, y: 98 };
+    });
+    const body = stag.querySelector<SVGGElement>('.st-body')!, fore = stag.querySelector<SVGGElement>('.st-fore')!;
+    const STRIDE = 30, DUTY = .6, R = STRIDE * DUTY;   // svg units travelled per cycle; hoof sweep while planted
+    const deg = (r: number) => r * 180 / Math.PI;
+    function pose(l: Leg, tx: number, ty: number) {
+      // hoof target (tx, ty) relative to the standing position, in svg units; knee forward for the fore leg, hock back for the hind
+      const X = l.kx + tx - l.hx, Y = ty - l.hy, d = Math.min(Math.hypot(X, Y), l.a + l.b - .05);
+      const phi = Math.atan2(X, Y), al = Math.acos(Math.max(-1, Math.min(1, (l.a * l.a + d * d - l.b * l.b) / (2 * l.a * d))));
+      const u = phi + (l.fore ? al : -al);
+      const kx = l.hx + l.a * Math.sin(u), ky = l.hy + l.a * Math.cos(u);
+      const w = Math.atan2(l.kx + tx - kx, ty - ky);
+      // the drawn leg hangs from hip to (kx0, ky0); rotate it to angle u, then the cannon by (w - u)
+      const u0 = Math.atan2(l.kx - l.hx, l.ky - l.hy);
+      l.up.setAttribute('transform', `rotate(${-deg(u - u0)} ${l.hx} ${l.hy})`);
+      l.lo.setAttribute('transform', `rotate(${-deg(w - u) } ${l.kx} ${l.ky})`);
+      l.x = tx; l.y = ty;
+    }
+    function gait(units: number) {
+      const ph = units / STRIDE;
+      for (const l of legs) {
+        const p = ((ph + l.off) % 1 + 1) % 1;
+        if (p < DUTY) pose(l, R / 2 - p / DUTY * R, 98);
+        else { const s = (p - DUTY) / (1 - DUTY), e = s * s * (3 - 2 * s); pose(l, -R / 2 + R * e, 98 - Math.sin(Math.PI * s) * (l.fore ? 6.5 : 5) * (1 - .3 * s)); }
+      }
+      // the body dips twice per stride and the head nods with it
+      const t = ph * Math.PI * 4;
+      body.setAttribute('transform', `translate(0 ${(Math.cos(t) * .5).toFixed(2)})`);
+      fore.setAttribute('transform', `translate(0 ${(Math.cos(t) * .5).toFixed(2)}) rotate(${(Math.sin(t + .9) * 2.2).toFixed(2)} 72 50)`);
+    }
+    let sState: 'wait' | 'walk' | 'settle' | 'stand' = 'wait', sT0 = 0;
+    const placeStag = (x: number) => { stag.style.transform = `translate(${x}px, ${g.ground - g.sh * 122 / 124}px) scaleX(-1)`; };
+    function walkAt(sec: number, D: number, v: number) {
+      // constant pace, then slow to a stop over the last stride and a bit
+      const L = Math.min(D * .4, STRIDE * 1.3 * (g.sw / 110)), t1 = (D - L) / v;
+      if (sec <= t1) return sec * v;
+      const tau = Math.min(sec - t1, 2 * L / v);
+      return D - L + v * tau - v * v * tau * tau / (4 * L);
     }
     function stagFrame(now: number) {
       if (sState !== 'walk') return;
       if (!sT0) sT0 = now;
-      const total = g.s0 - g.s1, speed = innerWidth < 600 ? 22 : 34, d = Math.min(total, (now - sT0) / 1000 * speed), f = d / total;
+      const D = g.s0 - g.s1, v = innerWidth < 600 ? 16 : 25, k = g.sw / 110;
+      const d = Math.min(D, walkAt((now - sT0) / 1000, D, v)), f = d / D;
       stag.style.opacity = String(Math.min(1, d / (g.sw * .5)));
       stag.classList.toggle('look', f > .35 && f < .62);
-      placeStag(g.s0 - d, -stride(d));
-      if (d >= total) { sState = 'stand'; legs.forEach(l => (l.style.transform = '')); placeStag(g.s1); setTimeout(() => stag.classList.add('look'), 350); return; }
+      placeStag(g.s0 - d); gait(d / k);
+      if (d >= D - .05) { sState = 'settle'; settle(); return; }
       requestAnimationFrame(stagFrame);
     }
+    function settle() {
+      // bring each foot back under the body with a small step, one after another
+      const order = legs.slice().sort((p, q) => Math.abs(q.x) - Math.abs(p.x));
+      let t0 = 0;
+      const start = order.map(l => ({ l, x: l.x, y: l.y }));
+      const step = (now: number) => {
+        if (!t0) t0 = now;
+        let done = true;
+        start.forEach((s, i) => {
+          const u = Math.max(0, Math.min(1, (now - t0 - i * 170) / 320)), e = u * u * (3 - 2 * u);
+          if (u < 1) done = false;
+          pose(s.l, s.x * (1 - e), s.y + (98 - s.y) * e - (Math.abs(s.x) > 1 ? Math.sin(Math.PI * u) * 3 : 0));
+        });
+        const b = Math.max(0, 1 - (now - t0) / 600);
+        body.setAttribute('transform', `translate(0 ${(.5 * b).toFixed(2)})`);
+        fore.setAttribute('transform', `translate(0 ${(.5 * b).toFixed(2)})`);
+        if (!done) requestAnimationFrame(step);
+        else { sState = 'stand'; setTimeout(() => stag.classList.add('look'), 250); }
+      };
+      requestAnimationFrame(step);
+    }
+    function standStill() { legs.forEach(l => pose(l, 0, 98)); body.removeAttribute('transform'); fore.removeAttribute('transform'); }
 
     function lightUp() { measure(); scene!.classList.add('lit'); hero!.classList.add('lamp-on'); }
     async function begin() {
@@ -303,11 +369,11 @@
       if (still) {
         lightUp();
         owl.classList.add('on', 'perched'); oState = 'perch'; perchAt = -1e6; place(g.px, g.top, 1, 0); scarf(0, true);
-        sState = 'stand'; stag.style.opacity = '1'; placeStag(g.s1); stag.classList.add('look');
+        sState = 'stand'; stag.style.opacity = '1'; standStill(); placeStag(g.s1); stag.classList.add('look');
         return;
       }
       setTimeout(lightUp, 1600);              // after the blue line has drawn
-      setTimeout(() => { sState = 'walk'; sT0 = 0; placeStag(g.s0); requestAnimationFrame(stagFrame); }, 2300);
+      standStill(); setTimeout(() => { sState = 'walk'; sT0 = 0; placeStag(g.s0); requestAnimationFrame(stagFrame); }, 2300);
       setTimeout(() => { oState = 'fly'; t0 = 0; place(g.w + 80, g.cy - 140, 1, 0); owl.classList.add('on'); requestAnimationFrame(owlFrame); }, 2600);
     }
     begin();
