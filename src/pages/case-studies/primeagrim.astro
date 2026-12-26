@@ -17,7 +17,10 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     .demo ol{margin:16px 0 0;padding-left:22px}
     .demo figure{flex:0 1 280px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:30px}
     .phone{--boot-inset:9px;--boot-radius:35px;position:relative;width:280px;max-width:100%;box-sizing:border-box;padding:9px;border-radius:44px;background:#0d2b2c;box-shadow:0 22px 44px rgba(13,43,44,.22)}
-    .phone video{display:block;width:100%;aspect-ratio:432/1060;border-radius:35px;background:#0d2b2c;object-fit:cover;cursor:pointer}
+    .phone video{display:block;width:100%;aspect-ratio:1179/2556;border-radius:35px;background:#0d2b2c;object-fit:cover;cursor:pointer}
+    .pa-step{width:280px;max-width:100%;margin:6px auto 0;padding:10px 14px;box-sizing:border-box;border-radius:12px;background:#0d2b2c;border:1px solid rgba(47,196,210,.28);color:#fbf4e9;text-align:left;min-height:58px}
+    .pa-step .n{display:block;font:700 11px/1.2 var(--mono,monospace);color:#e5413a;letter-spacing:.06em}
+    .pa-step .t{display:block;margin-top:3px;font:600 15px/1.3 Inter,system-ui,sans-serif}
     .phone .hint{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;font:600 10px/1 var(--mono,monospace);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
     .demo figcaption{font-size:14px;line-height:1.5;color:var(--muted);text-align:center;max-width:300px}
   </style>
@@ -56,16 +59,19 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
         </div>
         <figure>
           <div class="phone">
-            <video id="pa-demo" src={`${base}/projects/primeagrim-demo.mp4?v=3`} poster={`${base}/projects/primeagrim-demo-poster.jpg`} muted loop playsinline preload="metadata" aria-label="Demo of a PrimeAgrim nano-loan, from sign-in to payout in bKash. Tap to pause or play."></video>
+            <video id="pa-demo" src={`${base}/projects/primeagrim-demo.mp4?v=4`} poster={`${base}/projects/primeagrim-demo-poster.jpg?v=2`} muted loop playsinline preload="metadata" aria-label="Demo of a PrimeAgrim nano-loan, from sign-in to payout in bKash. Tap to pause or play."></video>
             <span class="hint" aria-hidden="true">Tap to play</span>
             <DemoBoot label="PrimeAgrim demo" splash={`${base}/projects/splash`} />
           </div>
+          <div class="pa-step" id="pa-step" aria-live="off"><span class="n">1 / 8</span><span class="t">Sign in with Face ID</span></div>
           <figcaption>Demo on a test account, figures are sample data.<br>Shared with prior permission of Prime Bank PLC and Agam International.</figcaption>
         </figure>
       </div>
       <script is:inline>
         (function(){var v=document.getElementById('pa-demo');if(!v)return;v.muted=true;var h=v.parentNode.querySelector('.hint');
         v.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});
+        var st=document.getElementById('pa-step'),S=[[0,'Sign in with Face ID'],[5.7,'Choose an amount and a purpose'],[10.7,'Review and accept the terms'],[13.5,'All charges shown up front'],[18.1,'Verify with a one-time code'],[22.3,'Approved'],[25.6,'Money lands in bKash'],[28.8,'Paid out to bKash at 11:42 AM']],cur=-1;
+        v.addEventListener('timeupdate',function(){var t=v.currentTime,i=0;for(var k=0;k<S.length;k++){if(t>=S[k][0])i=k;}if(i!==cur&&st){cur=i;st.children[0].textContent=(i+1)+' / 8';st.children[1].textContent=S[i][1];}});
         v.addEventListener('play',function(){if(h)h.textContent='Tap to pause';});v.addEventListener('pause',function(){if(h)h.textContent='Tap to play';});
         if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)v.pause();});},{threshold:.2}).observe(v);}})();
       </script>
