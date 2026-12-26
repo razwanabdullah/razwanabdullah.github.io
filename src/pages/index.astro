@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Orbit from '../components/Orbit.astro';
 import OwlLamp from '../components/OwlLamp.astro';
+import HammerStreak from '../components/HammerStreak.astro';
 import { getCollection } from 'astro:content';
 import { SITE, SKILLS, LAUNCHES, EXPERIENCE } from '../site.config';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -24,12 +25,13 @@ const domains = [
     <div class="hero-pin">
     <section class="hero">
       <OwlLamp />
+      <HammerStreak />
       <div>
         <div class="hi" data-reveal><h1 class="anaglyph">Hi,</h1><svg class="wave" viewBox="0 0 80 80" style="width:clamp(48px,7vw,84px)" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M22 18c14 4 24 14 28 28" stroke="var(--red)"/><path d="M16 34c9 3 16 10 19 19" stroke="var(--cyan)"/><path d="M40 8c16 6 28 18 33 33" stroke="var(--sun)"/></svg></div>
         <h1 data-reveal style="--d:.08s;font-size:clamp(34px,5.4vw,64px)">I'm {first}. <span class="lamp-i">I</span>'m a</h1>
         <div class="scribble-box"><svg class="scribble" viewBox="0 0 420 22" aria-hidden="true"><path d="M4 14 C 80 4, 160 20, 240 10 S 380 6, 416 12" /></svg><canvas class="wx-roof" aria-hidden="true"></canvas></div>
         <div class="roles" data-reveal style="--d:.16s">
-          <span class="role">Digital Enabler</span><span class="role">Software Craftsman</span><span class="role">YouTube Creator</span>
+          <span class="role">Digital Enabler</span><span class="role role-craft">Software Craftsman</span><span class="role">YouTube Creator</span>
         </div>
         <p class="lede intro" data-reveal style="--d:.2s"><strong>I connect people to digital finance and payment opportunities. At Prime Bank, that spans personal and small-business loans, digital account opening and payments, with <b>320k+ customers onboarded to nano-loans</b> alone.</strong> I also craft AI-powered software in Python and React, and explain tech on YouTube.</p>
         <div class="btns" data-reveal style="--d:.32s">

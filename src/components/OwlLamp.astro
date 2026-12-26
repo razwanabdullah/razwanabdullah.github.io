@@ -273,10 +273,12 @@
       requestAnimationFrame(owlFrame);
     }
     function land(now: number) {
-      oState = 'perch'; perchAt = now; owl.classList.add('perched', 'side');
+      oState = 'perch'; perchAt = now; owl.classList.add('perched', 'side'); settled();
       setTimeout(() => owl.classList.remove('side'), 900);
       setTimeout(blinkLoop, 1600);
     }
+    // tells the hammer (HammerStreak.astro) that the owl and the stag are both in place
+    function settled() { if (oState === 'perch' && sState === 'stand') hero!.dispatchEvent(new Event('scene-settled')); }
     function blink() { owl.classList.add('blink'); setTimeout(() => owl.classList.remove('blink'), 140); }
     function blinkLoop() { blink(); setTimeout(blinkLoop, 3500 + Math.random() * 3000); }
 
@@ -356,7 +358,7 @@
         body.setAttribute('transform', `translate(0 ${(.5 * b).toFixed(2)})`);
         fore.setAttribute('transform', `translate(0 ${(.5 * b).toFixed(2)})`);
         if (!done) requestAnimationFrame(step);
-        else { sState = 'stand'; setTimeout(() => stag.classList.add('look'), 250); }
+        else { sState = 'stand'; settled(); setTimeout(() => stag.classList.add('look'), 250); }
       };
       requestAnimationFrame(step);
     }
