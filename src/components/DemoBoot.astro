@@ -2,13 +2,16 @@
 // "Click to watch" screen for a demo video inside a device frame. On click the
 // device plays a short start-up animation (an original reactor ring that draws
 // itself, then the demo's name), and then the video starts. No brand marks.
-interface Props { label: string; still?: string; splash?: string; mark?: string; markTitle?: string; }
+interface Props { label: string; still?: string; splash?: string; mark?: string; markTitle?: string; cover?: string; cta?: string; }
 // splash: folder holding primebank.png, primeagrim.png and agam.png. The app's own
 // splash screen is shown under the button; the start-up animation follows the click.
+// cover: a full-frame start picture with room for the button about two thirds down.
+// cta: the words under the play button.
 // mark + markTitle: a plain start screen with one logo and a name under it.
-const { label, still, splash, mark, markTitle } = Astro.props;
+const { label, still, splash, mark, markTitle, cover, cta = 'Click to watch the demo' } = Astro.props;
 ---
-<div class={splash || mark ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
+<div class={splash || mark || cover ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
+  {cover && <img class="splash boot-cover" src={cover} alt="" aria-hidden="true" />}
   {mark && (
     <div class="splash mark-splash" aria-hidden="true">
       <div class="sp-top"><img src={mark.replace(/[^/]+$/, 'primebank.png')} alt="" width="203" height="31" /><span>Presents</span></div>
@@ -23,10 +26,10 @@ const { label, still, splash, mark, markTitle } = Astro.props;
       <div class="sp-bot"><span>Powered By</span><img src={`${splash}/agam.png`} alt="" width="187" height="50" /></div>
     </div>
   )}
-  {!splash && !mark && still && <img class="boot-still" src={still} alt="" aria-hidden="true" decoding="async" />}
+  {!splash && !mark && !cover && still && <img class="boot-still" src={still} alt="" aria-hidden="true" decoding="async" />}
   <button type="button" class="boot-btn" aria-label={`Watch the ${label} video`}>
     <span class="boot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-    <span class="boot-cta">Click to watch the demo</span>
+    <span class="boot-cta">{cta}</span>
   </button>
   <div class="boot-anim" aria-hidden="true">
     <svg class="boot-ring" viewBox="0 0 120 120">
@@ -66,6 +69,7 @@ const { label, still, splash, mark, markTitle } = Astro.props;
   .boot.on .boot-still, .boot.on::after { opacity: 0; }
   .boot-btn, .boot-anim { z-index: 1; }
   .splash { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 13% 0 9%; color: #333; font: 500 11px/1.2 var(--body, system-ui); }
+  .boot-cover { width: 100%; height: 100%; padding: 0; object-fit: cover; }
   .sp-top, .sp-bot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .sp-top img { width: 118px; height: auto; }
   .sp-logo { width: 54%; max-width: 160px; height: auto; margin-bottom: 34%; }
