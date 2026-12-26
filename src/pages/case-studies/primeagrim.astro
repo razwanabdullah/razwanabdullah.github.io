@@ -102,12 +102,12 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
       </ul>
 
       <h2>What I learned</h2>
-      <ul class="lessons">
-        <li><strong>Manual steps quietly cost days.</strong> Matching each bulk repayment from an employer to individual loans was done manually by the Credit Administration team, and it held every repayment up by 2–3 days. In that time, a worker who had already repaid could still see an open loan. My team and I automated it, which removed the hand-off and cut the wait to minutes. Now I look at the work behind a product as closely as the screens.</li>
-        <li><strong>The risk model shapes the whole product.</strong> With no individual credit score, the bank vets each partner company's finances instead. That's what makes loans this small workable, and it means growth comes from onboarding sound employers, and a drop in repayment at one employer is an early warning.</li>
-        <li><strong>Small and instant beats big.</strong> Keeping every loan under USD 100 keeps the decision simple for the worker and the risk small for the bank. Paying out to bKash means workers without a Prime Bank account can still borrow and get the money on their phone. Staying well below the regulator's ceiling was a choice, not a limit.</li>
-        <li><strong>Use a revamp to fix the plumbing.</strong> PrimeAgrim 2.0 paired the new interface with the switch to automated repayment, so customers got a refreshed app and the bank got a faster back office in the same release.</li>
-      </ul>
+      <div class="story">
+        <p>Imagine repaying your loan on time, straight from your wages, and still seeing it open in the app two days later. When I joined PrimeAgrim, that could happen to a worker who had done everything right. The bank just hadn't caught up yet.</p>
+        <p>The cause was out of sight. An employer sends one bulk payment for all its workers, and the Credit Administration team matched it to each loan manually. That took 2–3 days every time, and each new partner company meant more to match.</p>
+        <p>My team and I started with the payments themselves. We gave employers a portal where they create their own repayment invoice, so they pay the exact amount due. Once the payments arrived correct, the matching could be automated. It went live with PrimeAgrim 2.0, and days became minutes.</p>
+        <p class="takeaway">I didn't expect my biggest lesson from a loan app to come from the back office. Now, before I plan a new feature, I follow one transaction from start to finish and look for the point where someone has to step in.</p>
+      </div>
 
       <p style="font-size:14px;color:var(--muted)">USD amounts converted from BDT at about 124 BDT to 1 USD (December 2026).</p>
     </article>

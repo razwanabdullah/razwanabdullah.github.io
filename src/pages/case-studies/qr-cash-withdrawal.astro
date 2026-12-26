@@ -48,11 +48,12 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
       </ul>
 
       <h2>What I learned</h2>
-      <ul class="lessons">
-        <li><strong>Remove a step instead of speeding it up.</strong> Taking the cheque or withdrawal slip out of the counter process cut average transaction time by 30%, and peak-hour queues fell by half.</li>
-        <li><strong>Plan for what goes wrong.</strong> A teller can reverse a payout that isn't completed, and a dashboard shows every withdrawal's status, payout and reversal. Handling the exceptions well is what lets branches trust a new process.</li>
-        <li><strong>Build on what people already use.</strong> Customers use the MyPrime app, an OTP and an SMS reference they already know, and branches simply print their QR code from the admin module. Little to learn on either side of the counter made it easier to roll out.</li>
-      </ul>
+      <div class="story">
+        <p>Picture a branch at peak hour. Someone near the front only wants to take out some cash, but first there's a cheque or a withdrawal slip, then a signature check. Everyone behind them waits.</p>
+        <p>We could have tried to speed up the paperwork. We removed it instead. The customer scans the branch's QR code in the MyPrime app, enters an amount and confirms with an OTP. A reference number arrives by SMS, the teller looks it up, verifies the customer and hands over the cash.</p>
+        <p>With money, you also have to ask what happens if it stops halfway. If a payout isn't completed, the teller can reverse it, and a dashboard shows the status of every withdrawal.</p>
+        <p class="takeaway">Average transaction time fell by 30%, and peak-hour queues fell by half. Before I try to make a step faster now, I ask whether it needs to be there at all.</p>
+      </div>
     </article>
   </div>
 </Base>
