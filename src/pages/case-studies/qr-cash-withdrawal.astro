@@ -1,4 +1,5 @@
 ---
+import DemoBoot from '../../components/DemoBoot.astro';
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
@@ -9,6 +10,16 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
     .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
     .glance dt{font-weight:700}.glance dd{margin:0}
+    .demo{display:flex;flex-wrap:wrap;gap:32px 40px;align-items:center;margin:40px 0 8px}
+    .demo .txt{flex:1 1 260px;min-width:0}
+    .demo h3{font:800 24px/1.2 var(--head);margin:0 0 10px}
+    .demo ol{margin:16px 0 0;padding-left:22px}
+    .demo figure{flex:0 1 400px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .film{--boot-inset:0;--boot-radius:22px;position:relative;width:400px;max-width:100%;border-radius:22px;box-shadow:0 0 0 1.5px var(--line),0 26px 50px rgba(13,43,44,.22)}
+    .film video{display:block;width:100%;aspect-ratio:4/5;border-radius:22px;background:#fbf4e9;object-fit:cover;cursor:pointer}
+    .demo .hint{font:600 11px/1 var(--mono,monospace);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    .film .hint{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center}
+    .demo figcaption{margin-top:26px;font-size:14px;line-height:1.5;color:var(--muted);text-align:center;max-width:340px}
     @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
   </style>
     <div class="page-head">
@@ -29,6 +40,34 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
         <dt>Product</dt><dd>QR-based cash withdrawal at branch counters, using the MyPrime app</dd>
         <dt>Timeline</dt><dd>Launched in early 2026</dd>
       </dl>
+
+      <div class="demo">
+        <div class="txt">
+          <h3>Watch a withdrawal, start to finish</h3>
+          <p>One customer, one branch QR code and no paperwork, in under a minute.</p>
+          <ol>
+            <li>Scan the branch's QR code</li>
+            <li>Enter the amount and confirm with an OTP</li>
+            <li>Get a reference number by SMS</li>
+            <li>The teller finds the request and verifies the customer</li>
+            <li>Take the cash while a voucher prints</li>
+          </ol>
+        </div>
+        <figure>
+          <div class="film">
+            <video id="qr-demo" src={`${base}/projects/qr-cash-demo.mp4?v=1`} poster={`${base}/projects/qr-cash-demo-poster.jpg?v=1`} muted loop playsinline preload="metadata" aria-label="Animation of a QR cash withdrawal at a branch, from scanning the QR code to receiving cash. Tap to pause or play."></video>
+            <span class="hint" aria-hidden="true">Tap to play</span>
+            <DemoBoot label="QR cash withdrawal" cover={`${base}/projects/qr-cash-demo-poster.jpg?v=1`} cta="Click to watch the video" />
+          </div>
+          <figcaption>Illustrated animation, not the real app screens. The numbers and amounts on screen are samples.</figcaption>
+        </figure>
+      </div>
+      <script is:inline>
+        (function(){var v=document.getElementById('qr-demo');if(!v)return;v.muted=true;var h=v.parentNode.querySelector('.hint');
+        v.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});
+        v.addEventListener('play',function(){if(h)h.textContent='Tap to pause';});v.addEventListener('pause',function(){if(h)h.textContent='Tap to play';});
+        if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)v.pause();});},{threshold:.2}).observe(v);}})();
+      </script>
 
       <h2>The problem</h2>
       <p>Withdrawing cash at a branch meant a cheque or a withdrawal slip, a signature check and a wait in line. At peak hours the queues grew long.</p>
