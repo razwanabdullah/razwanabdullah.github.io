@@ -2,22 +2,25 @@
 // A soft seasonal effect behind the hero, like the snow in the Claude app when it opens.
 // Bangladesh seasons: winter snow, spring petals, summer sun motes, monsoon rain, autumn kash flowers.
 // If it is actually raining in Dhaka (Open-Meteo, free, no key, no cookies), rain wins.
-// Preview any effect with ?wx=snow|petals|sun|rain|kash
+// Thunderstorms add lightning. Preview any effect with ?wx=snow|petals|sun|rain|storm|kash
 ---
 <canvas class="wx-sky" aria-hidden="true"></canvas>
 
 <script>
-  type Kind = 'snow' | 'petals' | 'sun' | 'rain' | 'kash';
+  type Kind = 'snow' | 'petals' | 'sun' | 'rain' | 'storm' | 'kash';
   const canvas = document.querySelector<HTMLCanvasElement>('.wx-sky');
   if (canvas) {
     const ctx = canvas.getContext('2d')!;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const month = +new Intl.DateTimeFormat('en-GB', { month: 'numeric', timeZone: 'Asia/Dhaka' }).format(new Date());
-    const season = (m: number): Kind => (m === 12 || m <= 2 ? 'snow' : m === 3 ? 'petals' : m <= 5 ? 'sun' : m <= 9 ? 'rain' : 'kash');
+    // Dhaka date. Holiday snow runs 20 Dec to 2 Jan; the rest of the year follows Dhaka's live weather.
+    const [mm, dd] = new Intl.DateTimeFormat('en-US', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Dhaka' }).format(new Date()).split('/').map(Number);
+    const holiday = (mm === 12 && dd >= 20) || (mm === 1 && dd <= 2);
+    // Calm weather: a light touch of the season (spring petals, autumn kash flowers), or nothing.
+    const calm: Kind | null = mm === 3 ? 'petals' : mm === 10 || mm === 11 ? 'kash' : null;
     const forced = new URLSearchParams(location.search).get('wx') as Kind | null;
-    let kind: Kind = forced && ['snow', 'petals', 'sun', 'rain', 'kash'].includes(forced) ? forced : season(month);
+    let kind: Kind = forced && ['snow', 'petals', 'sun', 'rain', 'storm', 'kash'].includes(forced) ? forced : 'snow';
 
-    let parts: any[] = [], w = 0, h = 0, raf = 0, t0 = 0;
+    let parts: any[] = [], w = 0, h = 0, raf = 0, t0 = 0, flash = 0, bolt: number[][] = [], nextBolt = 2500;
     const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
     function size() {
@@ -29,7 +32,7 @@
       s: Math.random() * .7 + .5, p: Math.random() * 6.28, r: Math.random() * 6.28,
     });
     function seed() {
-      const per = { snow: 9000, petals: 26000, sun: 16000, rain: 2200, kash: 24000 }[kind];
+      const per = { snow: 9000, petals: 26000, sun: 16000, rain: 2200, storm: 1600, kash: 24000 }[kind];
       parts = Array.from({ length: Math.round((w * h) / per) }, () => make());
     }
     // Busy for the first seconds after the page opens, then a light, calm flurry.
@@ -75,22 +78,43 @@
         }
         if (p.y > h + 20 || p.x > w + 30 || p.x < -40) Object.assign(p, make(true));
       }
+      if (kind === 'storm' && !still) {
+        // Lightning: a jagged bolt and a soft flash every few seconds.
+        if (t > nextBolt) {
+          flash = 1; nextBolt = t + 3500 + Math.random() * 4500;
+          let x = w * (.15 + Math.random() * .7), y = 0; bolt = [[x, y]];
+          while (y < h * (.35 + Math.random() * .25)) { x += (Math.random() - .5) * 46; y += 18 + Math.random() * 22; bolt.push([x, y]); }
+        }
+        if (flash > 0) {
+          ctx.globalAlpha = flash * (dk ? .22 : .35); ctx.fillStyle = dk ? '#dfe9ff' : '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = Math.min(1, flash * 1.6); ctx.strokeStyle = dk ? '#f6f1ff' : '#4a5e8a'; ctx.lineWidth = 2.2;
+          ctx.shadowColor = '#bcd0ff'; ctx.shadowBlur = 14;
+          ctx.beginPath(); bolt.forEach(([bx, by], i) => (i ? ctx.lineTo(bx, by) : ctx.moveTo(bx, by))); ctx.stroke();
+          ctx.shadowBlur = 0; flash -= flash > .6 ? .08 : .03;
+        }
+      }
       ctx.globalAlpha = 1;
     }
     function loop(t: number) { if (!t0) t0 = t; draw(t - t0); raf = requestAnimationFrame(loop); }
     function start(k: Kind) {
-      kind = k; size(); seed(); cancelAnimationFrame(raf); t0 = 0;
+      kind = k; size(); seed(); cancelAnimationFrame(raf); t0 = 0; nextBolt = 1800; flash = 0;
       if (still) { draw(0); } else raf = requestAnimationFrame(loop);
     }
     addEventListener('resize', () => { size(); seed(); if (still) draw(0); });
     document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !still) raf = requestAnimationFrame(loop); });
 
-    start(kind);
+    if (forced || holiday) start(kind);
     if (!forced) {
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=23.81&longitude=90.41&current=weather_code&timezone=Asia%2FDhaka')
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=23.81&longitude=90.41&current=weather_code,is_day&timezone=Asia%2FDhaka')
         .then((r) => r.json())
-        .then((d) => { const c = d?.current?.weather_code; if (c >= 51 && c <= 99 && !(c >= 71 && c <= 77) && kind !== 'rain') start('rain'); })
-        .catch(() => {});
+        .then((d) => {
+          const c = d?.current?.weather_code, day = d?.current?.is_day === 1;
+          if (typeof c !== 'number') { if (!holiday && calm) start(calm); return; }
+          if (c >= 95) start('storm');
+          else if (c >= 51 && !(c >= 71 && c <= 77)) start('rain');
+          else if (!holiday) { const k = c <= 1 && day ? 'sun' : calm; if (k) start(k); }
+        })
+        .catch(() => { if (!holiday && calm) start(calm); });
     }
   }
 </script>
