@@ -71,7 +71,7 @@ For many of our borrowers, the phone *is* the bank. Asking them to open a new ac
 
 PrimeAgrim is fully digital. Workers apply themselves and the money arrives instantly. But that instant moment rests on work done much earlier.
 
-The employer supplies each worker's e-KYC to the bank, and only workers whose national ID has been verified with the Election Commission can borrow. Identity is settled before the worker ever opens the app, so the loan journey itself can be a few taps.
+The employer supplies each worker's e-KYC to the bank, and only workers who have passed national ID (NID) verification can borrow. Identity is settled before the worker ever opens the app, so the loan journey itself can be a few taps.
 
 > **A fast digital journey is usually a slow, careful data journey that someone finished earlier.**
 
