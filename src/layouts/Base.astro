@@ -1,5 +1,6 @@
 ---
 import WeatherSky from '../components/WeatherSky.astro';
+import SignOff from '../components/SignOff.astro';
 import '../styles/global.css';
 import { SITE } from '../site.config';
 import { getCollection } from 'astro:content';
@@ -97,6 +98,7 @@ import ReactorLogo from '../components/ReactorLogo.astro';
           <a class="btn" style="border-color:#f3ece0" href={`${base}${SITE.cv}`} target="_blank" rel="noopener">View CV</a>
         </div>
         <div class="addr">{SITE.email}</div>
+        {isHome && <SignOff />}
       </div>
     </section>
     <footer class="site">
