@@ -54,8 +54,7 @@
     }
     // The blue underline under the name acts as a little roof: snow settles on it, rain drips off it.
     const BIN = 2;
-    // Snow bank on the underline: shown in previews (?wx=snow&pile) until the person approves it.
-    const SNOW_PILE = new URLSearchParams(location.search).has('pile');
+    const SNOW_PILE = true;
     let rx0 = 0, ry: number[] = [], bank: number[] = [], drips: { i: number; r: number; y: number; v: number; a: number }[] = [], nextDrip = 0;
     function roofGeom(cr: DOMRect) {
       const path = document.querySelector<SVGPathElement>('.hero .scribble path');
