@@ -188,7 +188,8 @@ section { padding: 72px 0; }
 @media (max-width: 640px) { .notes a { grid-template-columns: minmax(0, 1fr); gap: 4px; } .notes .arrow { display: none; } }
 
 /* Contact */
-.contact { text-align: center; padding: 96px 0; }
+.contact { position: relative; text-align: center; padding: 96px 0; }
+.contact > .wrap { position: relative; z-index: 1; }
 .contact h2 { font-size: clamp(44px, 9vw, 112px); margin-bottom: 18px; }
 .contact .btns { justify-content: center; }
 .contact .addr { font: 500 15px var(--mono); color: #a9bcba; margin-top: 18px; }

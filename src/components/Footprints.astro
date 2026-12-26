@@ -1,0 +1,130 @@
+---
+// Shoe prints that wander at random behind a section of the home page: each walk picks its own
+// path through the empty space, steering around text, buttons and pictures, and the prints fade
+// away behind it. Purely decorative. Put it directly inside a positioned section; it fills it.
+// With reduced motion a still trail is shown instead.
+---
+<svg class="prints" aria-hidden="true" focusable="false"></svg>
+
+<style is:global>
+  .prints.prints.prints { position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
+  .prints .print { opacity: .6; animation: print-life var(--life) linear both; }
+  .prints.still .print { animation: none; }
+  .prints .f { fill: var(--text); }
+  .band .prints .f { fill: #f3ece0; }
+  .prints .c { fill: var(--cyan); transform: translate(-1.8px, 0); }
+  .prints .r { fill: var(--red); transform: translate(1.8px, 0); }
+  @keyframes print-life { 0% { opacity: 0; } 4% { opacity: .75; } 70% { opacity: .5; } 100% { opacity: 0; } }
+</style>
+
+<script>
+  type Point = { x: number; y: number };
+  type Step = Point & { angle: number; foot: 1 | -1 };
+  type Box = { l: number; t: number; r: number; b: number };
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const SHOE = 'M1-21C7.5-21 9.6-14 9-7.5 8.5-2.5 6.4 1 6 5.5L-4.6 6.6C-5.2 2-8-2.5-8.4-8-8.8-15-5.5-21 1-21Z'
+    + 'M-4.6 10.2 6 9.1C7.4 14.5 6 20.5 1 20.5S-5.8 15.5-4.6 10.2Z';
+  const PACE = 340, LIFE = 6500, MAX_STEPS = 16, MIN_STEPS = 5;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const random = (from: number, to: number) => from + Math.random() * (to - from);
+
+  function wander(layer: SVGSVGElement) {
+    const section = layer.parentElement!;
+    const taken = new Set<Step>(); // prints on screen now, so walks don't tread on each other
+    let running = false, timers: number[] = [];
+    const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
+
+    /** Everything a print must not touch, in the layer's own coordinates. */
+    const obstacles = (): Box[] => {
+      const o = layer.getBoundingClientRect(), boxes: Box[] = [];
+      const add = (r: DOMRect, pad = 0) => {
+        if (r.width && r.height) boxes.push({ l: r.left - o.left - pad, t: r.top - o.top - pad, r: r.right - o.left + pad, b: r.bottom - o.top + pad });
+      };
+      // Text line by line, so the space beside a short line stays free.
+      section.querySelectorAll('h1, h2, p, .label, .addr').forEach((el) => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        for (const r of range.getClientRects()) add(r);
+      });
+      section.querySelectorAll('.btn, .role, .wave, .scribble, .orbit, .legend, .owl').forEach((el) => add(el.getBoundingClientRect()));
+      // The stag walks along the heading, up to the lamp: keep that whole stretch free.
+      const lamp = section.querySelector('.lamp-halo')?.getBoundingClientRect();
+      const text = section.querySelector('h1')?.getBoundingClientRect();
+      if (lamp && text) add(new DOMRect(text.left, lamp.top, lamp.right - text.left, lamp.height));
+      return boxes;
+    };
+
+    /** One random path that stays clear of everything, or as many steps of it as fit. */
+    const plan = (scale: number): Step[] => {
+      const w = layer.clientWidth, h = layer.clientHeight, boxes = obstacles();
+      const stride = 40 * scale, side = 11 * scale, reach = 23 * scale + 4;
+      const clear = (p: Point, own: Step[]) =>
+        p.x > reach && p.y > reach && p.x < w - reach && p.y < h - reach
+        && !boxes.some((b) => p.x > b.l - reach && p.x < b.r + reach && p.y > b.t - reach && p.y < b.b + reach)
+        && ![...taken, ...own.slice(0, -3)].some((s) => Math.hypot(s.x - p.x, s.y - p.y) < reach * 2);
+      const ahead = (p: Point, angle: number, n = 1) => ({ x: p.x + Math.sin(angle) * stride * n, y: p.y - Math.cos(angle) * stride * n });
+
+      // Set off from a part of the section that is on screen.
+      const top = layer.getBoundingClientRect().top, from = Math.max(0, -top), to = Math.min(h, innerHeight - top);
+      let best: Step[] = [];
+      for (let attempt = 0; attempt < 80 && best.length < 11; attempt++) {
+        let at: Point = { x: random(0, w), y: random(from, to) }, angle = random(0, Math.PI * 2), bend = 0;
+        const steps: Step[] = [];
+        while (steps.length < MAX_STEPS) {
+          const foot = steps.length % 2 ? -1 : 1;
+          const print = { x: at.x + Math.cos(angle) * side * foot, y: at.y + Math.sin(angle) * side * foot, angle: angle + 0.09 * foot, foot } as Step;
+          if (!clear(print, steps)) break;
+          steps.push(print);
+          // Drift a little each step; turn harder only when something is in the way.
+          bend = Math.max(-0.3, Math.min(0.3, bend * 0.7 + random(-0.2, 0.2)));
+          const turn = [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6].map((d) => bend + d)
+            .find((d) => clear(ahead(at, angle + d), steps) && clear(ahead(at, angle + d, 2.4), steps));
+          if (turn === undefined) break;
+          angle += turn; at = ahead(at, angle);
+        }
+        if (steps.length > best.length) best = steps;
+      }
+      return best;
+    };
+
+    const stamp = (s: Step, scale: number) => {
+      const place = document.createElementNS(NS, 'g');
+      place.setAttribute('transform', `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${((s.angle * 180) / Math.PI).toFixed(1)}) scale(${scale * s.foot} ${scale})`);
+      place.innerHTML = `<g class="print" style="--life:${LIFE}ms">${['c', 'r', 'f'].map((c) => `<path class="${c}" d="${SHOE}"/>`).join('')}</g>`;
+      layer.append(place);
+      taken.add(s);
+      if (!still) place.addEventListener('animationend', () => { place.remove(); taken.delete(s); });
+    };
+
+    const scaleNow = () => (layer.clientWidth > 860 ? 0.85 : 0.68);
+    const walk = () => {
+      const scale = scaleNow(), steps = plan(scale);
+      if (steps.length < MIN_STEPS) return later(walk, 1500);
+      steps.forEach((s, i) => later(() => stamp(s, scale), i * PACE));
+      later(walk, steps.length * PACE + random(1200, 3000));
+    };
+    const stop = () => { running = false; timers.forEach(clearTimeout); timers = []; layer.replaceChildren(); taken.clear(); };
+    const start = () => {
+      if (running) return;
+      running = true;
+      if (still) {
+        layer.classList.add('still');
+        for (let i = 0; i < (layer.clientWidth > 860 ? 2 : 1); i++) { const scale = scaleNow(); plan(scale).forEach((s) => stamp(s, scale)); }
+        return;
+      }
+      later(walk, 1300); // after the text has finished sliding in
+      if (layer.clientWidth > 860) later(walk, 3500); // room for a second walker
+    };
+
+    // Only walk while the section is on screen, and start over if the layout changes width.
+    let visible = false, width = layer.clientWidth;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); }).observe(layer);
+    addEventListener('resize', () => {
+      if (layer.clientWidth === width) return;
+      width = layer.clientWidth; stop(); if (visible) start();
+    });
+  }
+
+  // Wait for the fonts, so the text is where it will stay before paths are planned around it.
+  if ('IntersectionObserver' in window) document.fonts.ready.then(() => document.querySelectorAll<SVGSVGElement>('.prints').forEach(wander));
+</script>

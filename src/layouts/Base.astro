@@ -1,6 +1,6 @@
 ---
 import WeatherSky from '../components/WeatherSky.astro';
-import SignOff from '../components/SignOff.astro';
+import Footprints from '../components/Footprints.astro';
 import '../styles/global.css';
 import { SITE } from '../site.config';
 import { getCollection } from 'astro:content';
@@ -88,6 +88,7 @@ import ReactorLogo from '../components/ReactorLogo.astro';
     </header>
     <main><slot /></main>
     <section class="band contact" id="contact">
+      {isHome && <Footprints />}
       <div class="wrap">
         <div class="label" data-reveal>let's talk</div>
         <h2 class="anaglyph" data-reveal style="--d:.1s">Got an idea?<br /> Let's build something.</h2>
@@ -98,7 +99,6 @@ import ReactorLogo from '../components/ReactorLogo.astro';
           <a class="btn" style="border-color:#f3ece0" href={`${base}${SITE.cv}`} target="_blank" rel="noopener">View CV</a>
         </div>
         <div class="addr">{SITE.email}</div>
-        {isHome && <SignOff />}
       </div>
     </section>
     <footer class="site">
