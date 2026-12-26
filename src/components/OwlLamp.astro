@@ -1,22 +1,74 @@
 ---
-// An original tawny owl carrying a scarf in the site's colours. It flies one loop above the blue line
-// under the name, then lands on a small lamp post at the end of the line and looks at the viewer.
-// Decorative only: no pointer events, kept clear of the heading text, and with reduced motion it is
-// simply sitting on the lamp post.
+// A small winter scene on the home heading. The "I" in "I'm a" becomes a lamp post with a soft yellow
+// glow; an original barn owl with a red and gold scarf flies one loop and perches on it, then looks at
+// the viewer. A red deer stag walks out from behind the lamp, left along the tops of the letters, and
+// looks at the viewer too. Decorative only: the real letter stays in the text, nothing takes clicks,
+// and with reduced motion everything is simply in place.
 ---
 <div class="owl-scene" aria-hidden="true">
-  <svg class="owl-ext" xmlns="http://www.w3.org/2000/svg"><path /></svg>
-  <svg class="lamp" viewBox="0 0 40 120" xmlns="http://www.w3.org/2000/svg">
-    <defs><radialGradient id="lamp-glow"><stop offset="0" stop-color="#ffc94d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs>
-    <circle class="lamp-halo" cx="20" cy="22" r="20" fill="url(#lamp-glow)"/>
-    <path d="M13 118 h14 l-2 -6 h-10 z" fill="currentColor"/>
-    <rect x="18.4" y="30" width="3.2" height="84" rx="1.4" fill="currentColor"/>
-    <path d="M15.5 60 h9 M16.5 100 h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M14 30 h12 l-2 -3 h-8 z" fill="currentColor"/>
-    <path d="M14.5 27 L13 15 h14 L25.5 27 Z" fill="#ffe29a" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M20 15 v12" stroke="currentColor" stroke-width="1" opacity=".5"/>
-    <path d="M10 15 h20 l-4 -5 h-12 z" fill="currentColor"/>
-    <circle cx="20" cy="8.4" r="1.8" fill="currentColor"/>
+  <div class="lamp-halo"></div>
+  <div class="stag"><svg class="stag-svg" aria-hidden="true" focusable="false" viewBox="0 -24 110 124" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="st-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5632"/><stop offset="1" stop-color="#6e3a1f"/></linearGradient>
+    <linearGradient id="st-mane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3c24"/><stop offset="1" stop-color="#4a2a18"/></linearGradient>
+    <linearGradient id="st-ant" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6d5640"/><stop offset=".7" stop-color="#b89c78"/><stop offset="1" stop-color="#efe3cc"/></linearGradient>
+  </defs>
+  <!-- far legs (darker) -->
+  <g fill="#2e1a0e">
+    <g class="lg lg-fb" style="transform-origin:28px 60px"><path d="M23 54 C21 63 23 71 27 77 L25.5 98 h4 L31 77 C32 69 32 61 31 54 Z"/></g>
+    <g class="lg lg-ff" style="transform-origin:70px 58px"><path d="M66 54 C66 64 67 70 67 76 L66.5 98 h3.6 L71 76 C71 70 72 62 72 54 Z"/></g>
+  </g>
+  <!-- body -->
+  <path d="M20 46 C20 38 30 34 44 35 C56 36 66 33 75 35 C82 38 84 48 81 56 C78 63 70 65 62 63 L36 62 C26 62 20 56 20 46 Z" fill="url(#st-coat)"/>
+  <path d="M20 44 C18 48 19 56 24 60 C27 54 27 48 24 42 Z" fill="#d8b893" opacity=".85"/>
+  <path d="M19 42 C16 44 15 48 17 50 C19 48 20 45 21 43 Z" fill="#5a321c"/>
+  <path d="M30 40 C44 38 58 39 70 40" stroke="#b06a40" stroke-width="2" fill="none" opacity=".45"/>
+  <!-- near legs -->
+  <g fill="#3a2213">
+    <g class="lg lg-nb" style="transform-origin:32px 58px"><path d="M26 52 C24 62 26 70 31 77 L29 98 h4.5 L35.5 77 C37 68 37 60 36 52 Z"/></g>
+    <g class="lg lg-nf" style="transform-origin:74px 58px"><path d="M70 52 C70 62 71 69 71 76 L70.5 98 h4 L75 76 C75 69 76 61 76 52 Z"/></g>
+  </g>
+  <!-- neck with shaggy mane -->
+  <path d="M68 38 C72 30 76 24 82 20 L88 24 C88 32 84 42 80 52 C78 56 74 58 70 56 L72 53 L68 54 L70 50 L66 50 L69 46 Z" fill="url(#st-mane)"/>
+  <!-- side head -->
+  <g class="st-side">
+    <path d="M80 18 C84 16 88 17 92 20 L102 26 C104 27.5 104 30 102 30.5 L96 31 C92 31 88 29 84 27 C80 25 79 21 80 18 Z" fill="#7d4527"/>
+    <path d="M99 26.5 C101 27 103 28 102.5 29.6 L98.5 30 Z" fill="#2b1810"/>
+    <circle cx="88.6" cy="21.8" r="1.1" fill="#120a05"/>
+    <path d="M82 17 C79 12 76 11 74 12 C76 15 79 18 82 19 Z" fill="#6a3a22"/>
+    <g fill="none" stroke="url(#st-ant)" stroke-linecap="round" stroke-linejoin="round" transform="translate(84 17) scale(1.45) translate(-84 -17)">
+      <path d="M84 17 C82 10 76 4 66 1" stroke-width="2.2"/>
+      <path d="M83.4 14 C86 12 90 11 93 11" stroke-width="1.5"/>
+      <path d="M80 9 C82 6 84 3 85 0" stroke-width="1.4"/>
+      <path d="M74 5 C75 2 76 0 76 -2" stroke-width="1.3"/>
+      <path d="M69 2 C68 0 67 -1 66 -3" stroke-width="1.1"/>
+      <path d="M86 16 C88 10 86 4 80 -1" stroke-width="1.6" opacity=".55"/>
+    </g>
+  </g>
+  <!-- front head, looking at the viewer -->
+  <g class="st-front">
+    <path d="M77 14 C72 13 69 15 68 17 C71 18 74 18 78 17 Z M93 14 C98 13 101 15 102 17 C99 18 96 18 92 17 Z" fill="#6a3a22"/>
+    <path d="M78 13 C80 10 90 10 92 13 C94 18 92 24 89 30 C88 33 82 33 81 30 C78 24 76 18 78 13 Z" fill="#7d4527"/>
+    <path d="M82 28 C83 26 87 26 88 28 C88.5 31 81.5 31 82 28 Z" fill="#2b1810"/>
+    <circle cx="80.6" cy="17.4" r="1.05" fill="#120a05"/><circle cx="89.4" cy="17.4" r="1.05" fill="#120a05"/>
+    <path d="M84 12 C85 15 85 20 85 24" stroke="#5a3019" stroke-width=".8" fill="none" opacity=".6"/>
+    <g fill="none" stroke="url(#st-ant)" stroke-linecap="round" stroke-linejoin="round" transform="translate(85 11) scale(1.4) translate(-85 -11)">
+      <path d="M80 11 C76 6 72 2 68 -3" stroke-width="2.1"/><path d="M90 11 C94 6 98 2 102 -3" stroke-width="2.1"/>
+      <path d="M78 9 C75 9 72 10 70 12" stroke-width="1.4"/><path d="M92 9 C95 9 98 10 100 12" stroke-width="1.4"/>
+      <path d="M74 4 C72 2 71 0 71 -2" stroke-width="1.2"/><path d="M96 4 C98 2 99 0 99 -2" stroke-width="1.2"/>
+      <path d="M70 0 C67 -1 65 -1 63 0" stroke-width="1.1"/><path d="M100 0 C103 -1 105 -1 107 0" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg></div>
+  <div class="lamp-pole"></div>
+  <svg class="lamp-head" viewBox="0 0 60 52" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="5" r="3.2" fill="currentColor"/>
+    <path d="M6 18 L18 8 h24 L54 18 Z" fill="currentColor"/>
+    <path d="M12 18 h36 l-3 22 h-30 Z" fill="#ffe7a3" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <path class="lamp-flame" d="M30 24 C34 29 34 34 30 36 C26 34 26 29 30 24 Z" fill="#ffc94d"/>
+    <path d="M30 18 v22" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+    <path d="M14 40 h32 l-4 6 h-24 Z" fill="currentColor"/>
+    <rect x="20" y="45" width="20" height="7" fill="currentColor"/>
   </svg>
   <div class="owl"><svg class="owl-svg" aria-hidden="true" focusable="false" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -75,81 +127,24 @@
   </g>
   <g class="ow-scarf"><path class="sc-a" fill="none" stroke="#e5413a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d=""/><path class="sc-b" fill="none" stroke="#ffc94d" stroke-width="6" stroke-linecap="butt" d=""/><path class="sc-f" fill="none" stroke="#ffc94d" stroke-width="1" stroke-linecap="round" d=""/></g>
 </svg></div>
-  <div class="stag"><svg class="stag-svg" aria-hidden="true" focusable="false" viewBox="0 -24 110 124" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="st-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5632"/><stop offset="1" stop-color="#6e3a1f"/></linearGradient>
-    <linearGradient id="st-mane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3c24"/><stop offset="1" stop-color="#4a2a18"/></linearGradient>
-    <linearGradient id="st-ant" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6d5640"/><stop offset=".7" stop-color="#b89c78"/><stop offset="1" stop-color="#efe3cc"/></linearGradient>
-  </defs>
-  <!-- far legs (darker) -->
-  <g fill="#2e1a0e">
-    <g class="lg lg-fb" style="transform-origin:28px 60px"><path d="M23 54 C21 63 23 71 27 77 L25.5 98 h4 L31 77 C32 69 32 61 31 54 Z"/></g>
-    <g class="lg lg-ff" style="transform-origin:70px 58px"><path d="M66 54 C66 64 67 70 67 76 L66.5 98 h3.6 L71 76 C71 70 72 62 72 54 Z"/></g>
-  </g>
-  <!-- body -->
-  <path d="M20 46 C20 38 30 34 44 35 C56 36 66 33 75 35 C82 38 84 48 81 56 C78 63 70 65 62 63 L36 62 C26 62 20 56 20 46 Z" fill="url(#st-coat)"/>
-  <path d="M20 44 C18 48 19 56 24 60 C27 54 27 48 24 42 Z" fill="#d8b893" opacity=".85"/>
-  <path d="M19 42 C16 44 15 48 17 50 C19 48 20 45 21 43 Z" fill="#5a321c"/>
-  <path d="M30 40 C44 38 58 39 70 40" stroke="#b06a40" stroke-width="2" fill="none" opacity=".45"/>
-  <!-- near legs -->
-  <g fill="#3a2213">
-    <g class="lg lg-nb" style="transform-origin:32px 58px"><path d="M26 52 C24 62 26 70 31 77 L29 98 h4.5 L35.5 77 C37 68 37 60 36 52 Z"/></g>
-    <g class="lg lg-nf" style="transform-origin:74px 58px"><path d="M70 52 C70 62 71 69 71 76 L70.5 98 h4 L75 76 C75 69 76 61 76 52 Z"/></g>
-  </g>
-  <!-- neck with shaggy mane -->
-  <path d="M68 38 C72 30 76 24 82 20 L88 24 C88 32 84 42 80 52 C78 56 74 58 70 56 L72 53 L68 54 L70 50 L66 50 L69 46 Z" fill="url(#st-mane)"/>
-  <!-- side head -->
-  <g class="st-side">
-    <path d="M80 18 C84 16 88 17 92 20 L102 26 C104 27.5 104 30 102 30.5 L96 31 C92 31 88 29 84 27 C80 25 79 21 80 18 Z" fill="#7d4527"/>
-    <path d="M99 26.5 C101 27 103 28 102.5 29.6 L98.5 30 Z" fill="#2b1810"/>
-    <circle cx="88.6" cy="21.8" r="1.1" fill="#120a05"/>
-    <path d="M82 17 C79 12 76 11 74 12 C76 15 79 18 82 19 Z" fill="#6a3a22"/>
-    <g fill="none" stroke="url(#st-ant)" stroke-linecap="round" stroke-linejoin="round" transform="translate(84 17) scale(1.45) translate(-84 -17)">
-      <path d="M84 17 C82 10 76 4 66 1" stroke-width="2.2"/>
-      <path d="M83.4 14 C86 12 90 11 93 11" stroke-width="1.5"/>
-      <path d="M80 9 C82 6 84 3 85 0" stroke-width="1.4"/>
-      <path d="M74 5 C75 2 76 0 76 -2" stroke-width="1.3"/>
-      <path d="M69 2 C68 0 67 -1 66 -3" stroke-width="1.1"/>
-      <path d="M86 16 C88 10 86 4 80 -1" stroke-width="1.6" opacity=".55"/>
-    </g>
-  </g>
-  <!-- front head, looking at the viewer -->
-  <g class="st-front">
-    <path d="M77 14 C72 13 69 15 68 17 C71 18 74 18 78 17 Z M93 14 C98 13 101 15 102 17 C99 18 96 18 92 17 Z" fill="#6a3a22"/>
-    <path d="M78 13 C80 10 90 10 92 13 C94 18 92 24 89 30 C88 33 82 33 81 30 C78 24 76 18 78 13 Z" fill="#7d4527"/>
-    <path d="M82 28 C83 26 87 26 88 28 C88.5 31 81.5 31 82 28 Z" fill="#2b1810"/>
-    <circle cx="80.6" cy="17.4" r="1.05" fill="#120a05"/><circle cx="89.4" cy="17.4" r="1.05" fill="#120a05"/>
-    <path d="M84 12 C85 15 85 20 85 24" stroke="#5a3019" stroke-width=".8" fill="none" opacity=".6"/>
-    <g fill="none" stroke="url(#st-ant)" stroke-linecap="round" stroke-linejoin="round" transform="translate(85 11) scale(1.4) translate(-85 -11)">
-      <path d="M80 11 C76 6 72 2 68 -3" stroke-width="2.1"/><path d="M90 11 C94 6 98 2 102 -3" stroke-width="2.1"/>
-      <path d="M78 9 C75 9 72 10 70 12" stroke-width="1.4"/><path d="M92 9 C95 9 98 10 100 12" stroke-width="1.4"/>
-      <path d="M74 4 C72 2 71 0 71 -2" stroke-width="1.2"/><path d="M96 4 C98 2 99 0 99 -2" stroke-width="1.2"/>
-      <path d="M70 0 C67 -1 65 -1 63 0" stroke-width="1.1"/><path d="M100 0 C103 -1 105 -1 107 0" stroke-width="1.1"/>
-    </g>
-  </g>
-</svg></div>
 </div>
 
 <style is:global>
   .hero > .owl-scene { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: visible; }
-  .owl-scene .lamp, .owl-scene .owl, .owl-scene .owl-ext, .owl-scene .stag { position: absolute; left: 0; top: 0; overflow: visible; }
-  .owl-scene .lamp { color: var(--text); opacity: 0; transition: opacity .5s; }
-  .owl-scene.ready .lamp { opacity: .92; }
-  .owl-scene .lamp-halo { opacity: 0; transition: opacity 1.2s .4s; }
-  .owl-scene.ready .lamp-halo { opacity: 1; }
-  .owl-scene .owl-ext path { fill: none; stroke: var(--cyan); stroke-width: 5; stroke-linecap: round; }
-  .owl-scene .owl { opacity: 0; will-change: transform; }
+  .owl-scene > * { position: absolute; left: 0; top: 0; }
+  .owl-scene .lamp-pole, .owl-scene .lamp-head { color: var(--text); opacity: 0; }
+  .owl-scene .lamp-pole { background: currentColor; }
+  .owl-scene .lamp-head { overflow: visible; transform-origin: 50% 100%; transform: scale(.2); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; }
+  .owl-scene.lit .lamp-pole, .owl-scene.lit .lamp-head { opacity: 1; }
+  .owl-scene.lit .lamp-head { transform: scale(1); }
+  .owl-scene .lamp-halo { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 110, .55), rgba(255, 201, 77, .18) 55%, rgba(255, 201, 77, 0)); opacity: 0; transition: opacity 1.2s .3s; }
+  .owl-scene.lit .lamp-halo { opacity: 1; animation: lamp-breathe 4s ease-in-out 1.5s infinite; }
+  @keyframes lamp-breathe { 50% { opacity: .78; } }
+  .hero.lamp-on .lamp-i { color: transparent; }
+  .owl-scene .owl, .owl-scene .stag { opacity: 0; will-change: transform; }
   .owl-scene .owl.on { opacity: 1; }
-  .owl-scene .stag { opacity: 0; will-change: transform; transform-origin: 50% 100%; }
-  .owl-scene .stag-svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .owl-scene .stag .lg { transform-box: view-box; }
-  .owl-scene .stag .st-front { display: none; }
-  .owl-scene .stag.look .st-front { display: inline; }
-  .owl-scene .stag.look .st-side { display: none; }
-  .hero .scribble { margin-top: 30px; }
-  @media (max-width: 600px) { .hero .scribble { margin-top: 22px; } }
-  .owl-scene .owl-svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .owl-scene .owl .ow-wl, .owl-scene .owl .ow-wr, .owl-scene .ow-head, .owl-scene .ow-face { transform-box: view-box; }
+  .owl-scene .owl-svg, .owl-scene .stag-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .owl-scene .owl .ow-wl, .owl-scene .owl .ow-wr, .owl-scene .ow-head, .owl-scene .ow-face, .owl-scene .stag .lg { transform-box: view-box; }
   .owl-scene .ow-lid { transform: scaleY(0); transform-box: view-box; }
   .owl-scene .owl.blink .ow-lid { transform: scaleY(1); transition: transform .08s; }
   .owl-scene .owl:not(.perched) .ow-foldwings, .owl-scene .owl:not(.perched) .ow-feet { display: none; }
@@ -157,61 +152,56 @@
   .owl-scene .ow-face, .owl-scene .ow-head { transition: transform .45s cubic-bezier(.3, .7, .3, 1); }
   .owl-scene .owl.side .ow-face { transform: translateX(-8px) scaleX(.82); }
   .owl-scene .owl.side .ow-head { transform: rotate(-6deg); }
+  .owl-scene .stag .st-front { display: none; }
+  .owl-scene .stag.look .st-front { display: inline; }
+  .owl-scene .stag.look .st-side { display: none; }
+  @media (prefers-reduced-motion: reduce) { .owl-scene .lamp-head { transition: none; } .owl-scene.lit .lamp-halo { animation: none; } }
 </style>
 
 <script>
   const scene = document.querySelector<HTMLElement>('.owl-scene');
   const hero = scene?.closest<HTMLElement>('.hero');
-  if (scene && hero) {
+  const letter = hero?.querySelector<HTMLElement>('.lamp-i');
+  if (scene && hero && letter) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lamp = scene.querySelector<SVGSVGElement>('.lamp')!;
-    const owl = scene.querySelector<HTMLElement>('.owl')!;
-    const ext = scene.querySelector<SVGSVGElement>('.owl-ext')!;
+    const pole = scene.querySelector<HTMLElement>('.lamp-pole')!, head = scene.querySelector<SVGSVGElement>('.lamp-head')!;
+    const halo = scene.querySelector<HTMLElement>('.lamp-halo')!;
+    const owl = scene.querySelector<HTMLElement>('.owl')!, stag = scene.querySelector<HTMLElement>('.stag')!;
     const wl = owl.querySelector<SVGGElement>('.ow-wl')!, wr = owl.querySelector<SVGGElement>('.ow-wr')!;
     const sc = [...owl.querySelectorAll<SVGPathElement>('.ow-scarf path')];
-    let g = { pole: 0, base: 0, top: 0, ow: 40, lampH: 70, r: 50, cx: 0, cy: 0, w: 0, lineEnd: 0 };
-    let state: 'wait' | 'fly' | 'perch' = 'wait', t0 = 0, perchAt = 0;
+    const legs = [...stag.querySelectorAll<SVGGElement>('.lg-nf, .lg-fb, .lg-ff, .lg-nb')];
+    const cv = document.createElement('canvas').getContext('2d')!;
+    // geometry, in px relative to the hero
+    const g = { px: 0, top: 0, ow: 40, r: 50, cx: 0, cy: 0, w: 0, ground: 0, sh: 60, sw: 54, s0: 0, s1: 0 };
 
     function measure() {
-      const hr = hero!.getBoundingClientRect();
-      const h1 = hero!.querySelectorAll('h1')[1] as HTMLElement | undefined;
-      const path = hero!.querySelector<SVGPathElement>('.scribble path');
-      const m = path?.getScreenCTM();
-      if (!h1 || !path || !m) return false;
-      const rg = document.createRange(); rg.selectNodeContents(h1);
-      const lines = [...rg.getClientRects()]; const last = lines[lines.length - 1];
-      const L = path.getTotalLength(), q = path.getPointAtLength(L);
-      const ex = m.a * q.x + m.c * q.y + m.e - hr.left, ey = m.b * q.x + m.d * q.y + m.f - hr.top;
-      const col = (hero!.firstElementChild?.nextElementSibling as HTMLElement | null)?.getBoundingClientRect();
-      const lh = last.bottom - last.top;
-      const small = innerWidth < 600;
-      g.lampH = Math.round(Math.min(84, Math.max(54, lh * 1.05)));
-      g.ow = Math.round(g.lampH * (small ? .72 : .74));
-      const textR = last.right - hr.left;
-      g.pole = Math.round(Math.max(ex - 12, textR + g.ow * .55));
-      g.lineEnd = ex;
-      g.base = ey + 1;
-      g.top = g.base - g.lampH * (112 / 120) + 8 / 120 * g.lampH * 0; // lamp top cap at y=8 of 120
-      g.r = small ? 30 : 52;
-      g.cx = g.pole + g.r * .35; g.cy = g.base - g.lampH - g.r * .9;
-      g.w = hr.width;
-      // lamp: viewBox 40x120, base of the foot at y=118
-      const lw = g.lampH * 40 / 120;
-      lamp.style.width = lw + 'px'; lamp.style.height = g.lampH + 'px';
-      lamp.style.transform = `translate(${g.pole - lw / 2}px, ${g.base - g.lampH * 118 / 120}px)`;
-      g.top = g.base - g.lampH * 118 / 120 + g.lampH * 10 / 120; // top of the lantern roof
-      // extend the blue line to the lamp if the heading runs past its end
-      const pe = ext.querySelector('path')!;
-      if (g.pole + 10 > ex + 2) {
-        ext.setAttribute('width', String(g.w)); ext.setAttribute('height', String(hr.height));
-        pe.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)} L${(g.pole + 10).toFixed(1)} ${(ey - .5).toFixed(1)}`);
-        const len = g.pole + 10 - ex; pe.style.strokeDasharray = String(len); pe.style.strokeDashoffset = scene!.classList.contains('ready') ? '0' : String(len);
-      } else pe.setAttribute('d', '');
+      const hr = hero!.getBoundingClientRect(), lr = letter!.getBoundingClientRect();
+      const cs = getComputedStyle(letter!); cv.font = cs.font;
+      const mi = cv.measureText('I'), mx = cv.measureText('x');
+      const base = lr.top + (lr.height - (mi.fontBoundingBoxAscent + mi.fontBoundingBoxDescent)) / 2 + mi.fontBoundingBoxAscent - hr.top;
+      const inkL = lr.left - hr.left - mi.actualBoundingBoxLeft, inkR = lr.left - hr.left + mi.actualBoundingBoxRight;
+      const capTop = base - mi.actualBoundingBoxAscent, stem = inkR - inkL, fs = parseFloat(cs.fontSize);
+      // the pole is the letter itself; the lantern sits on top of it
+      pole.style.cssText = `width:${stem}px;height:${base - capTop}px;transform:translate(${inkL}px,${capTop}px);border-radius:${stem * .08}px`;
+      const hw = Math.max(18, stem * 1.95), hh = hw * 52 / 60;
+      head.style.width = hw + 'px'; head.style.height = hh + 'px';
+      head.style.left = (inkL + stem / 2 - hw / 2) + 'px'; head.style.top = (capTop - hh + 1) + 'px';
+      const hs = hw * 2.6; halo.style.cssText = `width:${hs}px;height:${hs}px;transform:translate(${inkL + stem / 2 - hs / 2}px,${capTop - hh * .55 - hs / 2}px)`;
+      g.px = inkL + stem / 2; g.top = capTop - hh + 1 + hw * 1.8 / 60;
+      g.ow = Math.round(Math.max(30, (base - capTop) * .95));
       owl.style.width = g.ow + 'px';
-      return true;
+      g.r = innerWidth < 600 ? 30 : 52; g.cx = g.px + g.r * .35; g.cy = g.top - g.ow * .6 - g.r * .9; g.w = hr.width;
+      // the stag walks on the tops of the lower-case letters ("azwan"), clear of "Hi," and its wave
+      g.ground = base - mx.actualBoundingBoxAscent;
+      g.sh = Math.round(Math.min(100, fs * 1.5)); g.sw = g.sh * 110 / 124;
+      const wave = hero!.querySelector('.hi .wave')?.getBoundingClientRect();
+      const waveR = wave ? wave.right - hr.left : 0;
+      g.s0 = g.px - g.sw * .55; // starts behind the lamp
+      g.s1 = Math.max(waveR + 12, g.px - g.sw * 2.4);
+      stag.style.width = g.sw + 'px';
     }
 
-    // owl element box: 120x120 viewBox; feet at y=116, so the perch point is its bottom-centre
+    // ---- owl ----
     function place(x: number, y: number, flip: number, rot: number, s = 1) {
       const k = g.ow / 120;
       owl.style.transform = `translate(${x - 60 * k}px, ${y - 116 * k}px) rotate(${rot}deg) scale(${flip * s}, ${s})`;
@@ -221,20 +211,17 @@
     };
     const ease = (t: number) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const T1 = 1500, T2 = 2000, T3 = 1100;
-
-    function flightAt(ms: number): [number, number, number] { // x, y (feet point), phase 0..3
+    function flightAt(ms: number): [number, number, number] {
       const a0 = -20 * Math.PI / 180;
       const loopPt = (a: number) => [g.cx + g.r * 1.25 * Math.cos(a), g.cy + g.r * .75 * Math.sin(a)];
-      const start = [g.w + 80, g.cy - 160];
-      if (ms < T1) { const t = ease(ms / T1); const e = loopPt(a0); const p = bez(start, [g.w - 40, g.cy - 140], [e[0] + 70, e[1] - 50], e, t); return [p[0], p[1], 0]; }
+      const start = [g.w + 80, g.cy - 140];
+      if (ms < T1) { const e = loopPt(a0); const p = bez(start, [g.w - 40, g.cy - 120], [e[0] + 70, e[1] - 50], e, ease(ms / T1)); return [p[0], p[1], 0]; }
       ms -= T1;
-      if (ms < T2) { const t = ms / T2; const p = loopPt(a0 - t * Math.PI * 2); return [p[0], p[1], 1]; }
+      if (ms < T2) { const p = loopPt(a0 - ms / T2 * Math.PI * 2); return [p[0], p[1], 1]; }
       ms -= T2;
-      const t = Math.min(1, ms / T3), e = ease(t), s0 = loopPt(a0 - Math.PI * 2);
-      const p = bez(s0, [s0[0] - 10, s0[1] + 30], [g.pole + 6, g.top - 50], [g.pole, g.top], e);
+      const s0 = loopPt(a0 - Math.PI * 2), p = bez(s0, [s0[0] - 10, s0[1] + 30], [g.px + 6, g.top - 50], [g.px, g.top], ease(Math.min(1, ms / T3)));
       return [p[0], p[1], 2];
     }
-
     function scarf(ms: number, perched: boolean) {
       // from the beak (60,51) in owl units: a plain red scarf with gold ends and a little fringe
       const tail = (n: number, len: number, side: number, ph: number) => {
@@ -256,121 +243,80 @@
       }).join(' '));
     }
 
-    // ---- the stag walks along the blue line under the heading, glancing at the viewer ----
-    const stag = scene.querySelector<HTMLElement>('.stag')!;
-    const legs = {
-      nf: stag.querySelector<SVGGElement>('.lg-nf')!, ff: stag.querySelector<SVGGElement>('.lg-ff')!,
-      nb: stag.querySelector<SVGGElement>('.lg-nb')!, fb: stag.querySelector<SVGGElement>('.lg-fb')!,
-    };
-    let sg = { h: 0, w: 0, x0: 0, x1: 0, pts: [] as number[][] }, sState: 'wait' | 'walk' | 'stand' = 'wait', sT0 = 0;
-    function measureStag() {
-      const hr = hero!.getBoundingClientRect();
-      const h1 = hero!.querySelectorAll('h1')[1] as HTMLElement;
-      const path = hero!.querySelector<SVGPathElement>('.scribble path')!;
-      const m = path.getScreenCTM()!;
-      const rg = document.createRange(); rg.selectNodeContents(h1);
-      const last = [...rg.getClientRects()].pop()!;
-      const cs = getComputedStyle(h1), cx = document.createElement('canvas').getContext('2d')!;
-      cx.font = cs.font; const mt = cx.measureText(h1.textContent || '');
-      const base = last.top + (last.height - (mt.fontBoundingBoxAscent + mt.fontBoundingBoxDescent)) / 2 + mt.fontBoundingBoxAscent;
-      const ink = base + mt.actualBoundingBoxDescent - hr.top;
-      const sw = parseFloat(getComputedStyle(path).strokeWidth) * Math.abs(m.d) || 4;
-      const L = path.getTotalLength(); sg.pts = [];
-      for (let i = 0; i <= 80; i++) { const q = path.getPointAtLength(L * i / 80); sg.pts.push([m.a * q.x + m.c * q.y + m.e - hr.left, m.b * q.x + m.d * q.y + m.f - hr.top - sw / 2]); }
-      const minTop = Math.min(...sg.pts.map(p => p[1]));
-      sg.h = Math.max(0, Math.min(56, Math.floor(minTop - ink - 3)));
-      sg.w = sg.h * 110 / 124;
-      sg.x0 = sg.pts[0][0] - sg.w; sg.x1 = sg.pts[0][0] + (sg.pts[sg.pts.length - 1][0] - sg.pts[0][0]) * .48;
-      stag.style.width = sg.w + 'px'; stag.style.display = sg.h >= 18 ? '' : 'none';
-    }
-    const lineY = (x: number) => {
-      const P = sg.pts; if (x <= P[0][0]) return P[0][1];
-      for (let i = 1; i < P.length; i++) if (P[i][0] >= x) { const f = (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0] || 1); return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f; }
-      return P[P.length - 1][1];
-    };
-    function placeStag(x: number, bob = 0) {
-      // feet sit at y=98 of the 124-unit-tall box (viewBox starts at -24)
-      const k = sg.h / 124, cxm = x + sg.w * .5;
-      const y = lineY(cxm), yl = lineY(cxm - sg.w * .3), yr = lineY(cxm + sg.w * .3);
-      const rot = Math.atan2(yr - yl, sg.w * .6) * 180 / Math.PI;
-      stag.style.transform = `translate(${x}px, ${y - 122 * k + bob}px) rotate(${rot.toFixed(2)}deg)`;
-    }
-    function stride(dist: number) {
-      const a = Math.sin(dist / (sg.h * .42)) * 17;
-      legs.nf.style.transform = `rotate(${a}deg)`; legs.fb.style.transform = `rotate(${a}deg)`;
-      legs.ff.style.transform = `rotate(${-a}deg)`; legs.nb.style.transform = `rotate(${-a}deg)`;
-      return Math.abs(Math.cos(dist / (sg.h * .42))) * sg.h * .025;
-    }
-    const lookAt = (on: boolean) => stag.classList.toggle('look', on);
-    function stagFrame(now: number) {
-      if (sState === 'walk') {
-        if (!sT0) sT0 = now;
-        const speed = innerWidth < 600 ? 30 : 42, total = sg.x1 - sg.x0, dist = Math.min(total, (now - sT0) / 1000 * speed);
-        const f = dist / total;
-        stag.style.opacity = String(Math.min(1, dist / (sg.w * .8)));
-        lookAt(f > .42 && f < .7);
-        placeStag(sg.x0 + dist, -stride(dist));
-        if (dist >= total) { sState = 'stand'; stride(0); legs.nf.style.transform = legs.ff.style.transform = legs.nb.style.transform = legs.fb.style.transform = ''; placeStag(sg.x1); setTimeout(() => lookAt(true), 350); return; }
-        requestAnimationFrame(stagFrame);
-      }
-    }
-    function startStag() {
-      measureStag(); if (!sg.h) return;
-      if (still) { sState = 'stand'; stag.style.opacity = '1'; placeStag(sg.x1); lookAt(true); return; }
-      sState = 'walk'; sT0 = 0; stag.style.opacity = '0'; placeStag(sg.x0); requestAnimationFrame(stagFrame);
-    }
 
-    let raf = 0, prev: number[] | null = null;
-    function frame(now: number) {
+    let oState: 'wait' | 'fly' | 'perch' = 'wait', t0 = 0, perchAt = 0, prev: number[] | null = null;
+    function owlFrame(now: number) {
       if (!t0) t0 = now;
       const ms = now - t0;
-      if (state === 'fly') {
+      if (oState === 'fly') {
         const [x, y, ph] = flightAt(ms);
         const vx = prev ? x - prev[0] : -1, vy = prev ? y - prev[1] : 0; prev = [x, y];
-        const flip = vx > .2 ? -1 : 1; // drawn facing left
-        const rot = Math.max(-14, Math.min(14, vy * 2.2)) * flip * -1;
-        // wing beat: steady flaps, a glide over the top of the loop, flare to land
+        const flip = vx > .2 ? -1 : 1;
+        const rot = Math.max(-14, Math.min(14, vy * 2.2)) * -flip;
         let beat: number;
         if (ph === 1 && ms - T1 > T2 * .3 && ms - T1 < T2 * .6) beat = Math.sin(ms / 160) * .25;
         else if (ph === 2 && ms - T1 - T2 > T3 * .75) beat = -1;
         else beat = Math.sin(ms / (ph === 2 ? 55 : 70));
-        const ang = beat * 34;
-        wl.style.transform = `rotate(${ang}deg) scaleY(${1 - Math.abs(beat) * .25})`;
-        wr.style.transform = `rotate(${-ang}deg) scaleY(${1 - Math.abs(beat) * .25})`;
+        const ang = beat * 34, sy = 1 - Math.abs(beat) * .25;
+        wl.style.transform = `rotate(${ang}deg) scaleY(${sy})`; wr.style.transform = `rotate(${-ang}deg) scaleY(${sy})`;
         place(x, y, flip, rot, ph === 2 ? 1 : .94);
         scarf(ms, false);
         if (ms >= T1 + T2 + T3) land(now);
-      } else if (state === 'perch') {
+      } else if (oState === 'perch') {
         const pm = now - perchAt;
-        const bob = pm < 260 ? Math.sin(pm / 260 * Math.PI) * 2.5 : 0;
-        place(g.pole, g.top + bob, 1, 0);
+        place(g.px, g.top + (pm < 260 ? Math.sin(pm / 260 * Math.PI) * 2.5 : 0), 1, 0);
         scarf(now, true);
       }
-      raf = requestAnimationFrame(frame);
+      requestAnimationFrame(owlFrame);
     }
-
     function land(now: number) {
-      state = 'perch'; perchAt = now;
-      owl.classList.add('perched', 'side');
-      setTimeout(() => owl.classList.remove('side'), 900); // then turn to look at the viewer
+      oState = 'perch'; perchAt = now; owl.classList.add('perched', 'side');
+      setTimeout(() => owl.classList.remove('side'), 900);
       setTimeout(blinkLoop, 1600);
     }
     function blink() { owl.classList.add('blink'); setTimeout(() => owl.classList.remove('blink'), 140); }
     function blinkLoop() { blink(); setTimeout(blinkLoop, 3500 + Math.random() * 3000); }
 
-    function start() {
-      if (!measure()) return;
-      scene!.classList.add('ready');
-      const pe = ext.querySelector('path')!;
-      if (pe.getAttribute('d')) { pe.style.transition = 'stroke-dashoffset .35s ease-out'; pe.style.strokeDashoffset = '0'; }
-      if (still) { owl.classList.add('on', 'perched'); state = 'perch'; perchAt = -1e6; place(g.pole, g.top, 1, 0); scarf(0, true); return; }
-      setTimeout(() => { state = 'fly'; t0 = 0; place(g.w + 80, g.cy - 160, 1, 0); owl.classList.add('on'); raf = requestAnimationFrame(frame); }, 400);
+    // ---- stag: drawn facing right, so it is mirrored to walk left ----
+    let sState: 'wait' | 'walk' | 'stand' = 'wait', sT0 = 0;
+    const placeStag = (x: number, bob = 0) => { stag.style.transform = `translate(${x}px, ${g.ground - g.sh * 122 / 124 + bob}px) scaleX(-1)`; };
+    function stride(d: number) {
+      const a = Math.sin(d / (g.sh * .42)) * 17;
+      legs.forEach((l, i) => { l.style.transform = `rotate(${i < 2 ? a : -a}deg)`; });
+      return Math.abs(Math.cos(d / (g.sh * .42))) * g.sh * .025;
     }
-    // wait until the blue line has drawn itself
-    setTimeout(start, still ? 0 : 1800);
-    setTimeout(startStag, still ? 0 : 1500);
+    function stagFrame(now: number) {
+      if (sState !== 'walk') return;
+      if (!sT0) sT0 = now;
+      const total = g.s0 - g.s1, speed = innerWidth < 600 ? 22 : 34, d = Math.min(total, (now - sT0) / 1000 * speed), f = d / total;
+      stag.style.opacity = String(Math.min(1, d / (g.sw * .5)));
+      stag.classList.toggle('look', f > .35 && f < .62);
+      placeStag(g.s0 - d, -stride(d));
+      if (d >= total) { sState = 'stand'; legs.forEach(l => (l.style.transform = '')); placeStag(g.s1); setTimeout(() => stag.classList.add('look'), 350); return; }
+      requestAnimationFrame(stagFrame);
+    }
+
+    function lightUp() { measure(); scene!.classList.add('lit'); hero!.classList.add('lamp-on'); }
+    async function begin() {
+      if (document.fonts) { try { await document.fonts.load(getComputedStyle(letter!).font, 'I'); } catch {} await document.fonts.ready; }
+      measure();
+      if (still) {
+        lightUp();
+        owl.classList.add('on', 'perched'); oState = 'perch'; perchAt = -1e6; place(g.px, g.top, 1, 0); scarf(0, true);
+        sState = 'stand'; stag.style.opacity = '1'; placeStag(g.s1); stag.classList.add('look');
+        return;
+      }
+      setTimeout(lightUp, 1600);              // after the blue line has drawn
+      setTimeout(() => { sState = 'walk'; sT0 = 0; placeStag(g.s0); requestAnimationFrame(stagFrame); }, 2300);
+      setTimeout(() => { oState = 'fly'; t0 = 0; place(g.w + 80, g.cy - 140, 1, 0); owl.classList.add('on'); requestAnimationFrame(owlFrame); }, 2600);
+    }
+    begin();
+    document.fonts?.addEventListener('loadingdone', () => { measure(); if (oState === 'perch') place(g.px, g.top, 1, 0); if (sState === 'stand') placeStag(g.s1); });
     let rt = 0;
-    addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { measure(); if (state !== 'fly') place(g.pole, g.top, 1, 0); if (sState === 'stand') { measureStag(); placeStag(sg.x1); } }, 120); });
-    if (document.fonts) document.fonts.ready.then(() => { if (state === 'perch') { measure(); place(g.pole, g.top, 1, 0); } });
+    addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => {
+      measure();
+      if (oState === 'perch') place(g.px, g.top, 1, 0);
+      if (sState === 'stand') placeStag(g.s1);
+    }, 120); });
   }
 </script>
