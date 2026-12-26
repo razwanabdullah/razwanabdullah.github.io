@@ -11,6 +11,7 @@ const { label, still, splash, mark, markTitle } = Astro.props;
 <div class={splash || mark ? "boot has-splash" : "boot"} data-boot aria-hidden="false">
   {mark && (
     <div class="splash mark-splash" aria-hidden="true">
+      <div class="sp-top"><img src={mark.replace(/[^/]+$/, 'primebank.png')} alt="" width="203" height="31" /><span>Presents</span></div>
       <img class="mk-logo" src={mark} alt="" width="352" height="326" />
       <span class="mk-title">{markTitle}</span>
     </div>
@@ -67,7 +68,8 @@ const { label, still, splash, mark, markTitle } = Astro.props;
   .sp-top img { width: 118px; height: auto; }
   .sp-logo { width: 54%; max-width: 160px; height: auto; margin-bottom: 34%; }
   .sp-bot img { width: 56%; max-width: 150px; height: auto; }
-  .mark-splash { justify-content: flex-start; padding-top: 22%; gap: 14px; }
+  .mark-splash { justify-content: flex-start; padding-top: 11%; gap: 12px; }
+  .mark-splash .sp-top { margin-bottom: 9%; }
   .mk-logo { width: 34%; max-width: 150px; height: auto; }
   .mk-title { font: 800 26px/1 var(--display, var(--body, system-ui)); letter-spacing: .12em; color: #1f2a6b; }
   .has-splash::after { content: ''; position: absolute; inset: 0; background: rgba(7,24,25,.06); transition: opacity .35s; pointer-events: none; }
