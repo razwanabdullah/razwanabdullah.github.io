@@ -16,14 +16,15 @@ metrics:
   - { value: '+10', label: 'bonus points per second left' }
   - { value: '32', label: 'questions across 6 categories' }
 snippet:
-  file: scripts/main.gd
+  file: scripts/rules.gd
   code: |
     # Shuffle the options and remember where the right one ended up.
-    var order := [0, 1, 2, 3]
-    order.shuffle()
-    current_correct = order.find(int(q["answer"]))
-    for i in 4:
-        option_buttons[i].text = q["options"][order[i]]
+    var order := range(question["options"].size())
+    _shuffle(order, rng)
+    var options := []
+    for i in order:
+        options.append(question["options"][i])
+    return {"options": options, "correct": order.find(int(question["answer"]))}
 architecture:
   - { name: 'Question bank', detail: '32 questions, 6 categories' }
   - { name: 'Round', detail: '10 random questions' }
@@ -38,15 +39,16 @@ Each round picks 10 random questions from a bank of 32, covering science, geogra
 
 ## How it's built
 
-The whole game is one Godot scene. The screens (menu, question, results) are built in code in `main.gd`, and the questions live in a separate file, so anyone can add new ones with a single line each.
+The whole game is one Godot scene. The screens (menu, question, results) are built in code in `main.gd`, the scoring and shuffling rules sit in `rules.gd`, and the questions live in their own file, so anyone can add new ones with a single line each.
 
 Scoring rewards quick, correct answers:
 
 ```gdscript
-if choice == current_correct:
-    var bonus := int(ceil(maxf(time_left, 0.0))) * POINTS_PER_SECOND_LEFT
-    score += POINTS_CORRECT + bonus
-    correct_count += 1
+static func points_for(is_correct: bool, time_left: float) -> int:
+    if not is_correct:
+        return 0
+    var seconds_left := int(ceil(clampf(time_left, 0.0, TIME_PER_QUESTION)))
+    return POINTS_CORRECT + seconds_left * POINTS_PER_SECOND_LEFT
 ```
 
 ## Decisions I made
