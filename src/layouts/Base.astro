@@ -101,10 +101,14 @@ import ReactorLogo from '../components/ReactorLogo.astro';
     </section>
     <footer class="site">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {first} {rest.join(' ')} · Built with Astro</span>
+        <span>© <span id="year">{new Date().getFullYear()}</span> {first} {rest.join(' ')}</span>
         <span><a href={SITE.github}>GitHub</a> · <a href={SITE.linkedin}>LinkedIn</a> · <a href={SITE.youtube}>YouTube</a></span>
       </div>
     </footer>
+    <script is:inline>
+      // The build year is the fallback; this moves it on at New Year without a deploy.
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
     <script is:inline>
       // Safety net: if anything below fails or is slow, never leave the page blank.
       setTimeout(() => document.querySelectorAll('[data-reveal]:not(.in)').forEach((e) => {
