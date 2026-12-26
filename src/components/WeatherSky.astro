@@ -29,7 +29,7 @@
     // Full strength over the home hero; lighter elsewhere, and lightest behind long reading text.
     const reading = !!document.querySelector('.prose');
     const heroEl = document.querySelector<HTMLElement>('.hero');
-    let sy = 0, clears: DOMRect[] = [], clearT = 0;
+    let clears: DOMRect[] = [], clearT = 0;
     const clearSel = 'video, .phone, .tab, .boot, [data-wx-clear]';
     function measureClears() { clears = [...document.querySelectorAll(clearSel)].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height && r.bottom > -40 && r.top < h + 40); }
     function strength() {
@@ -68,20 +68,26 @@
 
     function size() {
       const r = canvas!.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      sy = scrollY; w = r.width; h = r.height; canvas!.width = w * d; canvas!.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      roofGeom(r);
+      w = r.width; h = r.height; canvas!.width = w * d; canvas!.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      roofGeom();
     }
     // The blue underline under the name acts as a little roof: snow settles on it, rain drips off it.
+    // It has its own canvas beside the line, so it stays on the line however the page scrolls
+    // (the hero is pinned on computers). ox/oy: where that canvas is on screen, for landing flakes.
+    const roofCv = document.querySelector<HTMLCanvasElement>('.hero .wx-roof'), rc = roofCv?.getContext('2d') ?? null;
+    let rw = 0, rh = 0, ox = 0, oy = 0;
     const BIN = 2;
     const SNOW_PILE = true;
     let rx0 = 0, ry: number[] = [], bank: number[] = [], drips: { i: number; r: number; y: number; v: number; a: number }[] = [], nextDrip = 0;
-    function roofGeom(cr: DOMRect) {
+    function roofGeom() {
       const path = document.querySelector<SVGPathElement>('.hero .scribble path');
       const m = path?.getScreenCTM();
       ry = []; drips = [];
-      if (!path || !m) return;
+      if (!path || !m || !roofCv || !rc) return;
+      const cr = roofCv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      rw = cr.width; rh = cr.height; roofCv.width = rw * d; roofCv.height = rh * d; rc.setTransform(d, 0, 0, d, 0, 0);
       const L = path.getTotalLength(), pts: number[][] = [];
-      for (let i = 0; i <= 120; i++) { const q = path.getPointAtLength((L * i) / 120); pts.push([m.a * q.x + m.c * q.y + m.e - cr.left, m.b * q.x + m.d * q.y + m.f - cr.top + scrollY]); }
+      for (let i = 0; i <= 120; i++) { const q = path.getPointAtLength((L * i) / 120); pts.push([m.a * q.x + m.c * q.y + m.e - cr.left, m.b * q.x + m.d * q.y + m.f - cr.top]); }
       const sw = parseFloat(getComputedStyle(path).strokeWidth) * Math.abs(m.d) || 4;
       rx0 = pts[0][0]; const n = Math.max(2, Math.floor((pts[pts.length - 1][0] - rx0) / BIN));
       for (let i = 0, k = 0; i <= n; i++) {
@@ -91,13 +97,14 @@
       }
       if (bank.length !== ry.length) bank = ry.map(() => 0);
     }
-    const roofAt = (x: number) => { const i = Math.round((x - rx0) / BIN); return i >= 0 && i < ry.length ? i : -1; };
+    const roofAt = (x: number) => { const i = Math.round((x - ox - rx0) / BIN); return i >= 0 && i < ry.length ? i : -1; };
     function addSnow(i: number, amt: number) {
       for (let k = -5; k <= 5; k++) { const j = i + k; if (j >= 0 && j < bank.length) bank[j] = Math.min(16, bank[j] + amt * Math.exp(-(k * k) / 8)); }
     }
     function roof(t: number, dk: boolean) {
-      if (!ry.length || Math.max(...ry) - sy < -40 || Math.min(...ry) - sy > h + 40) return;
-      ctx.save(); ctx.translate(0, -sy);
+      if (!rc || !ry.length || oy + rh < 0 || oy > h) return;
+      const ctx = rc;
+      ctx.clearRect(0, 0, rw, rh); ctx.save();
       const n = ry.length;
       if (kind === 'snow' && SNOW_PILE) {
         // Slow build-up everywhere, plus whatever lands; edges stay thinner so it reads as a rounded bank.
@@ -125,12 +132,12 @@
         for (let k = drips.length - 1; k >= 0; k--) {
           const d = drips[k], x = rx0 + d.i * BIN, base = ry[d.i] + 4;
           if (d.r < 3.4) d.r += .05; else { d.v += .35; d.y += d.v; d.a -= .012; }
-          if (d.a <= 0 || base + d.y - sy > h) { drips.splice(k, 1); continue; }
-          const cy = base + d.y + d.r;
-          ctx.globalAlpha = .85 * d.a; ctx.fillStyle = dk ? '#a9d8ff' : '#3d8fd6';
+          if (d.a <= 0 || base + d.y > rh) { drips.splice(k, 1); continue; }
+          const cy = base + d.y + d.r, fade = d.a * Math.max(0, 1 - d.y / (rh - 60));
+          ctx.globalAlpha = .85 * fade; ctx.fillStyle = dk ? '#a9d8ff' : '#3d8fd6';
           ctx.beginPath(); ctx.moveTo(x, cy - d.r * (d.v ? 2.4 : 1.9) - (d.v ? 0 : 2)); ctx.quadraticCurveTo(x + d.r, cy - d.r * .6, x + d.r, cy);
           ctx.arc(x, cy, d.r, 0, Math.PI); ctx.quadraticCurveTo(x - d.r, cy - d.r * .6, x, cy - d.r * (d.v ? 2.4 : 1.9) - (d.v ? 0 : 2)); ctx.fill();
-          ctx.globalAlpha = .7 * d.a; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x - d.r * .35, cy - d.r * .2, d.r * .25, 0, 6.28); ctx.fill();
+          ctx.globalAlpha = .7 * fade; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x - d.r * .35, cy - d.r * .2, d.r * .25, 0, 6.28); ctx.fill();
         }
       }
       ctx.restore(); ctx.globalAlpha = 1;
@@ -152,7 +159,7 @@
     }
     function draw(t: number) {
       ctx.clearRect(0, 0, w, h);
-      sy = scrollY;
+      if (roofCv) { const r = roofCv.getBoundingClientRect(); ox = r.left; oy = r.top; }
       const st = strength();
       const keep = Math.round(parts.length * density(t) * (st < 1 ? .55 + .45 * st : 1));
       const dk = dark();
@@ -165,7 +172,7 @@
         const p = parts[i];
         if (kind === 'snow') {
           p.y += .55 * p.s; p.x += Math.sin(t / 1600 + p.p) * .35;
-          { const j = SNOW_PILE ? roofAt(p.x) : -1; if (j >= 0 && p.y + sy > ry[j] - bank[j] - 2 && p.y + sy < ry[j] + 4) { addSnow(j, .9 * p.s); Object.assign(p, make(true)); continue; } }
+          { const j = SNOW_PILE ? roofAt(p.x) : -1; if (j >= 0 && p.y - oy > ry[j] - bank[j] - 2 && p.y - oy < ry[j] + 4) { addSnow(j, .9 * p.s); Object.assign(p, make(true)); continue; } }
           // Icy flakes with a soft glow; the bigger ones are six-armed crystals, so they read as snow, not dust.
           const big = p.s > .8, sp = flakes(dk)[big ? 1 : 0], z = (big ? 15 : 9) * p.s;
           ctx.globalAlpha = dk ? .65 + .3 * (p.s - .6) : .75 + .2 * (p.s - .6);
@@ -186,7 +193,7 @@
           if (p.y < -10) Object.assign(p, make(), { y: h + 10 });
         } else {
           p.y += 9 * p.s; p.x -= 1.6 * p.s;
-          { const j = roofAt(p.x); if (j >= 0 && p.y + sy > ry[j] - 6 && p.y + sy < ry[j] + 6) { Object.assign(p, make(true)); continue; } }
+          { const j = roofAt(p.x); if (j >= 0 && p.y - oy > ry[j] - 6 && p.y - oy < ry[j] + 6) { Object.assign(p, make(true)); continue; } }
           // Clear blue streaks that fade to the top, like falling drops.
           const g = ctx.createLinearGradient(p.x, p.y, p.x + 2.6 * p.s, p.y - 16 * p.s);
           g.addColorStop(0, dk ? 'rgba(170,215,255,.6)' : 'rgba(40,120,210,.55)'); g.addColorStop(1, 'rgba(40,120,210,0)');
@@ -219,7 +226,7 @@
       for (const r of clears) ctx.clearRect(r.left - 6, r.top - 6, r.width + 12, r.height + 12);
     }
     function loop(t: number) { if (!t0) t0 = t; draw(t - t0); raf = requestAnimationFrame(loop); }
-    function stop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); rc?.clearRect(0, 0, rw, rh); }
     function start(k: Kind) {
       kind = k; remember(k); bank = []; size(); seed(); cancelAnimationFrame(raf); t0 = 0; nextBolt = 1800; flash = 0;
       if (still) { draw(0); } else raf = requestAnimationFrame(loop);

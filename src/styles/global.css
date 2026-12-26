@@ -385,3 +385,6 @@ section.wrap { padding-top: 72px; padding-bottom: 72px; }
 .prose ul.lessons { list-style: none; padding: 0; display: grid; gap: 14px; }
 .prose ul.lessons li { margin: 0; padding: 14px 18px; border-left: 4px solid var(--red); background: var(--card); border-radius: 0 var(--r) var(--r) 0; }
 .prose ul.lessons strong { display: block; margin-bottom: 4px; font-family: var(--head); }
+/* Snow bank and rain drips live next to the blue line itself, so they move with it when the page scrolls */
+.scribble-box { position: relative; z-index: 1; }
+.wx-roof { position: absolute; left: 0; top: -28px; width: 100%; height: 460px; pointer-events: none; }
