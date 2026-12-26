@@ -50,6 +50,63 @@
     function size() {
       const r = canvas!.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
       w = r.width; h = r.height; canvas!.width = w * d; canvas!.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      roofGeom(r);
+    }
+    // The blue underline under the name acts as a little roof: snow settles on it, rain drips off it.
+    const BIN = 2;
+    let rx0 = 0, ry: number[] = [], bank: number[] = [], drips: { i: number; r: number; y: number; v: number; a: number }[] = [], nextDrip = 0;
+    function roofGeom(cr: DOMRect) {
+      const path = document.querySelector<SVGPathElement>('.hero .scribble path');
+      const m = path?.getScreenCTM();
+      ry = []; drips = [];
+      if (!path || !m) return;
+      const L = path.getTotalLength(), pts: number[][] = [];
+      for (let i = 0; i <= 120; i++) { const q = path.getPointAtLength((L * i) / 120); pts.push([m.a * q.x + m.c * q.y + m.e - cr.left, m.b * q.x + m.d * q.y + m.f - cr.top]); }
+      const sw = parseFloat(getComputedStyle(path).strokeWidth) * Math.abs(m.d) || 4;
+      rx0 = pts[0][0]; const n = Math.max(2, Math.floor((pts[pts.length - 1][0] - rx0) / BIN));
+      for (let i = 0, k = 0; i <= n; i++) {
+        const x = rx0 + i * BIN; while (k < pts.length - 2 && pts[k + 1][0] < x) k++;
+        const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], f = x2 > x1 ? (x - x1) / (x2 - x1) : 0;
+        ry.push(y1 + (y2 - y1) * f - sw / 2 + .5);
+      }
+      if (bank.length !== ry.length) bank = ry.map(() => 0);
+    }
+    const roofAt = (x: number) => { const i = Math.round((x - rx0) / BIN); return i >= 0 && i < ry.length ? i : -1; };
+    function addSnow(i: number, amt: number) {
+      for (let k = -5; k <= 5; k++) { const j = i + k; if (j >= 0 && j < bank.length) bank[j] = Math.min(16, bank[j] + amt * Math.exp(-(k * k) / 8)); }
+    }
+    function roof(t: number, dk: boolean) {
+      if (!ry.length) return;
+      const n = ry.length;
+      if (kind === 'snow') {
+        // Slow build-up everywhere, plus whatever lands; edges stay thinner so it reads as a rounded bank.
+        for (let i = 0; i < n; i++) { const e = Math.min(1, Math.sqrt(Math.min(i, n - 1 - i) / 14)), cap = (14 + 2 * Math.sin(i * .21) + 1.5 * Math.sin(i * .07 + 1)) * e + .6; bank[i] = Math.min(16, Math.max(bank[i], cap * Math.min(1, (still ? 9000 : t) / 9000))); }
+        const top = (i: number) => ry[i] - (bank[Math.max(0, i - 1)] + bank[i] * 2 + bank[Math.min(n - 1, i + 1)]) / 4;
+        ctx.save(); ctx.globalAlpha = 1;
+        ctx.shadowColor = dk ? 'rgba(0,0,0,.35)' : 'rgba(13,43,44,.22)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        const g = ctx.createLinearGradient(0, Math.min(...ry) - 12, 0, Math.max(...ry) + 2);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(1, dk ? '#dbe8f0' : '#e3eef5');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(rx0, ry[0] + 1);
+        for (let i = 0; i < n; i++) ctx.lineTo(rx0 + i * BIN, top(i));
+        for (let i = n - 1; i >= 0; i--) ctx.lineTo(rx0 + i * BIN, ry[i] + 1.5);
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      } else if (kind === 'rain' || kind === 'storm') {
+        // A wet sheen on the line, and drops that gather underneath and fall.
+        ctx.globalAlpha = dk ? .55 : .45; ctx.strokeStyle = dk ? '#bfe3ff' : '#6fb3ec'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); for (let i = 0; i < n; i += 2) (i ? ctx.lineTo : ctx.moveTo).call(ctx, rx0 + i * BIN, ry[i] - .5); ctx.stroke();
+        if (t > nextDrip && drips.length < 6) { nextDrip = t + 350 + Math.random() * 700; drips.push({ i: 4 + Math.floor(Math.random() * (n - 8)), r: 0, y: 0, v: 0, a: 1 }); }
+        for (let k = drips.length - 1; k >= 0; k--) {
+          const d = drips[k], x = rx0 + d.i * BIN, base = ry[d.i] + 4;
+          if (d.r < 3.4) d.r += .05; else { d.v += .35; d.y += d.v; d.a -= .012; }
+          if (d.a <= 0 || base + d.y > h) { drips.splice(k, 1); continue; }
+          const cy = base + d.y + d.r;
+          ctx.globalAlpha = .85 * d.a; ctx.fillStyle = dk ? '#a9d8ff' : '#3d8fd6';
+          ctx.beginPath(); ctx.moveTo(x, cy - d.r * (d.v ? 2.4 : 1.9) - (d.v ? 0 : 2)); ctx.quadraticCurveTo(x + d.r, cy - d.r * .6, x + d.r, cy);
+          ctx.arc(x, cy, d.r, 0, Math.PI); ctx.quadraticCurveTo(x - d.r, cy - d.r * .6, x, cy - d.r * (d.v ? 2.4 : 1.9) - (d.v ? 0 : 2)); ctx.fill();
+          ctx.globalAlpha = .7 * d.a; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x - d.r * .35, cy - d.r * .2, d.r * .25, 0, 6.28); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
     }
     const make = (top = false) => ({
       x: Math.random() * w, y: top ? -20 - Math.random() * h * .3 : Math.random() * h,
@@ -79,6 +136,7 @@
         const p = parts[i];
         if (kind === 'snow') {
           p.y += .55 * p.s; p.x += Math.sin(t / 1600 + p.p) * .35;
+          { const j = roofAt(p.x); if (j >= 0 && p.y > ry[j] - bank[j] - 2 && p.y < ry[j] + 4) { addSnow(j, .9 * p.s); Object.assign(p, make(true)); continue; } }
           // Icy flakes with a soft glow; the bigger ones are six-armed crystals, so they read as snow, not dust.
           const big = p.s > .8, sp = flakes(dk)[big ? 1 : 0], z = (big ? 15 : 9) * p.s;
           ctx.globalAlpha = dk ? .65 + .3 * (p.s - .6) : .75 + .2 * (p.s - .6);
@@ -99,6 +157,7 @@
           if (p.y < -10) Object.assign(p, make(), { y: h + 10 });
         } else {
           p.y += 9 * p.s; p.x -= 1.6 * p.s;
+          { const j = roofAt(p.x); if (j >= 0 && p.y > ry[j] - 6 && p.y < ry[j] + 6) { Object.assign(p, make(true)); continue; } }
           // Clear blue streaks that fade to the top, like falling drops.
           const g = ctx.createLinearGradient(p.x, p.y, p.x + 2.6 * p.s, p.y - 16 * p.s);
           g.addColorStop(0, dk ? 'rgba(170,215,255,.6)' : 'rgba(40,120,210,.55)'); g.addColorStop(1, 'rgba(40,120,210,0)');
@@ -123,11 +182,12 @@
           ctx.shadowBlur = 0; flash -= .025;
         }
       }
+      roof(t, dk);
       ctx.globalAlpha = 1;
     }
     function loop(t: number) { if (!t0) t0 = t; draw(t - t0); raf = requestAnimationFrame(loop); }
     function start(k: Kind) {
-      kind = k; size(); seed(); cancelAnimationFrame(raf); t0 = 0; nextBolt = 1800; flash = 0;
+      kind = k; bank = []; size(); seed(); cancelAnimationFrame(raf); t0 = 0; nextBolt = 1800; flash = 0;
       if (still) { draw(0); } else raf = requestAnimationFrame(loop);
     }
     addEventListener('resize', () => { size(); seed(); if (still) draw(0); });
