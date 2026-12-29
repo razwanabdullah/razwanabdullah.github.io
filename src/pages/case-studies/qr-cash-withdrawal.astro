@@ -2,13 +2,6 @@
 import Story from '../../components/Story.astro';
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const steps = [
-  ['Scan', "Scan the branch's QR code with the MyPrime app.", 'A phone scanning the branch QR code'],
-  ['Confirm', 'Enter the amount and confirm with an OTP.', 'A phone showing the amount being entered'],
-  ['Get the number', 'A reference number arrives by SMS.', 'A phone showing a text message with a reference number'],
-  ['Get verified', 'The teller finds the request and verifies the customer.', 'The teller at the cash counter, with the customer marked as verified'],
-  ['Collect', 'Take the cash while a voucher prints.', 'The customer taking cash while a voucher prints'],
-];
 const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
 ---
 <Base title="QR cash withdrawal at the branch" description="Case study: QR-based cash withdrawal at Prime Bank branches, cutting average transaction time by 30% and peak-hour queues by 50%.">
@@ -17,11 +10,6 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     .gap{background:#ffc94d;color:#0d2b2c;padding:1px 6px;border-radius:4px;font-size:.85em;font-weight:600}
     .glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 8px}
     .glance dt{font-weight:700}.glance dd{margin:0}
-    .steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;margin:24px 0 8px;padding:0}
-    .prose .steps li{flex:0 1 240px;min-width:0;margin:0;font-size:16px;line-height:1.5}
-    .steps img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:18px;box-shadow:0 0 0 1.5px var(--line);margin-bottom:14px}
-    .steps b{display:block;font:800 20px/1.2 var(--head);margin-bottom:4px}
-    @media (max-width:640px){.steps{gap:20px}.prose .steps li{flex:1 1 100%;display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}.steps img{margin:0}}
     @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dd{margin-bottom:8px}}
   </style>
     <div class="page-head">
@@ -37,16 +25,9 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     </div>
 
     <article class="prose" style="padding-bottom:80px">
-      <Story src={`${base}/projects/qr-story.mp4?v=2`} cover={`${base}/projects/qr-story-cover.jpg`} title="One hour for lunch" length="1 min" label="Cartoon story: a customer withdraws cash at a branch with a QR code during a lunch break. Tap to pause or play.">
-        <p>Arif needs cash on his lunch break, and the line at the branch is long. Then he spots a QR code.</p>
+      <Story src={`${base}/projects/qr-story.mp4?v=3`} cover={`${base}/projects/qr-story-cover.jpg`} title="One hour for lunch" length="90 sec" label="Cartoon story: a customer withdraws cash at a branch with a QR code during a lunch break. Tap to pause or play.">
+        <p>Arif needs cash on his lunch break, and the line at the branch is long. Then he spots a QR code. Follow him through every step. The app and teller screens are drawn for the story, not the real ones.</p>
       </Story>
-
-      <h2>How to withdraw cash with a QR code</h2>
-      <ol class="steps">
-        {steps.map(([t, d, alt], i) => (
-          <li><img src={`${base}/projects/qr-step-${i + 1}.jpg`} alt={alt} width="640" height="640" loading="lazy" /><div><b>{i + 1}. {t}</b>{d}</div></li>
-        ))}
-      </ol>
 
       <h2>At a glance</h2>
       <dl class="glance">
@@ -57,11 +38,13 @@ const gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
       <h2>The problem</h2>
       <p>Withdrawing cash at a branch meant a cheque or a withdrawal slip, a signature check and a wait in line. At peak hours the queues grew long.</p>
 
-      <h2>Behind the counter</h2>
-      <ul>
+      <h2>How it works</h2>
+      <ol>
         <li><strong>Every branch has its own QR code.</strong> Staff generate and print it from the admin module.</li>
+        <li><strong>The customer scans and confirms.</strong> In the MyPrime app they scan the branch QR, enter the amount and confirm with an OTP. A reference number arrives by SMS.</li>
+        <li><strong>The teller pays out.</strong> The teller looks up the reference number, verifies the customer, hands over the cash and prints a voucher.</li>
         <li><strong>Nothing gets stuck.</strong> If a payout isn't completed, the teller can reverse it, and a dashboard shows every withdrawal's status, payout and reversal so exceptions are easy to catch.</li>
-      </ul>
+      </ol>
 
       <h2>Results</h2>
       <ul>
