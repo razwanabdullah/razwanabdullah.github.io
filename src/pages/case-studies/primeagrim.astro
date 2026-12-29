@@ -1,5 +1,6 @@
 ---
 import DemoBoot from '../../components/DemoBoot.astro';
+import Story from '../../components/Story.astro';
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
@@ -35,15 +36,13 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
     </div>
 
     <article class="prose" style="padding-bottom:80px">
-      <h2>At a glance</h2>
-      <dl class="glance">
-        <dt>Product</dt><dd>Personal nano-loans, each under USD 100, in the PrimeAgrim app (shown in the app as Earned Wage Access, or EWA)</dd>
-        <dt>Who it's for</dt><dd>Blue-collar workers, mainly in garment factories, through their employers</dd>
-        <dt>Timeline</dt><dd>June 2024 to now</dd>
-      </dl>
+      <Story src={`${base}/projects/primeagrim-story.mp4`} cover={`${base}/projects/primeagrim-story-cover.jpg`} title="Payday is 12 days away" length="1 min" label="Cartoon story: a garment worker takes a salary advance to buy medicine for her son, and repays it on payday. Tap to pause or play.">
+        <p>Rina's little boy has a fever, and her salary is still 12 days away. See why a small salary advance matters, and how it gets repaid.</p>
+      </Story>
 
       <div class="demo">
         <div class="txt">
+          <div class="label" style="margin-bottom:10px">The real app</div>
           <h3>Watch a loan go through</h3>
           <p>A worker signs in, picks an amount, sees every charge, confirms with a one-time code, and the money lands in their bKash wallet.</p>
           <p style="font-size:15px;color:var(--muted)">In the app, the product is called Earned Wage Access (EWA), or salary advance.</p>
@@ -69,6 +68,13 @@ const _gap = (t: string) => `<span class="gap">To add: ${t}</span>`;
         v.addEventListener('play',function(){if(h)h.textContent='Tap to pause';});v.addEventListener('pause',function(){if(h)h.textContent='Tap to play';});
         if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)v.pause();});},{threshold:.2}).observe(v);}})();
       </script>
+
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <dt>Product</dt><dd>Personal nano-loans, each under USD 100, in the PrimeAgrim app (shown in the app as Earned Wage Access, or EWA)</dd>
+        <dt>Who it's for</dt><dd>Blue-collar workers, mainly in garment factories, through their employers</dd>
+        <dt>Timeline</dt><dd>June 2024 to now</dd>
+      </dl>
 
       <h2>The product</h2>
       <p>PrimeAgrim gives garment workers small loans, under USD 100 each, through their employers. Workers can borrow whether or not they're paid through payroll at the bank, and the money goes straight to their bank account or bKash wallet.</p>

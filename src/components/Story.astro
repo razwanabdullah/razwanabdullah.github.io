@@ -1,0 +1,61 @@
+---
+// Illustrated story video: plays with sound on tap, pauses when it leaves the screen.
+// The play call must stay inside the click handler, or iPhones refuse to play sound.
+interface Props { src: string; cover: string; title: string; length: string; label: string; }
+const { src, cover, title, length, label } = Astro.props;
+---
+<section class="story-film" data-story>
+  <div class="sf-txt">
+    <div class="label">The story</div>
+    <h3>{title}</h3>
+    <slot />
+    <p class="sf-note">Illustrated story. The characters and the amounts on screen are fictional.</p>
+  </div>
+  <div class="sf-frame">
+    <video src={src} poster={cover} playsinline preload="none" width="864" height="1080" aria-label={label}></video>
+    <button type="button" class="sf-play" aria-label={`Watch the story: ${title}, ${length}, with sound`}>
+      <span class="sf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+      <span class="sf-cta">Watch the story · {length}</span>
+    </button>
+    <button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="on" d="M15 9q2.5 3 0 6M17.5 6.5q5 5.5 0 11" /><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((el) => {
+    const v = el.querySelector('video'), b = el.querySelector<HTMLButtonElement>('.sf-play'), m = el.querySelector<HTMLButtonElement>('.sf-mute');
+    if (!v || !b || !m) return;
+    const cta = b.querySelector('.sf-cta');
+    const play = () => { document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); }); v.play().catch(() => {}); };
+    b.addEventListener('click', play);
+    v.addEventListener('click', () => (v.paused ? play() : v.pause()));
+    v.addEventListener('play', () => { b.hidden = true; m.hidden = false; });
+    v.addEventListener('pause', () => { b.hidden = false; if (cta) cta.textContent = v.ended ? 'Watch again' : 'Continue the story'; });
+    m.addEventListener('click', () => { v.muted = !v.muted; m.setAttribute('aria-pressed', String(v.muted)); m.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.intersectionRatio < 0.2) v.pause(); }), { threshold: 0.2 }).observe(v);
+  });
+</script>
+
+<style>
+  .story-film { display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center; margin: 8px 0 56px; }
+  .sf-txt { flex: 1 1 260px; min-width: 0; }
+  .sf-txt h3 { font: 900 clamp(28px, 4vw, 38px)/1.08 var(--head); letter-spacing: -.02em; margin: 12px 0 12px; }
+  .sf-note { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 16px; }
+  .sf-frame { position: relative; flex: 0 1 400px; width: 400px; max-width: 100%; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #0d2b2c; box-shadow: 0 0 0 1.5px var(--line), 0 26px 50px rgba(13, 43, 44, .22); }
+  .sf-frame video { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; cursor: pointer; }
+  .sf-play { position: absolute; inset: 0; border: 0; padding: 0 20px 24px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; gap: 14px; color: #f8efe0; font: 700 16px/1.2 var(--body, system-ui); background: linear-gradient(to top, rgba(7, 24, 25, .86) 0, rgba(7, 24, 25, .5) 16%, transparent 34%); }
+  .sf-play[hidden], .sf-mute[hidden] { display: none; }
+  .sf-ico { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #2fc4d2; box-shadow: 0 0 0 7px rgba(47, 196, 210, .24); transition: transform .2s; }
+  .sf-ico svg { width: 28px; height: 28px; fill: #071819; margin-left: 4px; }
+  .sf-play:hover .sf-ico { transform: scale(1.07); }
+  .sf-play:focus-visible { outline: 3px solid #ffc94d; outline-offset: -6px; border-radius: 22px; }
+  .sf-cta { height: 60px; display: flex; align-items: center; }
+  .sf-mute { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(7, 24, 25, .62); display: grid; place-items: center; cursor: pointer; }
+  .sf-mute svg { width: 24px; height: 24px; fill: none; stroke: #f8efe0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sf-mute .sp { fill: #f8efe0; }
+  .sf-mute .off, .sf-mute[aria-pressed='true'] .on { display: none; }
+  .sf-mute[aria-pressed='true'] .off { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .sf-ico { transition: none; } }
+</style>
